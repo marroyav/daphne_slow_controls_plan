@@ -1,0 +1,1479 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric,shapes.multipart}
+
+\definecolor{daphneBlue}{HTML}{1B4E8A}
+\definecolor{daphneCyan}{HTML}{2A9D8F}
+\definecolor{daphneGold}{HTML}{C99700}
+\definecolor{daphneRed}{HTML}{B23A48}
+\definecolor{daphneInk}{HTML}{222831}
+\definecolor{daphneGray}{HTML}{F2F4F7}
+\definecolor{daphneGreen}{HTML}{4E8F3A}
+\definecolor{daphnePurple}{HTML}{6D5A8D}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=daphneBlue,
+  urlcolor=daphneBlue,
+  citecolor=daphneBlue,
+  pdftitle={DAPHNE Slow Controls and Detector Protection Plan},
+  pdfauthor={DAPHNE slow controls planning note}
+}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\tagclass}[1]{\textsf{\detokenize{#1}}}
+\newcommand{\authority}[1]{\textbf{#1}}
+\newcommand{\todo}[1]{\textcolor{daphneRed}{\textbf{TBD:} #1}}
+
+\tikzset{
+  block/.style={
+    draw,
+    rounded corners=2pt,
+    thick,
+    align=center,
+    minimum height=9mm,
+    inner xsep=7pt,
+    inner ysep=5pt,
+    font=\footnotesize
+  },
+  hw/.style={block, draw=daphneBlue, fill=daphneBlue!8},
+  analog/.style={block, draw=daphneGold!85!black, fill=daphneGold!12},
+  pl/.style={block, draw=daphneCyan!80!black, fill=daphneCyan!10},
+  ps/.style={block, draw=daphnePurple!90!black, fill=daphnePurple!10},
+  sc/.style={block, draw=daphneGreen!70!black, fill=daphneGreen!11},
+  daq/.style={block, draw=daphneBlue!80!black, fill=daphneBlue!10},
+  dps/.style={block, draw=daphneRed!85!black, fill=daphneRed!8},
+  store/.style={block, draw=daphneInk!45, fill=daphneGray},
+  note/.style={block, draw=daphneInk!35, fill=daphneGray, font=\footnotesize},
+  tinyblock/.style={
+    draw,
+    rounded corners=1.5pt,
+    thick,
+    align=center,
+    minimum height=6.5mm,
+    inner xsep=4pt,
+    inner ysep=3pt,
+    font=\scriptsize
+  },
+  bus/.style={-{Latex[length=2mm,width=1.4mm]}, thick, draw=daphneInk, line cap=round, line join=round},
+  optbus/.style={-{Latex[length=2mm,width=1.4mm]}, thick, dashed, draw=daphneInk!60, line cap=round, line join=round},
+  scbus/.style={-{Latex[length=2mm,width=1.4mm]}, thick, draw=daphneGreen!75!black, line cap=round, line join=round},
+  daqbus/.style={-{Latex[length=2mm,width=1.4mm]}, thick, draw=daphneBlue!85!black, line cap=round, line join=round},
+  dpsbus/.style={-{Latex[length=2mm,width=1.4mm]}, thick, draw=daphneRed!85!black, line cap=round, line join=round},
+  groupbox/.style={draw=daphneInk!25, rounded corners=3pt, fill=daphneInk!2}
+}
+
+\title{\textbf{DAPHNE Slow Controls and Detector Protection Plan}\\
+\large Topology, protocols, variables, handoff policy, hardware, and interlock candidates}
+\author{Planning note for DAPHNE server slow-controls integration\\M.A.}
+\date{Draft, June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note defines a DAPHNE-specific slow-controls and detector-protection plan
+using the DAPHNE server codebase as the software baseline.  The
+central proposal is to keep one board-level DAPHNE protobuf contract and expose
+it through two controlled client classes: DAQ clients for run/acquisition
+configuration and slow-controls clients for operator, alarm, history, and
+detector-protection workflows.  The critical integration requirement is a
+clear hierarchy of control over one shared DAPHNE hardware interface and one
+production protocol surface.  Read-only monitoring may run in parallel, but
+mutating commands must be arbitrated because DAQ and slow controls can
+otherwise contend for the same hardware state.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Reading Guide}
+
+The DAPHNE slow-controls plan should follow the common DUNE DCS pattern:
+subsystems expose native device protocols, bridges translate those protocols
+to OPC-UA, Ignition provides HMIs, alarms, response workflows, SFC automation, tag
+history, and status summaries, and DPS PLCs handle detector-protection logic
+where software-only response is not sufficient.  For DAPHNE, slow controls
+handles the power supplies: enable/disable, permits, readback, ramps, recovery,
+and operator/SFC workflows.  The open items are which power-line measurements
+must also be exposed by DAPHNE gateware or a PDS power-control device, and which
+DPS or supply-side inhibit paths must overtake software control and switch off
+the DAPHNE supplies.
+
+DAPHNE should be treated as part of the PDS Electronics control boundary, not as
+an isolated board service.  The same operations and interlock plan must account
+for the LCM light-calibration module and the laser box.  The laser box controls
+lasers that provide power for cold electronics in part of the detector, while
+the remaining affected PDS electronics depend on DAPHNE power rails and SiPM
+bias.  That split is important because a single alarm may need different
+responses for laser-box optical power, DAPHNE LV rails, and bias.
+
+The \code{daphne-server} codebase already shows that a common protobuf file is
+practical.  It has high-level configuration messages, low-level AFE and DAC
+commands, readback requests, trigger-counter reads, run-configuration requests,
+and a v2 envelope with message IDs, task IDs, correlation IDs, and a route
+field.  Spybuffer messages may exist in the development schema, but they are
+not part of the deployment baseline.
+
+The current repository name and hosting location should be treated as
+transitional.  The production software artifact should be named
+\code{daphne-server} and hosted under an official DUNE/DAPHNE repository
+organization with explicit ownership, release tags, schema-version policy, and
+deployment packaging.
+
+The missing piece is not the wire format.  The missing piece is the operational
+contract: when each authority may drive or overtake each variable, in which
+detector state, and what values should be elevated from monitoring into alarms
+or hard interlocks.
+
+A second required piece is a first-class gateware health view.  Slow controls
+must be able to tell whether the loaded DAPHNE gateware is the expected image
+and whether it is running in a trustworthy state: clocks locked, resets
+released, endpoint ready, readout links alive, counters moving, watchdog fresh,
+and no latched fatal error.  This status should be available as read-only
+monitoring for Ignition, DAQ, and expert tools before any operator is asked to
+interpret board behavior.  Data quality itself is addressed over the
+self-trigger data path; slow controls provides timestamped status context.
+
+\section{Control Architecture}
+
+\subsection{Baseline Data And Control Path}
+
+The proposed DAPHNE slow-controls path is:
+
+\begin{center}
+\small\texttt{HDL/registers -> AXI/devmem -> C++ board server -> ZMQ/protobuf -> OPC-UA -> Ignition}
+\end{center}
+
+DAQ software can use the same protobuf/ZMQ server directly for run-control and
+acquisition operations.  Slow controls should use an OPC-UA bridge so that
+DAPHNE appears to Ignition like the rest of DUNE DCS: a set of tags, commands,
+alarms, histories, and operator views.
+
+Both client roles are required.  DAQ provides run-control, calibration, and
+acquisition authority through the DAPHNE protocol; slow controls provides DCS
+visibility, operator actions, history, alarms, and detector-protection
+workflows through an OPC-UA projection of the same controlled surface.  The
+vertical slice must therefore test the shared-interface authority hierarchy,
+not one path standing in for the other.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[hw, minimum width=32mm] (cboard) at (0,2.2) {DAPHNE hardware\\PL + board services};
+  \node[ps, minimum width=30mm] (cserver) at (4.0,2.2) {Petalinux\\board server};
+  \node[sc, minimum width=30mm] (cbridge) at (8.0,2.2) {ZMQ/protobuf\\OPC-UA bridge};
+  \node[sc, minimum width=27mm] (cign) at (12.0,2.2) {Ignition\\gateway};
+  \node[store, minimum width=27mm] (chist) at (15.7,2.2) {Historian\\status DB};
+
+  \draw[bus] ($(cboard.east)+(0.24,0)$) -- ($(cserver.west)+(-0.24,0)$);
+  \draw[scbus] ($(cserver.east)+(0.24,0)$) -- ($(cbridge.west)+(-0.24,0)$);
+  \draw[scbus] ($(cbridge.east)+(0.24,0)$) -- ($(cign.west)+(-0.24,0)$);
+  \draw[scbus] ($(cign.east)+(0.24,0)$) -- ($(chist.west)+(-0.24,0)$);
+
+  \node[daq, minimum width=32mm] (rdaq) at (0,0.6) {DAQ client\\protobuf};
+  \node[ps, minimum width=30mm] (rserver) at (4.0,0.6) {same\\board server};
+  \node[pl, minimum width=33mm] (rrun) at (8.0,0.6) {run configure\\and readback};
+
+  \draw[daqbus] ($(rdaq.east)+(0.24,0)$) -- ($(rserver.west)+(-0.24,0)$);
+  \draw[daqbus] ($(rserver.east)+(0.24,0)$) -- ($(rrun.west)+(-0.24,0)$);
+
+  \node[dps, minimum width=32mm] (pdps) at (0,-1.0) {DPS PLC\\remote I/O};
+  \node[dps, minimum width=30mm] (pinhibit) at (4.0,-1.0) {supply-side\\inhibit};
+  \node[hw, minimum width=30mm] (ppower) at (8.0,-1.0) {DAPHNE LV/bias\\enable path};
+
+  \draw[dpsbus] ($(pdps.east)+(0.24,0)$) -- ($(pinhibit.west)+(-0.24,0)$);
+  \draw[dpsbus] ($(pinhibit.east)+(0.24,0)$) -- ($(ppower.west)+(-0.24,0)$);
+
+  \node[note, text width=126mm] at (7.1,-2.45) {
+    Ignition is not a second hardware driver.  It calls an allowlisted
+    projection of the same protobuf requests and readbacks used by DAQ and
+    board-level tools.
+  };
+\end{tikzpicture}}
+\caption{DAPHNE control topology and the proposed DAQ/slow-controls split.  Rows show slow-controls, DAQ, and protection paths.}
+\end{figure}
+
+\subsection{DAQ And Slow-Control Shared Interface Hierarchy}
+
+The most important operational constraint is not the protobuf encoding itself,
+and it is not the presence of multiple servers.  DAPHNE has one hardware-control
+interface and one production protocol surface that DAQ and slow controls both
+use.  The interface requirement is therefore to define the hierarchy of control:
+which client class may issue each mutating command, in which detector state, and
+under which overtake or recovery condition.  Read-only monitoring can fan out to
+DAQ, Ignition, and expert tools, but writes must pass through an authority gate.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+\textbf{Shared-interface rule} & \textbf{Requirement} & \textbf{Reason} \\
+\midrule
+\endhead
+Single board actor &
+Only one target-side service should touch AXI, I2C, SPI, DACs, AFE controls,
+and gateware registers directly in production.  DAQ and slow controls call
+allowlisted operations through that service. &
+Prevents two Linux processes from racing on I2C muxes, AXI registers, frontend
+state, or cached monitor values. \\
+\addlinespace
+Two authority domains &
+DAQ owns run configuration, calibration settings, bias setpoints during allowed
+run states, AFE reset, AFE power-state policy, trigger settings, and
+acquisition state.  Slow controls owns supplies, permits, alarms, history,
+operator workflows, and safe-state or inhibit overtakes. &
+Both client classes may be present; the hierarchy defines when one may overtake
+a variable without corrupting the other system's state machine. \\
+\addlinespace
+Parallel read-only monitoring &
+Slow controls, DAQ, and expert tools may poll status snapshots, trigger
+counters, endpoint status, rail monitors, SFP diagnostics, fan status,
+temperatures, and PS health through cached or serialized read paths. &
+Monitoring must not block DAQ writes or disturb slow I2C/SPI transactions. \\
+\addlinespace
+State-gated writes &
+Every mutating protobuf command needs an access class, active authority,
+allowed detector states, overtake trigger, return condition, and audit record. &
+Network separation alone is not enough when both DAQ and slow controls can
+reach the shared DAPHNE protocol surface. \\
+\addlinespace
+Independent heartbeats &
+The DAQ client, slow-control bridge, and target DAPHNE board service each need
+heartbeat, uptime, schema version, route, and last-command status. &
+Operators must be able to distinguish a board fault from a DAQ client,
+OPC-UA bridge, board-service, or network fault. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Layer Contracts}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}
+                  >{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.26\textwidth}
+                  >{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Layer} & \textbf{Primary authority} & \textbf{Contract} & \textbf{DAPHNE planning note} \\
+\midrule
+\endhead
+Gateware registers &
+DAPHNE gateware &
+AXI-visible control/status registers for timing, frontend, trigger, readout
+status, and board services. &
+Register map and clock/reset semantics must stay explicit.  Slow-controls
+documentation should not replace gateware register documentation.  Each
+production image should expose a compact gateware health snapshot. \\
+\addlinespace
+Target software &
+DAPHNE software &
+The DAPHNE board server performs register, I2C, SPI, AFE, DAC, configuration,
+and monitor operations and serializes responses through protobuf. &
+This is the only board-level hardware actor in the proposed production path.  Raw
+\code{/dev/mem} access from external clients should be avoided. \\
+\addlinespace
+Transport schema &
+DAPHNE + DAQ + SC &
+One protobuf schema with typed requests, responses, message IDs, task IDs,
+correlation IDs, and route fields. &
+The same schema can serve DAQ and slow controls, but each message needs a
+documented authority class, overtake trigger, and state guard. \\
+\addlinespace
+OPC-UA bridge &
+Slow controls with DAPHNE support &
+Allowlisted ZMQ/protobuf messages projected into OPC-UA nodes and Ignition
+tags. &
+Bridge can be Quasar or a smaller prototype bridge, but the tag model must not
+invent a second naming or safety contract. \\
+\addlinespace
+Ignition DCS &
+Slow controls &
+Operator HMI, trends, alarms, alarm response, SFC automation, tag historian,
+and detector status summaries. &
+Ignition can monitor continuously.  Writes must respect DAQ run state and
+DPS inhibit state. \\
+\addlinespace
+DPS PLC &
+DPS / slow controls / consortia &
+Hardware interlocks, remote I/O, hard inhibits, and fail-safe actions. &
+Only safety actions that must work after Linux, ZMQ, or Ignition failure
+belong here. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Controls Topology And Shared Ethernet}
+
+The DAPHNE topology question is the controls topology, not a proposal for a
+separate Ethernet cable per authority.  One DAPHNE OPC-UA server or bridge is
+expected to control and monitor several DAPHNE targets.  Ignition connects to
+that OPC-UA server in the same DCS environment that also contains rack sensors,
+power supplies, PLCs, cryogenics permits, PDS Electronics status, LCM status,
+laser-box permits, cold-electronics power status, historian services, and
+detector-status exports.  The DAQ clients and the slow-control bridge may use
+the same physical target Ethernet attachment to reach the DAPHNE board server;
+the shared interface is controlled by service allowlists, authority gates,
+state machines, audit logs, and hardware interlocks, not by pretending the
+physical network is unique to one system.
+
+The production controls topology must come from the DUNE hardware database:
+which OPC-UA server owns each DAPHNE group, which DAPHNE boards belong to that
+server, rack and slot, switch and switch port, shared network zone or VLAN,
+hostname/IP, board identity, ZMQ endpoint, OPC-UA namespace, Ignition tag
+provider, DAQ route, DPS permit source, LCM/laser-box association, external
+sensor/PLC dependencies, and status/historian destination.  The protobuf status
+path should report the live board state so operators can verify that the running
+endpoint matches the hardware-database record.
+
+The same protobuf schema may serve DAQ and slow controls, but shared Ethernet
+reachability must not become shared write authority.  The production topology
+should use explicit service endpoints, firewall/ACL rules, OPC-UA namespaces,
+and a maintained endpoint inventory from the hardware database rather than
+relying only on application behavior.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[hw, minimum width=29mm] (d1) at (0,2.8) {DAPHNE 1\\ZMQ endpoint};
+  \node[hw, minimum width=29mm] (d2) at (0,1.4) {DAPHNE 2\\ZMQ endpoint};
+  \node[hw, minimum width=29mm] (dn) at (0,0.0) {DAPHNE N\\ZMQ endpoint};
+
+  \node[sc, minimum width=39mm] (bridge) at (5.0,1.4) {DAPHNE OPC-UA\\server / bridge};
+  \node[sc, minimum width=29mm] (ign) at (10.0,1.4) {Ignition\\gateway};
+  \node[store, minimum width=29mm] (hist) at (13.7,1.4) {Historian\\status DB};
+
+  \node[dps, minimum width=36mm] (other) at (5.0,-1.25) {other DCS sources\\PLCs, sensors, supplies};
+  \node[store, minimum width=34mm] (hwdb) at (10.0,-1.25) {hardware DB\\topology records};
+
+  \draw[scbus] (d1.east) -- ++(0.8,0) |- ($(bridge.west)+(0,0.27)$);
+  \draw[scbus] (d2.east) -- (bridge.west);
+  \draw[scbus] (dn.east) -- ++(0.8,0) |- ($(bridge.west)+(0,-0.27)$);
+  \draw[scbus] ($(bridge.east)+(0.15,0)$) -- ($(ign.west)+(-0.15,0)$);
+  \draw[scbus] ($(ign.east)+(0.15,0)$) -- ($(hist.west)+(-0.15,0)$);
+  \draw[dpsbus] ($(other.east)+(0.15,0)$) -- ($(hwdb.west)+(-0.15,0)$);
+  \draw[optbus] ($(hwdb.north)+(0,0.15)$) -- ($(ign.south)+(0,-0.15)$);
+
+  \node[note, text width=112mm] at (6.8,-2.75) {
+    The physical target Ethernet may be shared by DAQ and slow controls.  The
+    topology record defines which DAPHNE targets a bridge owns, which external
+    DCS sources constrain them, and which Ignition tags represent the group.
+  };
+\end{tikzpicture}}
+\caption{Controls topology for a DAPHNE group.  One OPC-UA server or bridge fans out to several DAPHNE ZMQ endpoints and coexists with other DCS sources used by Ignition and detector protection.}
+\end{figure}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.26\textwidth}
+                  >{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.19\textwidth}}
+\toprule
+\textbf{Topology element} & \textbf{DAPHNE endpoints} & \textbf{Allowed flows} & \textbf{Planning rule} \\
+\midrule
+\endhead
+DAPHNE target Ethernet &
+Shared Kria/K26 management/control interface running the DAPHNE board server on
+each DAPHNE target. &
+DAQ run-control clients and the DAPHNE OPC-UA bridge reach board ZMQ/protobuf
+endpoints through allowlisted addresses and ports on the shared control
+network. &
+Target host, management IP, service port, switch port, VLAN or shared network
+zone, and DAQ route are taken from the hardware database; shared reachability is
+not shared authority. \\
+\addlinespace
+DAQ control clients &
+Run-control, calibration, and DAQ expert clients that use the protobuf schema. &
+DAQ drives run configuration, bias setpoints, AFE power/reset policy, trigger
+configuration, and readbacks allowed by the authority gate. &
+DAQ access must be state-gated and audited, not merely network-gated. \\
+\addlinespace
+DAPHNE OPC-UA server &
+One ZMQ-to-OPC-UA bridge or server instance controls and monitors a configured
+group of DAPHNE targets. &
+The bridge fans out to several DAPHNE ZMQ endpoints, polls read-only tags, and
+exposes only allowlisted commands to OPC-UA/Ignition. &
+Board membership, namespace prefix, endpoint list, polling class, and command
+allowlist come from the hardware database and variable registry. \\
+\addlinespace
+Ignition and historian network &
+Ignition gateway, tag historian, detector-status export, and operator HMIs. &
+Ignition reads/writes OPC-UA tags from the DAPHNE bridge and from other DCS
+servers; historian stores tag history and reduced detector status. &
+Ignition controls DAPHNE through OPC-UA only; it should not connect directly to
+the DAPHNE board server. \\
+\addlinespace
+DCS sensors, PLCs, and external permits &
+DPS PLCs, remote I/O, rack services, cryogenics, PDS Electronics status, LCM
+status, laser-box status, cold-electronics power status, DAPHNE rail/bias
+permits, and TPC ionization-laser permit signals. &
+External systems provide permit, veto, and alarm inputs to DCS/DPS; hard
+inhibits act through PLC I/O or supply-side inhibit paths. &
+Permit source, signal path, and reset authority come from the hardware database.
+The DAPHNE protobuf path consumes the resulting status; hard protection must not
+depend on ZMQ reachability. \\
+\addlinespace
+Timing and data services &
+Timing endpoint, timing SFP diagnostics, and DAQ readout links. &
+Timing/readout status is monitored for readiness; data quality remains on the
+self-trigger data path. &
+Slow controls must not be placed in the high-rate data path. \\
+\addlinespace
+Maintenance access &
+Service login, gateware deployment, schema-version checks, and emergency
+diagnosis. &
+Restricted expert access to target hosts, bridge hosts, and logs. &
+Use hardware-database endpoint records, named accounts, maintenance windows, and
+audit logs; avoid unmanaged laptop access to production target networks. \\
+\bottomrule
+\end{longtable}
+
+Each DAPHNE group must have a hardware-database topology record containing the
+owning OPC-UA server or bridge, its Ignition tag provider, its historian/status
+destination, and the list of DAPHNE target records under that server.  Each
+DAPHNE target record should contain at least cryostat, rack, slot, board
+identifier, target hostname/IP, target MAC where applicable, switch, switch
+port, shared network zone or VLAN, ZMQ endpoint, protobuf schema version, OPC-UA
+node prefix, DAQ route, DPS permit source, and external dependency tags.  This
+record is the topology companion to the variable registry.  The runtime
+\code{SystemStatusSnapshot} should expose live hostname, local time, kernel,
+active application, endpoint status, I2C status, and board-service monitors so
+the bridge can alarm on hardware-database mismatches.
+
+\section{Hardware And Infrastructure Needed}
+
+The assumed DCS architecture uses front-end and back-end Ignition gateways,
+bridge servers, PostgreSQL tag historian databases, control-network switches,
+and DPS PLC panels.  DAPHNE does not need a unique DCS stack; it needs the
+PDS-specific endpoints and variable model to fit into that common stack.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Item} & \textbf{Role} & \textbf{Needed for} & \textbf{Status / decision} \\
+\midrule
+\endhead
+DAPHNE board with Kria/K26 target &
+Runs the PL design and the Petalinux-side DAPHNE board server.  Provides AXI,
+I2C, SPI, timing, frontend, trigger, and readout-status access. &
+All DAPHNE control and monitoring. &
+The board-level server path is represented in \code{daphne-server}.  Production
+deployment, official repository ownership, release tags, and service
+installation need final validation. \\
+\addlinespace
+PDS Electronics boundary &
+Groups DAPHNE, the LCM light-calibration module, and the laser box into one
+operational dependency set.  The laser box controls lasers that power cold
+electronics for part of the detector; the remaining affected PDS electronics
+depend on DAPHNE LV rails and SiPM bias. &
+Shared permit logic, alarm context, and interlock response. &
+The hardware database should identify which DAPHNE group, LCM, laser-box
+channel, cold-electronics load, LV rail, and bias channel belong to the same
+detector region. \\
+\addlinespace
+PDS low-voltage supply path &
+Feeds DAPHNE and related PDS electronics.  Candidate families in the DCS
+hardware inventory include Wiener MPV/MPOD-style systems and other subsystem
+LV devices. &
+Power control, status, and interlock inputs. &
+Slow controls handles supply control, status, permits, and recovery procedure.
+DPS handles hard inhibit where required.  Final PDS LV hardware mapping must
+be captured in the hardware database and the DAPHNE variable registry. \\
+\addlinespace
+Timing and readout links &
+Timing SFP, endpoint status, 10 Gb data link, and DAQ readout path. &
+DAQ readiness, monitoring, alarm context. &
+Slow controls should monitor status and alarms; DAQ/timing should hold active
+endpoint/readout authority during runs. \\
+\addlinespace
+Control-network switch ports &
+IP connectivity for DAPHNE targets, bridge hosts, Ignition, and DAQ clients. &
+Installation and commissioning. &
+Needs per-rack/cryostat mapping, IP plan, ACL policy, and maintenance access
+procedure. \\
+\addlinespace
+ZMQ-to-OPC-UA bridge host &
+Runs the DAPHNE bridge from protobuf/ZMQ to OPC-UA nodes. &
+Ignition integration. &
+Prototype can run on an IERC Linux host; production should use the DCS bridge
+server class. \\
+\addlinespace
+Ignition front-end/back-end gateways &
+Operator screens, alarms, trends, historian, remote tags, and DCS workflows. &
+Operations and DCS integration. &
+Use common DUNE gateway architecture; DAPHNE only adds a tag provider and
+views. \\
+\addlinespace
+PostgreSQL historian and detector status DB &
+Stores tag history and reduced detector status summaries that can be
+correlated with DAQ/DQM records. &
+Long-term monitoring and context for self-trigger data quality. &
+Database location and replication follow the common SURF/FNAL computing plan. \\
+\addlinespace
+DPS PLC and remote I/O &
+Handles hard interlocks and physical inhibits where software response is not
+enough. &
+Detector protection. &
+DAPHNE-specific hard inputs and outputs are not finalized.  Candidate signals
+are listed in Section~\ref{sec:interlocks}. \\
+\addlinespace
+IERC vertical-slice setup &
+Lab integration of DAPHNE, bridge, Ignition, DAQ clients, and any PLC signals. &
+Prototype validation before SURF installation. &
+Use the same test stand pattern described for other subsystems; DAPHNE should
+provide board and server access as soon as practical. \\
+\bottomrule
+\end{longtable}
+
+\section{Variable Model}
+
+\subsection{Tag Classes}
+
+Ignition tags should be generated from a DAPHNE variable registry.  The registry
+can initially be a table in this document, but the production source of truth
+should live beside the protobuf schema or in the hardware database.  Each
+variable needs at least name, units, source command, normal authority, allowed
+detector states, overtake trigger, return condition, alarm class, historian
+policy, and interlock relevance.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.36\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+\textbf{Tag class} & \textbf{Meaning} & \textbf{Examples} \\
+\midrule
+\endhead
+\tagclass{ro_monitor} &
+Read-only values that DAQ, slow controls, expert tools, and status-correlation
+jobs may consume in parallel. &
+Rail voltages/currents, VBIAS readback, trigger counters, endpoint status,
+gateware health, server heartbeat. \\
+\addlinespace
+\tagclass{sc_command} &
+Operator or SFC command issued by slow controls when the state machine allows
+slow-controls authority. &
+External safe-state request, emergency safe request, hard-inhibit request,
+alarm-threshold update. \\
+\addlinespace
+\tagclass{daq_command} &
+DAQ or run-control command that affects data-taking configuration. &
+Trigger threshold, full-stream channel set, software trigger, AFE power state,
+AFE reset, bias setpoints, VBIAS control, run-aligned configure. \\
+\addlinespace
+\tagclass{expert_command} &
+Commissioning-only write requiring restricted access and explicit run-state
+guarding. &
+Raw AFE register write, trim/offset DAC programming, AFE function write,
+manual alignment, clock endpoint reset. \\
+\addlinespace
+\tagclass{interlock_input} &
+Measured or derived value copied into DPS logic or critical Ignition alarms. &
+Loss of heartbeat, rail over-current, bias over-voltage, rack cooling loss,
+external LV supply trip. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Protobuf-Derived Variable Inventory}
+
+The following inventory is derived from the \code{daphne-server} protobuf
+surface: \code{daphneV3_high_level_confs.proto} and
+\code{daphneV3_low_level_confs.proto}.  It separates the variable type,
+hardware boundary, normal control path, and monitoring/readback path.  Numeric
+engineering limits still need to come from gateware, AFE, mezzanine, and power
+supply specifications; the protobuf files define the command and status
+surface, not all safe operating limits.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}
+                  >{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.16\textwidth}
+                  >{\raggedright\arraybackslash}p{0.16\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}}
+\toprule
+\textbf{Variable family} & \textbf{Protobuf type / fields} & \textbf{Boundary} & \textbf{Control path} & \textbf{Monitor path} \\
+\midrule
+\endhead
+Clock and endpoint reset &
+\code{ConfigureCLKsRequest}: \code{id:uint32}, \code{ctrl_ep_clk:bool},
+\code{reset_MMCM1:bool}, \code{reset_endpoint:bool}. &
+Board clocking and timing endpoint. &
+DAQ/timing expert during configure or recovery. &
+No complete health snapshot in protobuf; requires gateware health monitor. \\
+\addlinespace
+Run configuration &
+\code{ConfigureRequest}: address, slot, timeout, \code{biasctrl:uint32},
+\code{self_trigger_threshold:uint64}, \code{self_trigger_xcorr:uint64},
+\code{tp_conf:uint64}, \code{compensator:uint64}, \code{inverters:uint64},
+\code{full_stream_channels:repeated uint32}. &
+Board, slot, trigger/readout profile, and full-stream channel list. &
+DAQ during configure, calibration, and run transitions. &
+Read back through run logs, trigger counters, stream/channel info, and status DB. \\
+\addlinespace
+Per-channel frontend constants &
+\code{ChannelConfig}: \code{id:uint32}, \code{trim:uint32},
+\code{offset:uint32}, \code{gain:uint32}; low-level trim/offset read/write
+messages. &
+Channel boundary; trigger counters explicitly use channels \code{0..39}. &
+DAQ applies approved constants; expert calibration may overtake in
+\code{COMMISSIONING}. &
+\code{READ_TRIM_*}, \code{READ_OFFSET_*}, and configuration audit records. \\
+\addlinespace
+AFE analog configuration &
+\code{AFEConfig}: \code{id:uint32}, \code{attenuators:uint32},
+\code{v_bias:uint32}, \code{ADCConfig}, \code{PGAConfig}, \code{LNAConfig};
+low-level VGAIN, attenuation, AFE function, and AFE register messages. &
+AFE block; \code{cmd_writeAFEFunction} documents \code{afeBlock} as
+\code{0..4}. &
+DAQ configure for data-taking values; expert checkout for raw AFE functions
+and registers. &
+\code{READ_AFE_REG}, \code{READ_AFE_VGAIN}, \code{READ_AFE_BIAS_SET}, and
+audit log. \\
+\addlinespace
+Bias setpoints and VBIAS control &
+\code{cmd_writeAFEBiasSet}: \code{afeBlock:uint32}, \code{biasValue:uint32};
+\code{cmd_writeVbiasControl}: \code{vBiasControlValue:uint32},
+\code{enable:bool}. &
+AFE bias setpoint and board-level VBIAS control. &
+DAQ during calibration, configure, and data-taking; slow controls/DPS overtake
+only for safe-state, stale DAQ authority, out-of-window bias, or inhibit. &
+\code{GeneralInfo.v_bias_0..4}, \code{READ_BIAS_VOLTAGE_MONITOR}, and
+\code{READ_VBIAS_CONTROL}. \\
+\addlinespace
+AFE reset and AFE power state &
+\code{cmd_setAFEReset}: \code{resetValue:bool}; \code{cmd_doAFEReset};
+\code{cmd_setAFEPowerState}: \code{powerState:bool}. &
+AFE reset and frontend power-state boundary. &
+DAQ run configuration; timing/expert only for recovery.  Slow controls
+overtakes by safe-state/inhibit, not by competing run settings. &
+No explicit protobuf readback for reset/power state; must be covered by
+gateware health/status snapshot and command audit. \\
+\addlinespace
+HD mezzanine enable and power rails &
+\code{cmd_setHDMezzBlockEnable}: \code{afeBlock:uint32}, \code{enable:bool};
+\code{cmd_setHDMezzPowerStates}: \code{power5V:bool}, \code{power3V3:bool};
+\code{cmd_configureHDMezzBlock}: shunts and current limits as \code{float}. &
+Per-AFE HD mezzanine block, 5 V rail, and 3.3 V rail. &
+Slow controls handles supply and rail control.  DAQ may request run-ready
+conditions, but supply enable/disable is slow-controls authority; DPS handles
+hard inhibits. &
+\code{READ_HDMEZZ_STATUS}: voltage/current/power and \code{alert_5V},
+\code{alert_3V3}; \code{READ_HDMEZZ_BLOCK_CONFIG}. \\
+\addlinespace
+Board and bias monitors &
+\code{GeneralInfo}: \code{v_bias_0..4:double}, \code{power_minus5v:double},
+\code{power_plus2p5v:double}, \code{power_ce:double},
+\code{temperature:double}; \code{cmd_readCurrentMonitor}. &
+Board monitor channels and bias monitor channels. &
+Read-only; no normal control action. &
+OPC-UA/Ignition tags, DAQ context, alarms, and history. \\
+\addlinespace
+Kria PS and board-service status &
+\code{ReadSystemStatusRequest}; \code{SystemStatusSnapshot} with
+\code{ps_local_time}, \code{ps_local_unix_ns}, \code{server_uptime_ms},
+\code{hostname}, \code{kernel_release}, \code{petalinux_version},
+\code{active_xmutil_app}, \code{xmutil_raw_output}, \code{I2CPortStatus},
+\code{SFPMonitor}, \code{FanStatus}, \code{TemperatureStatus},
+\code{EndpointStatus}, \code{XmutilAppStatus}, \code{ChipConfigStatus}, and
+\code{StatusValue}. &
+Kria PS, Linux services, I2C muxes, SFP modules, fan PWM/tach signals,
+temperature sources, endpoint registers, and chip-configuration state. &
+Read-only; topology and authority come from the hardware database and run
+state, not from this monitor. &
+\code{MT2_READ_SYSTEM_STATUS_REQ/RESP}; OPC-UA/Ignition tags, DAQ status
+context, hardware-database mismatch alarms, and commissioning checks. \\
+\addlinespace
+Trigger counters and thresholds &
+\code{TriggerChannelSnapshot}: \code{channel:uint32}, \code{threshold:uint32},
+\code{record_count:uint64}, \code{busy_count:uint64}, \code{full_count:uint64};
+\code{ReadTriggerCountersRequest.channels}. &
+Self-trigger channels \code{0..39}; optional base-address override. &
+Thresholds are DAQ run configuration; counters are read-only. &
+\code{MT2_READ_TRIGGER_COUNTERS}; status context only, not the data-quality
+transport. \\
+\addlinespace
+Stream and channel packet counters &
+\code{StreamInfo}: total/new packets and dropped packets as \code{uint64};
+\code{ChannelInfo}: trigger and packet counts as \code{uint64}. &
+Readout stream and channel summaries. &
+Read-only. &
+\code{InfoResponse.stream_info}, \code{InfoResponse.channels}; correlated with
+self-trigger data path. \\
+\addlinespace
+Raw register and route metadata &
+\code{WriteRegister}: \code{address:uint64}, \code{value:uint64};
+\code{ControlEnvelopeV2}: direction, message type, payload, task/message IDs,
+correlation ID, route, timestamp. &
+Arbitrary register address or logical route such as a mezzanine/AFE/channel. &
+Expert checkout only; no production overtake path. &
+Audit log, response status, and route-aware command history. \\
+\addlinespace
+Software trigger and spybuffer messages &
+\code{cmd_doSoftwareTrigger}; \code{DumpSpyBuffers*} request/response messages
+with channel list, samples, waveforms, and packed data. &
+Diagnostic trigger and spybuffer transfer. &
+Software trigger is DAQ/expert.  Spybuffer is excluded from deployment baseline. &
+No slow-controls monitor path; data quality is through the self-trigger data
+path. \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Read-Only Monitoring Variables}
+
+The following variables should be safe to monitor in parallel.  The key
+implementation requirement is that the OPC-UA bridge must poll them without
+blocking DAQ writes or contending with I2C/SPI transactions that are already
+in progress.
+These tags are not a data-quality transport.  DAPHNE data quality is addressed
+through the self-trigger data path; the slow-controls bridge supplies status,
+configuration, alarm, and interlock context for later correlation.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.30\textwidth}
+                  >{\raggedright\arraybackslash}p{0.22\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}}
+\toprule
+\textbf{Variable family} & \textbf{Values} & \textbf{Current source} & \textbf{Use} \\
+\midrule
+\endhead
+Bias readback &
+\code{VBIAS_0} through \code{VBIAS_4}; requested vs measured bias when
+available. &
+\code{GeneralInfo}; bias-voltage monitor read command. &
+Trends, alarms, detector status, possible interlock input. \\
+\addlinespace
+Board rails &
+\code{3V3PDS}, \code{1V8PDS}, \code{3V3A}, \code{1V8A}, \code{-5VA}; units
+volts. &
+I2C ADC monitor thread; \code{MT2_READ_GENERAL_INFO_REQ}. &
+Board health and alarm context. \\
+\addlinespace
+AFE mezzanine rails &
+Per-AFE 5 V and 3.3 V voltage/current/power. &
+HD mezzanine I2C monitor thread; currently stored as atomics in
+\code{Daphne}. &
+Power health, over-current alarm, possible DPS candidate. \\
+\addlinespace
+AFE configuration readbacks &
+AFE register, VGAIN, bias set, trim, offset, VBIAS control, AFE power/reset
+state where readable. &
+Low-level protobuf read commands. &
+Configuration audit and expert diagnosis. \\
+\addlinespace
+Trigger counters &
+Per-channel threshold, record count, busy count, full count. &
+\code{MT2_READ_TRIGGER_COUNTERS_REQ}. &
+DAQ health, rate monitoring, and context for self-trigger data quality. \\
+\addlinespace
+Endpoint and clock state &
+Clock source, MMCM lock state, endpoint FSM/readiness, timestamp-valid state,
+timing SFP diagnostics where available. &
+Existing endpoint paths and timing SFP utility; not yet complete as a single
+monitor message. &
+DAQ readiness and critical alarm context. \\
+\addlinespace
+Kria PS status &
+Local time, UNIX time, server uptime, hostname, kernel release, Petalinux
+version, active \code{xmutil} application, \code{xmutil} \code{listapps} output,
+available I2C ports, chip-configuration status, endpoint status, and other
+PS-exposed values. &
+System-status snapshot and generic status values. &
+Hardware-database match checks, operations diagnosis, and stale/invalid
+runtime alarm context. \\
+\addlinespace
+SFP, fan, and temperature monitors &
+SFP present/LOS/TX-disable/TX-fault, SFP identity and SFF-8472 diagnostics,
+fan present/PWM/tachometer, regulator/PS/SFP temperatures. &
+\code{SFPMonitor}, \code{FanStatus}, and \code{TemperatureStatus}; first
+implementation maps the schematic-exposed SFP and fan signals plus I2C
+diagnostics. &
+Readiness, thermal alarms, fan-failure alarms, optical-link diagnosis, and
+commissioning checks. \\
+\addlinespace
+Gateware health and identity &
+Expected gateware image ID, build hash or version, register-map version, reset
+state, clock-domain health, watchdog/heartbeat, fatal-error latch, data-path
+stale flags, and clear-on-read error counters. &
+Needs a gateware health register block plus a polling-friendly protobuf monitor
+snapshot. &
+Operations readiness, DAQ/SC diagnosis, status context, and alarm/interlock
+screening. \\
+\addlinespace
+Readout and link status &
+Hermes/link status, packet/dropped-packet counters, stream status, build ID,
+gateware ID. &
+Partly represented in \code{StreamInfo}; production exposure needs completion. &
+Readout readiness and status DB context; data quality follows the self-trigger
+path. \\
+\addlinespace
+Server health &
+DAPHNE board server heartbeat, uptime, protobuf schema version, target host,
+route, last command status. &
+Needs bridge/server convention. &
+Ignition alarm and operational diagnosis. \\
+\addlinespace
+Temperature and environment &
+Board regulator or sensor temperatures if available; rack environmental
+conditions from common DCS. &
+Some driver code has regulator temperature reads; production tag list is not
+complete. &
+Alarms, trend history, and rack-level protection. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Controlled Variables And Overtake Policy}
+
+This table is a proposed starting point.  The final version must be agreed with
+DAQ, PDS, slow controls, and DPS before commissioning.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.27\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.25\textwidth}}
+\toprule
+\textbf{Control family} & \textbf{Examples} & \textbf{Normal authority} & \textbf{Overtake condition / guard} \\
+\midrule
+\endhead
+Power and safe state &
+PDS LV supply control, DAPHNE supply enable/disable, external DAPHNE safe-state
+request, emergency safe request, hard-inhibit request, supply-side inhibit,
+external experiment permits. &
+\authority{Slow controls}; DPS for hard inhibits. &
+Slow controls is the normal authority for power supplies.  It also overtakes
+DAQ on \code{SC_SAFE}, hard inhibit, emergency safe request, supply fault, or
+stale DAQ authority.  External permit loss, such as low cryogenics level,
+LCM or laser-box permit loss, DAPHNE rail/bias permit loss, or TPC
+ionization-laser high-power mode, removes or limits the relevant laser-box
+optical-power, rail, or bias permit.  Return to DAQ requires supply stable,
+inhibit clear, external permits valid, operator/SFC recovery, and DAQ
+reconfigure. \\
+\addlinespace
+Run configuration &
+Trigger thresholds, trigger enable masks, full-stream channel list, AFE power
+state, AFE reset, bias setpoints, VBIAS control, run configure payload. &
+\authority{DAQ} during data-taking states. &
+Slow controls controls the power supplies that make this configuration
+possible.  DAQ drives run variables only after supply permits are valid.  Slow
+controls or DPS overtakes by removing permits, disabling supplies, or forcing a
+safe-state/inhibit transition; DAQ retakes only by fresh configure after
+recovery. \\
+\addlinespace
+Bias setpoints &
+AFE bias set, VBIAS control, requested SiPM bias values if DAPHNE exposes
+them. &
+\authority{DAQ} during calibration, configure, and data-taking sequences. &
+Slow controls/DPS overtakes only for bias outside the approved window, explicit
+safe-state request, stale DAQ authority, hard inhibit, or an external veto such
+as TPC ionization-laser high-power mode.  The overtake action is ramp-down,
+inhibit, or safe-state request, not a competing physics setpoint.  DAQ retakes
+by reapplying the run/calibration profile after recovery. \\
+\addlinespace
+Trim and offset DACs &
+Per-channel trim and offset; all-channel and all-AFE variants. &
+\authority{Expert / calibration}; DAQ may apply approved constants during
+configure. &
+Expert calibration may overtake only in \code{COMMISSIONING}.  DAQ retakes at
+the next configure with versioned constants.  Ignition should not expose casual
+per-channel writes as routine operator controls. \\
+\addlinespace
+AFE functions &
+VGAIN, attenuation, ADC output format, serialized data mode, PGA/LNA settings,
+raw AFE register writes. &
+\authority{Expert / DAQ configure}. &
+These affect data interpretation and alignment.  Expert overtake is allowed
+only in checkout/commissioning; otherwise DAQ configure is the handoff point.
+Writes are blocked while DAQ is running. \\
+\addlinespace
+Timing and endpoint &
+Clock source, MMCM reset, endpoint address, endpoint reset, alignment. &
+\authority{DAQ/timing expert}. &
+Slow controls monitors readiness.  Timing expert overtake is allowed only when
+DAQ is not running or after DAQ declares the endpoint unusable; DAQ must
+reconfigure before data taking resumes. \\
+\addlinespace
+Software trigger and diagnostics &
+Software trigger, lightweight status snapshots, run diagnostic commands. &
+\authority{DAQ} during run; expert during checkout. &
+Deployment does not include spybuffer readout.  Expert overtake is limited to
+checkout; diagnostic commands need rate limits so monitoring does not starve
+control traffic. \\
+\addlinespace
+Raw registers &
+Arbitrary write-multiple register and direct low-level operations. &
+\authority{Expert only}. &
+No production overtake path.  Keep for commissioning with audit logging and
+route restrictions; not exposed as normal Ignition controls. \\
+\bottomrule
+\end{longtable}
+
+\section{DAQ And Slow-Controls Arbitration}
+
+Both systems can use the same protobuf schema.  That is good for maintenance,
+but dangerous if it lets two authorities contend for the same variable.  Production
+operation needs a small authority model in front of every mutating command.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[daq, minimum width=34mm] (daqcfg) at (0,1.8) {DAQ run control\\active authority};
+  \node[ps, minimum width=38mm] (arbdaq) at (4.7,1.8) {authority gate\\DAQ profile};
+  \node[pl, minimum width=36mm] (boarddaq) at (9.6,1.8) {DAPHNE board\\run state};
+
+  \draw[daqbus] ($(daqcfg.east)+(0.24,0)$) -- ($(arbdaq.west)+(-0.24,0)$);
+  \draw[bus] ($(arbdaq.east)+(0.24,0)$) -- ($(boarddaq.west)+(-0.24,0)$);
+
+  \node[sc, minimum width=34mm] (scops) at (0,0.15) {Slow controls\\operator/SFC};
+  \node[ps, minimum width=38mm] (arbsc) at (4.7,0.15) {authority gate\\safe-state path};
+  \node[dps, minimum width=36mm] (safestate) at (9.6,0.15) {safe-state\\or inhibit request};
+
+  \draw[scbus] ($(scops.east)+(0.24,0)$) -- ($(arbsc.west)+(-0.24,0)$);
+  \draw[dpsbus] ($(arbsc.east)+(0.24,0)$) -- ($(safestate.west)+(-0.24,0)$);
+
+  \node[pl, minimum width=34mm] (boardmon) at (0,-1.5) {DAPHNE board\\read-only snapshot};
+  \node[store, minimum width=36mm] (mon) at (4.7,-1.5) {monitor cache\\and OPC-UA tags};
+  \node[daq, minimum width=36mm] (consumers) at (9.6,-1.5) {DAQ, Ignition,\\expert tools};
+
+  \draw[optbus] ($(boardmon.east)+(0.24,0)$) -- ($(mon.west)+(-0.24,0)$);
+  \draw[optbus] ($(mon.east)+(0.24,0)$) -- ($(consumers.west)+(-0.24,0)$);
+
+  \node[note, text width=118mm] at (4.7,-2.95) {
+    Monitoring fans out.  Mutating commands pass through an authority gate
+    that checks detector state, command class, active authority, route, overtake
+    trigger, and return condition.
+  };
+\end{tikzpicture}}
+\caption{Read-only monitoring can fan out; mutating commands need one authority gate.  Rows show DAQ drive, slow-controls overtake, and read-only monitoring.}
+\end{figure}
+
+\subsection{Recommended Operating States}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}
+                  >{\raggedright\arraybackslash}p{0.38\textwidth}}
+\toprule
+\textbf{State} & \textbf{Active authority} & \textbf{Purpose} \\
+\midrule
+\endhead
+\code{BOOT} &
+Local target service only; no remote writes. &
+Server starts, hardware identity is checked, default safe values are applied,
+and the bridge discovers tags. \\
+\addlinespace
+\code{STANDBY} &
+Slow controls for safe-state commands; DAQ read-only. &
+Detector is not taking data.  Operators may prepare external power, permits,
+and safe-state conditions within approved limits; AFE power state, AFE reset,
+and bias setpoints remain run-configuration variables. \\
+\addlinespace
+\code{COMMISSIONING} &
+Expert commands with audit logging. &
+Board checkout, calibration constants, raw register access, and diagnostics.
+This state should be time-limited and access-controlled. \\
+\addlinespace
+\code{DAQ_CONFIGURING} &
+DAQ drives acquisition configuration. &
+DAQ applies run constants, AFE power state, AFE reset policy, and bias
+setpoints, then transitions toward a data-taking state.  Slow controls monitors
+and records values. \\
+\addlinespace
+\code{DAQ_RUNNING} &
+DAQ drives acquisition-affecting values; slow controls read-only except
+approved safe-state overtake. &
+Normal data-taking.  Slow-controls writes that change data interpretation are
+blocked unless the authority gate enters the documented overtake path. \\
+\addlinespace
+\code{SC_SAFE} &
+Slow controls or DPS overtakes for safe transition. &
+Emergency or protected state.  Inhibit, supply-disable, or safe-state actions
+override normal DAQ authority according to agreed safety policy. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Minimum Arbitration Fields}
+
+The existing \code{ControlEnvelopeV2} already has useful identifiers:
+\code{task_id}, \code{msg_id}, \code{correl_id}, \code{route}, and
+\code{timestamp_ns}.  For production, the server or bridge should also attach
+or validate:
+
+\begin{itemize}
+  \item client class: DAQ, slow controls, expert, service, or test;
+  \item requested command class: read-only, DAQ drive, slow-controls overtake,
+  expert checkout, or interlock action;
+  \item detector state at the time the command is accepted;
+  \item target route: board, slot, mezzanine, AFE, or channel;
+  \item audit fields for all writes: operator or service identity, reason,
+  old value when readable, new value, success/failure, and response message.
+\end{itemize}
+
+\section{OPC-UA And Ignition Projection}
+
+The OPC-UA bridge should be an allowlist over protobuf messages.  It should not
+expose every low-level message by default, and it should not implement a
+parallel hardware-driver stack.  A production bridge can map each DAPHNE board
+to a folder of OPC-UA nodes, with Ignition importing those nodes as tags.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}
+                  >{\raggedright\arraybackslash}p{0.29\textwidth}
+                  >{\raggedright\arraybackslash}p{0.39\textwidth}}
+\toprule
+\textbf{Bridge function} & \textbf{Required behavior} & \textbf{Notes} \\
+\midrule
+\endhead
+Discovery and inventory &
+Expose board route, host, server version, protobuf version, gateware build
+identity, and channel/AFE count. &
+This prevents Ignition from treating all DAPHNE instances as anonymous ZMQ
+endpoints. \\
+\addlinespace
+Polling &
+Poll read-only variables at class-specific periods and publish cached values
+to OPC-UA nodes. &
+Fast health tags may poll at sub-second cadence; slow trend tags can be
+seconds to minutes. \\
+\addlinespace
+Command methods &
+Expose selected mutating commands as OPC-UA methods or writeable tags with
+server-side validation. &
+Do not expose raw register writes as normal HMI controls. \\
+\addlinespace
+Backpressure and timeouts &
+Limit concurrent requests, bound response size and latency, and mark stale tags
+explicitly. &
+Ignition alarm logic should distinguish stale data from a real zero value. \\
+\addlinespace
+Audit logging &
+Record every write request and response, including failed writes rejected by
+authority checks. &
+This is essential for DAQ/SC conflict resolution after commissioning events. \\
+\addlinespace
+Alarm mapping &
+Convert threshold crossings, stale heartbeat, and command failure into
+Ignition alarm classes. &
+Hard interlocks remain PLC-handled where required. \\
+\bottomrule
+\end{longtable}
+
+\section{Alarms And Detector Protection}
+\label{sec:interlocks}
+
+DAPHNE should distinguish alarm generation/response in Ignition from
+detector-protection PLC interlocks.  Ignition alarms are appropriate for
+diagnostic, low, medium, high, and critical operator response.  Hard PLC
+interlocks are appropriate only when the detector must be protected even if
+Linux, ZMQ, the OPC-UA bridge, or Ignition is unavailable.
+
+\subsection{Alarm Candidates}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Condition} & \textbf{Input} & \textbf{Initial class} & \textbf{Response} \\
+\midrule
+\endhead
+Server heartbeat lost &
+Bridge cannot reach the DAPHNE board server; heartbeat stale. &
+High / critical during operations. &
+Alarm operator and DAQ; mark all board tags stale; do not infer safe hardware
+state. \\
+\addlinespace
+Gateware unhealthy or unexpected &
+Loaded image ID, register-map version, watchdog, clock/reset readiness, fatal
+error latch, or data-path stale flag disagrees with the expected run profile. &
+High during operations; critical if bias or DAQ enable is already active. &
+Block run start or mark data invalid; slow controls alarms and records the
+last known healthy state. \\
+\addlinespace
+Bias readback outside allowed window &
+Measured VBIAS differs from setpoint or safety window. &
+High / critical. &
+Request a DAQ safe transition or an approved inhibit action; create detector
+status entry. \\
+\addlinespace
+AFE rail over-current or over-power &
+Per-AFE 5 V/3.3 V current/power exceeds limits. &
+High / critical. &
+Request a DAQ safe transition if software response is allowed; evaluate PLC
+hard inhibit or supply-side action if the alert line is available. \\
+\addlinespace
+Timing endpoint not ready &
+Endpoint FSM not ready, timestamp invalid, MMCM unlocked, or clock source bad. &
+Medium / high. &
+DAQ should block run start or mark data invalid; slow controls alarms and
+records context. \\
+\addlinespace
+Trigger dead-time indicators high &
+Busy/full counters rising above expected limits. &
+Diagnostic / medium. &
+Inform DAQ and record status context; not a detector-protection interlock by
+itself. \\
+\addlinespace
+Rack/environment condition unsafe &
+Rack temperature, cooling, PDU, UPS, FIRUS, ODH, or building-equipment signal. &
+High / critical. &
+Use common DCS/DPS response; DAPHNE may be one affected load. \\
+\addlinespace
+Cryogenics or cold-services permit invalid &
+Cryogenic level below the allowed threshold, LCM or laser-box permit invalid,
+laser-box optical-power fault, cold-electronics permit invalid, DAPHNE rail/bias
+permit invalid, or a timed rapid-test permit expired. &
+High / critical when power or bias is active. &
+Remove or deny the relevant laser-box optical-power, DAPHNE rail, and bias
+permits according to the affected detector region.  Cold-electronics power
+should remain off unless a documented short test window, nominally two minutes,
+is active. \\
+\addlinespace
+TPC ionization laser high-power mode &
+TPC ionization-laser mode tag or PLC input indicates high-power operation. &
+Critical for SiPM bias. &
+Force SiPM bias off or inhibited and block bias enable while the high-power mode
+is active; require clear status before DAQ can reapply bias. \\
+\addlinespace
+Command rejected or failed &
+Protobuf response failure, authority-gate rejection, timeout, or readback
+mismatch. &
+Diagnostic / medium, higher during operations. &
+Show in HMI and audit log; block automation sequence if part of SFC. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Likely Hardware Interlocks}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[store, minimum width=34mm] (ssens) at (0,1.2) {DAPHNE sensors\\rails, bias, heartbeat};
+  \node[sc, minimum width=30mm] (sign) at (4.1,1.2) {Ignition\\alarm logic};
+  \node[sc, minimum width=34mm] (sresp) at (8.4,1.2) {operator/SFC\\response};
+
+  \draw[scbus] ($(ssens.east)+(0.24,0)$) -- ($(sign.west)+(-0.24,0)$);
+  \draw[scbus] ($(sign.east)+(0.24,0)$) -- ($(sresp.west)+(-0.24,0)$);
+
+  \node[store, minimum width=34mm] (hsens) at (0,-0.55) {hard inputs\\rails, inhibit};
+  \node[dps, minimum width=30mm] (hplc) at (4.1,-0.55) {DPS PLC\\hard logic};
+  \node[dps, minimum width=34mm] (hinhibit) at (8.4,-0.55) {LV / bias\\inhibit path};
+  \node[hw, minimum width=32mm] (hboard) at (12.8,-0.55) {DAPHNE\\board services};
+
+  \draw[dpsbus] ($(hsens.east)+(0.24,0)$) -- ($(hplc.west)+(-0.24,0)$);
+  \draw[dpsbus] ($(hplc.east)+(0.24,0)$) -- ($(hinhibit.west)+(-0.24,0)$);
+  \draw[dpsbus] ($(hinhibit.east)+(0.24,0)$) -- ($(hboard.west)+(-0.24,0)$);
+
+  \node[note, text width=112mm] at (6.4,-2.05) {
+    Hard interlocks that must survive target software loss should use direct
+    PLC I/O or a supply-side inhibit.  Ignition alarms alone are not detector
+    protection.
+  };
+\end{tikzpicture}}
+\caption{Soft alarm path and hard interlock path for DAPHNE candidates.  The top row is the soft alarm path; the bottom row is the hard interlock path.}
+\end{figure}
+
+The first hard-interlock review should decide the following:
+
+\begin{itemize}
+  \item whether DAPHNE bias or LV enable lines can be inhibited by DPS PLC I/O;
+  \item whether AFE rail-alert outputs are physically available for PLC input
+  or only readable over I2C;
+  \item which PDS LV and bias-supply commands, permits, readbacks, and ramp or
+  recovery procedures are under slow-controls authority;
+  \item whether the PDS LV supply provides a hardware inhibit input that should
+  be under DPS authority;
+  \item which external permits DAPHNE must consume from cryogenics, LCM,
+  laser-box services, cold electronics, DAPHNE rail/bias dependencies, and the
+  TPC ionization-laser system;
+  \item how the detector-region mapping distinguishes cold electronics powered
+  by laser-box optical power from cold electronics powered by DAPHNE rails and
+  bias;
+  \item whether the TPC ionization-laser high-power veto must be a hard PLC
+  interlock for SiPM bias or can first be validated as an injected permit;
+  \item whether DAPHNE heartbeat loss should trip anything or only prevent
+  further operation;
+  \item how DAPHNE interlocks interact with rack PDU, cooling, UPS, and common
+  building-equipment alarms.
+\end{itemize}
+
+\section{Commissioning And Validation Plan}
+
+\subsection{Vertical Slice}
+
+The minimum useful DAPHNE vertical slice is:
+
+\begin{enumerate}
+  \item one DAPHNE target running the production-like PL image and
+  DAPHNE board server;
+  \item one DAQ client that exercises configure, trigger-counter readback,
+  bias/run-configuration application, and run-state transitions;
+  \item one ZMQ-to-OPC-UA bridge exposing the allowlisted monitoring tags and a
+  small command set;
+  \item one Ignition project page with DAPHNE summary, per-AFE status, alarms,
+  and trends;
+  \item one slow-controls power-supply path for DAPHNE/PDS LV and bias supply
+  enable/disable, status readback, permits, and ramp or recovery procedure;
+  \item one PDS Electronics dependency map tying the DAPHNE target to the
+  relevant LCM, laser-box channel, cold-electronics region, DAPHNE rails, and
+  bias channels;
+  \item a simulated or real DPS input/output path for at least one safe-state
+  action and at least one hard-inhibit path;
+  \item cross-system interlock inputs from rack PDU, cooling, UPS, FIRUS/ODH,
+  cryogenics level, LCM status, laser-box status, cold electronics, DAPHNE
+  rail/bias permits, TPC ionization-laser mode, or building-equipment status
+  sufficient to prove DAPHNE participates in common detector-protection
+  response;
+  \item artificial alarm tags or simulated PLC inputs for external systems that
+  are not present in the setup, including low cryogenics level, timed
+  LCM/laser-box/cold-electronics permit expiry, DAPHNE rail/bias permit loss,
+  and TPC ionization-laser high-power mode;
+  \item a tag-history database and detector-status summary export for
+  correlation with self-trigger DQM/offline records.
+\end{enumerate}
+
+\subsection{Acceptance Tests}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}
+                  >{\raggedright\arraybackslash}p{0.23\textwidth}}
+\toprule
+\textbf{Test} & \textbf{Pass condition} & \textbf{Evidence} \\
+\midrule
+\endhead
+Schema compatibility &
+DAQ client and OPC-UA bridge use the same generated protobuf messages and
+round-trip supported requests/responses. &
+Build log, smoke-test transcript, schema hash. \\
+\addlinespace
+Monitoring fanout &
+DAQ and Ignition both read monitor tags without changing hardware state or
+blocking each other. &
+Timestamped trend and DAQ log. \\
+\addlinespace
+Power-supply control &
+Slow controls can enable, disable, and read back the DAPHNE/PDS LV and bias
+supply state; DAQ cannot bypass missing supply permits during configure or run
+start. &
+Ignition trend, supply controller log, DAQ rejected-transition log. \\
+\addlinespace
+Gateware health snapshot &
+Ignition and DAQ can read expected gateware identity, clock/reset readiness,
+endpoint readiness, watchdog freshness, fatal latches, and stale-data flags
+from the same monitor snapshot. &
+Snapshot payload, trend history, and injected-fault test. \\
+\addlinespace
+Overtake arbitration &
+Slow-controls overtake is rejected during \code{DAQ_RUNNING} except approved
+safe actions; DAQ drive commands are rejected in \code{SC_SAFE}. &
+Rejected-command audit log. \\
+\addlinespace
+Alarm behavior &
+Injected stale heartbeat, bias window violation, and rail-current violation
+produce expected Ignition alarms and histories. &
+Alarm history and screenshots. \\
+\addlinespace
+Hard-interlock prototype &
+At least one PLC or supply-side inhibit is exercised without relying on
+Ignition as the only actor. &
+PLC trace, wiring note, recovery procedure. \\
+\addlinespace
+Cross-system interlocks &
+Rack PDU, cooling, UPS, FIRUS/ODH, cryogenics level, LCM status, laser-box
+status, cold-electronics permit, DAPHNE rail/bias permit, TPC ionization-laser
+mode, or building-equipment alarm input can force the documented DAPHNE safe
+response and be recorded with the DAPHNE state.  The first setup may use
+artificial alarm tags or simulated PLC inputs instead of real external-system
+wiring. &
+Injected external alarm record, PLC/Ignition trace, recovery signoff. \\
+\addlinespace
+Time-limited external permit &
+An injected low-cryogenics or PDS Electronics alarm blocks normal laser-box
+optical power, DAPHNE rail, or bias enable as appropriate for the mapped
+detector region; a rapid-test permit allows the relevant power path only for the
+documented short window, nominally two minutes, then returns to blocked state. &
+Ignition trend, permit-expiry log, rejected-command audit. \\
+\addlinespace
+Ionization-laser veto &
+An injected or real TPC ionization-laser high-power signal forces SiPM bias off
+or inhibited and prevents DAQ from reapplying bias until the veto clears. &
+Injected veto record, bias readback trend, DAQ rejected-transition log. \\
+\addlinespace
+Run transition &
+DAQ configures DAPHNE, slow controls observes the state change, and no
+operator-facing write can disturb run configuration. &
+DAQ run log and Ignition state history. \\
+\addlinespace
+Status DB export &
+Reduced DAPHNE status is written to the planned status-report path at the
+cadence needed for correlation with DAQ/DQM records from the self-trigger data
+path. &
+Database row sample and field list. \\
+\bottomrule
+\end{longtable}
+
+\section{Implementation Roadmap}
+
+\subsection{Near-Term Software Work}
+
+\begin{enumerate}
+  \item Define a DAPHNE variable registry from the tables in this note.  Include
+  units, source protobuf message, access class, normal authority, allowed state,
+  overtake trigger, return condition, historian policy, and alarm class.
+  \item Implement the protobuf system-status request and snapshot path in the
+  DAPHNE server service.  Populate Kria PS local time, server uptime, hostname,
+  kernel/Petalinux status,
+  \code{xmutil} \code{listapps} status, chip-configuration status, endpoint status,
+  available I2C ports, SFP diagnostics, fan PWM/tachometer status, regulator or
+  PS temperatures, and a generic \code{StatusValue} list for other exposed PS
+  values.
+  \item Extend the monitor snapshot or a companion gateware health message so
+  all board rails, AFE mezzanine rails, gateware identity, register-map version,
+  clock/reset readiness, watchdog freshness, heartbeat, fatal latches, and
+  stale-data flags are exposed in one polling-friendly response.
+  \item Add an authority gate to the \code{daphne-server} service or the bridge for mutating
+  commands.  The gate must know active authority, detector state, route,
+  command class, overtake trigger, and return condition.
+  \item Rename and move the current server code into an official DUNE/DAPHNE
+  \code{daphne-server} repository.  The official repository should own the
+  protobuf schema, generated-code policy, release tags, service packaging, and
+  deployment documentation.
+  \item Implement a first DAPHNE OPC-UA bridge allowlist: heartbeat, bias
+  readback, rail monitors, trigger counters, endpoint status, gateware health,
+  and a small safe-state command set.
+  \item Create an Ignition page patterned after the slow-controls templates:
+  board summary, per-AFE status, bias status, timing/readout readiness, alarms,
+  and trends.
+  \item Add audit logging for all write attempts and failed command responses.
+\end{enumerate}
+
+\subsection{Near-Term Hardware And Controls Work}
+
+\begin{enumerate}
+  \item Choose the DAPHNE/PDS LV supply and inhibit interface for the vertical
+  slice.
+  \item Add or update DAPHNE hardware-database endpoint records for each
+  installation phase: rack, slot, switch, switch port, network zone, hostname/IP,
+  MAC where applicable, gateway, bridge host, OPC-UA namespace, DAQ route, DPS
+  permit source, LCM association, laser-box association, cold-electronics region,
+  DAPHNE rail/bias dependency, and status/historian destination.
+  \item Review whether DAPHNE rail-alert or bias-fault signals can be wired to
+  Beckhoff remote I/O.
+  \item Map SiPM power-line monitoring tags and slow-controls supply commands to
+  DAPHNE gateware exposure, a separate PDS power-control device, or both.
+  \item Define the first DPS interlock candidates with action, authority, reset
+  procedure, and allowed bypass rules.
+\end{enumerate}
+
+\section{Open Decisions}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\textwidth}
+                  >{\raggedright\arraybackslash}p{0.40\textwidth}
+                  >{\raggedright\arraybackslash}p{0.24\textwidth}}
+\toprule
+\textbf{Decision} & \textbf{Why it matters} & \textbf{Suggested authority} \\
+\midrule
+\endhead
+Final DAQ/SC handoff matrix &
+Defines when DAQ, slow controls, expert checkout, or DPS may overtake bias,
+trim, trigger, timing, diagnostics, and safe-state variables. &
+DAQ, PDS, slow controls. \\
+\addlinespace
+Gateware health contract &
+Defines the minimum status needed to say the loaded bitstream is expected and
+running safely: identity, clocks, resets, endpoint, links, watchdog, stale
+flags, and fatal latches. &
+DAPHNE gateware, DAPHNE software, DAQ, slow controls. \\
+\addlinespace
+SiPM power-line scope &
+Slow controls owns supply operation.  DAPHNE/PDS still need to decide whether
+SiPM power-line measurements are exposed through DAPHNE gateware tags, a
+separate PDS power-control device, or both, and how those permits map to DAQ run
+configuration. &
+PDS with slow controls. \\
+\addlinespace
+Hard vs soft protection &
+Determines what must be wired to PLC remote I/O and what can remain an
+Ignition alarm. &
+DPS, PDS, slow controls. \\
+\addlinespace
+Bridge technology &
+Quasar is the DCS-facing default pattern, but a smaller bridge may speed early
+vertical-slice testing. &
+Slow controls with DAPHNE software. \\
+\addlinespace
+Variable source of truth &
+The table cannot remain only in this document.  Production needs a maintained
+variable registry near protobuf, while installed endpoint and network topology
+records must come from the hardware database. &
+DAPHNE software and hardware database maintainers. \\
+\addlinespace
+Repository ownership and naming &
+The server code should not remain under an informal or historical repository
+name.  Production needs an official \code{daphne-server} repository with clear
+DUNE/DAPHNE ownership, release tags, issue tracking, CI, and deployment
+packaging. &
+DAPHNE software with PDS/DAQ software coordination. \\
+\addlinespace
+Historian cadence and retention &
+Installation and commissioning may generate much more status data than steady
+operations. &
+Slow controls and computing. \\
+\bottomrule
+\end{longtable}
+
+\appendix
+
+\section{Protobuf Surface Used As Baseline}
+
+The \code{daphne-server} codebase provides the baseline protobuf surface for
+this plan.  The relevant message families are:
+
+\begin{itemize}
+  \item \code{ConfigureRequest}, \code{ConfigureResponse}, and
+  \code{ConfigureCLKsRequest} for high-level board configuration;
+  \item low-level AFE register, VGAIN, attenuation, bias, trim, offset, VBIAS
+  control, AFE reset, AFE power-state, AFE alignment, and AFE function messages;
+  \item trigger counter snapshots with threshold, record, busy, and full counts;
+  \item \code{GeneralInfo} with bias and several rail readbacks;
+  \item \code{ReadSystemStatusRequest} and \code{SystemStatusSnapshot} for
+  Kria PS local time, server uptime, hostname, kernel/Petalinux status,
+  \code{xmutil} application status, chip-configuration status, endpoint status,
+  I2C-port availability, SFP monitors, fan status, temperatures, and generic
+  PS-exposed values;
+  \item \code{ControlEnvelopeV2} with direction, message type, payload,
+  \code{task_id}, \code{msg_id}, \code{correl_id}, route, and timestamp.
+\end{itemize}
+
+Development protobufs may also contain spybuffer dump messages.  They should be
+treated as out of scope for deployment and excluded from the OPC-UA bridge
+allowlist, Ignition views, and commissioning acceptance tests unless a later
+deployment decision explicitly restores them.
+
+The schema is sufficient for a first shared DAQ/slow-controls bridge.  It is
+not yet sufficient as the final DAPHNE variable registry because it does not
+encode authority handoff, alarm class, historian policy, gateware health
+semantics, or the full monitor snapshot needed by Ignition.
+
+\end{document}
