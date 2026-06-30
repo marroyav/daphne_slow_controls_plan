@@ -127,6 +127,20 @@ DPS and WIEC references &
 PLC/DPS interlock requirements and WIEC fan/heater cabling reference. &
 \edms{2401090}; \edms{3342150} \\
 \addlinespace
+Rack installation and rack-protection references &
+VD/HD rack assignment context, DAQ rack build reference, and major equipment context
+used to align PDU/rack-protection planning with installation records. &
+\edms{2741879/1}; \edms{2429058/3}; \edms{2794420/1};
+\edms{2314935}; \edms{2589615} \\
+\addlinespace
+Candidate intelligent PDU profiles &
+Candidate rack-PDU profiles for detector-electronics, top-plate detector-electronics,
+and DAQ/server rack vertical slices; final model selection remains an installation
+and procurement decision. &
+\href{https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5}{Raritan PX3-5170V-E2F5};
+\href{https://www.raritan.com/product-selector/pdu-detail/px3-5147r}{Raritan PX3-5147R};
+\href{https://www.raritan.com/product-selector/pdu-detail/PX3-5701U}{Raritan PX3-5701U} \\
+\addlinespace
 DAPHNE slow-controls planning repository &
 DAPHNE topology, authority hierarchy, OPC-UA bridge proposal, and DAPHNE variable
 registry draft. &
@@ -164,6 +178,10 @@ SVG, PDF, and static topology views. &
   \item Detector protection must remain independent of Linux, ZMQ, OPC-UA, and Ignition
   where loss of those layers is a credible failure mode.  DPS PLCs and supply-side
   inhibits are the hard-action path.
+  \item Rack protection must be modeled as part of slow controls, even when the action is
+  local to the PDU or facility dry-contact chain.  Ignition should monitor, alarm, log,
+  and guide recovery, but smoke, high-temperature, water, and fail-safe relay actions
+  must not depend on the HMI being alive.
   \item Development should proceed through emulators plus vertical slices.  Emulators
   unblock tag generation, Ignition pages, alarms, SFCs, and database load tests before
   all detector hardware is available.
@@ -248,7 +266,17 @@ OPC-UA namespace, alarm thresholds, and historian policy. \\
 PDU and rack services &
 PDUs appear across slow-control, BDE, PDS, TDE, DAQ, server, and auxiliary racks. &
 Use SNMP-to-OPC-UA for PDU telemetry and alarm templates; map PDU outlets to
-affected loads through HWDB or a controlled rack-power table. \\
+affected loads through HWDB or a controlled rack-power table.  Candidate profiles
+include detector-electronics, top-plate detector-electronics, and DAQ/server rack
+PDUs with outlet metering/switching and environmental-sensor support. \\
+\addlinespace
+Rack protection sensors and interlocks &
+Rack-local smoke, over-temperature, water, sensor-health, fail-safe relay, audible
+alarm, and facility dry-contact signals. &
+Keep the fast protective action local to the rack/PDU/facility-safety chain where
+required; expose status, trip reason, sensor health, reset state, proof-test state,
+and affected outlet/load map through slow controls.  The network-switch outlet
+exception must be explicit so remote diagnosis remains possible after a rack trip. \\
 \bottomrule
 \end{longtable}
 
@@ -267,6 +295,8 @@ The native protocol varies by device class:
   \item SNMP/MIB: Wiener/ISEG supplies, PDUs, network switches, GPS-OS, rack infrastructure.
   \item IPMI/BMC: DAQ and SC servers, rackmount hosts, uTCA/MCH where appropriate.
   \item PLC/EtherCAT/native OPC-UA: DPS, PoF laser box, cameras/LEDs, LAr level transmitters.
+  \item PDU-local logic and dry contacts: rack smoke, high-temperature, water, sensor-health,
+  and fail-safe relay actions that must remain effective during Linux, network, or HMI loss.
   \item LabVIEW/cRIO to OPC-UA: Heinzinger/cRIO, RTD/cRIO, purity monitor/digitizer, selected
   calibration and instrumentation devices.
   \item BACnet: Metasys/building automation.
@@ -447,9 +477,73 @@ automation, FBG, RTDs, and other environmental sensors provide context and, in s
 hard vetoes.  The development plan must treat them as first-class sources, not as afterthought
 screen widgets.
 
+The rack-protection part of the plan should be represented explicitly in HWDB/topology records:
+each PDU has a model/profile, rack location, network identity, outlet list, outlet-to-load map,
+sensor ports, local protection configuration, facility dry-contact connection, and recovery owner.
+The slow-controls bridge polls and commands the intelligent PDU where allowed, but the trip path
+for smoke, high temperature, water, and fail-safe relay actions is rack-local or facility-local.
+
+\begin{longtable}{L{0.22\textwidth} L{0.35\textwidth} L{0.33\textwidth}}
+\toprule
+\textbf{Rack-protection item} & \textbf{Slow-controls representation} & \textbf{Required behavior} \\
+\midrule
+\endhead
+Intelligent rack PDU &
+HWDB identity, model/profile, rack/slot, network endpoint, SNMP credentials class,
+firmware, outlet list, inlet/branch/outlet telemetry, and command authority. &
+Expose line voltage/current/power/energy, breaker/load status, outlet state, alarms,
+last poll time, and stale state through OPC-UA.  Outlet switching requires an audited
+authority path. \\
+\addlinespace
+Outlet-to-load map &
+Per-outlet affected load: server, switch, DAPHNE/Kria/GIZMO endpoint, uTCA crate,
+power supply, fan/heater, or auxiliary load. &
+Any outlet trip or commanded off state must resolve to affected subsystem, detector
+region where applicable, response owner, and DAQ/status consequence. \\
+\addlinespace
+Network-switch outlet exception &
+Explicit PDU outlet class for the local control-network switch or management path. &
+Rack trip logic may remove power from utilization equipment while keeping the
+network path powered when that is the approved recovery mode.  The exception must be
+visible in topology and proof tests. \\
+\addlinespace
+Smoke sensor &
+Sensor identity, PDU input port, health status, alarm state, trip latch, and proof-test
+record. &
+Smoke trip removes power from mapped utilization outlets and opens the facility
+safety dry contact if required by the installation design. \\
+\addlinespace
+Temperature sensor &
+Sensor identity, measured temperature, warning threshold, trip threshold, stale state,
+and proof-test record. &
+High-temperature trip follows the same mapped outlet and dry-contact behavior as the
+smoke trip.  Threshold values must be controlled configuration, not page logic. \\
+\addlinespace
+Water sensor &
+Sensor identity, input port, health state, alarm/trip state, and recovery workflow. &
+Water detection becomes an alarm or trip according to rack class and approved
+installation procedure; the state is historized even if the action is local. \\
+\addlinespace
+Fail-safe relay / dry contact &
+Normal-closed/normal-open convention, facility endpoint, PDU logic source, cable
+identity, and test status. &
+Loss of sensor cable, failed sensor head, or rack-protection logic fault must fail
+to the approved state and be visible to DPS/facility safety where connected. \\
+\addlinespace
+Audible/local alarm &
+Local alarm state, silenced state, reset authority, and response owner. &
+Local alarm behavior must not be the only indication; Ignition records active
+duration, acknowledgement, and recovery actions. \\
+\bottomrule
+\end{longtable}
+
 Acceptance tests:
 \begin{itemize}
   \item PDU alarms include affected rack, outlet/load mapping, response owner, and alarm class.
+  \item Smoke, high-temperature, water, disconnected-sensor, and failed-relay test cases produce
+  the expected local PDU/facility action and the expected OPC-UA/Ignition state.
+  \item PDU network loss is distinguishable from rack power trip: local protection continues,
+  the last known state is marked stale, and the approved recovery path is visible to operators.
   \item Rack/environment faults map to affected subsystem pages and detector-status summaries.
   \item Building/BACnet and cryogenic imported tags carry timestamp, quality, stale state, and
   operational owner.
@@ -492,8 +586,8 @@ configuration.  Required first views are:
   \item control: bridge-to-OPC-UA publication paths and command/monitor authority surfaces;
   \item network: ZMQ, SNMP, IPMI/BMC, BACnet, native OPC-UA, and PLC/native paths;
   \item power: PDUs, MPV/MPOD/PL506/ISEG/Heinzinger supplies, affected loads, and permits;
-  \item protection: DPS PLC inputs, supply-side inhibits, hard trips, and Ignition-only alarms
-  kept outside the hard-action path.
+  \item protection: PDU-local smoke/temperature/water trips, dry contacts, DPS PLC inputs,
+  supply-side inhibits, hard trips, and Ignition-only alarms kept outside the hard-action path.
 \end{itemize}
 
 Generated diagrams are not a separate source of record.  If a diagram is wrong, the
@@ -558,6 +652,10 @@ and a recovery owner. \\
   LabVIEW/cRIO, and BACnet.
   \item Implement the first six vertical slices: PDU alarm, GIZMO monitor, DAPHNE/PDS board,
   BDE row startup, CRP-to-TDE mapping, and DPS hard inhibit.
+  \item Select the candidate rack PDU profiles for the first prototype and record the model,
+  sensor inputs, outlet map, network-switch exception, and dry-contact path in HWDB/topology.
+  \item Define the rack-protection proof tests for smoke, high temperature, water, disconnected
+  sensor, loose sensor head, PDU network loss, outlet trip, and remote power-cycle recovery.
   \item Decide which PDS power-line measurements are exposed by DAPHNE, by a separate PDS
   power-control device, or by both.
   \item Decide the production control device for PoF laser boxes and lock its OPC-UA path.

@@ -5,197 +5,197 @@
  -->
 <!-- Title: SlowControlsTopology Pages: 1 -->
 <svg preserveAspectRatio="xMidYMid meet" width="100%" height="100%"
- viewBox="0.00 0.00 3431.19 1954.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 1929.2)">
+ viewBox="0.00 0.00 6229.55 2178.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 2153.2)">
 <title>SlowControlsTopology</title>
-<polygon fill="#071421" stroke="transparent" points="-25.2,25.2 -25.2,-1929.2 3405.99,-1929.2 3405.99,25.2 -25.2,25.2"/>
-<text text-anchor="middle" x="233.5" y="-1880.8" font-family="Arial" font-size="24.00" fill="#edf8ff">FD2&#45;VD Slow Controls Topology &#45; All View</text>
+<polygon fill="#071421" stroke="transparent" points="-25.2,25.2 -25.2,-2153.2 6204.35,-2153.2 6204.35,25.2 -25.2,25.2"/>
+<text text-anchor="middle" x="233.5" y="-2104.8" font-family="Arial" font-size="24.00" fill="#edf8ff">FD2&#45;VD Slow Controls Topology &#45; All View</text>
 <g id="clust1" class="cluster">
 <title>cluster_BDE</title>
-<path fill="#0f2434" stroke="#456174" stroke-width="1.1" d="M1522.29,-185C1522.29,-185 2219.29,-185 2219.29,-185 2225.29,-185 2231.29,-191 2231.29,-197 2231.29,-197 2231.29,-451 2231.29,-451 2231.29,-457 2225.29,-463 2219.29,-463 2219.29,-463 1522.29,-463 1522.29,-463 1516.29,-463 1510.29,-457 1510.29,-451 1510.29,-451 1510.29,-197 1510.29,-197 1510.29,-191 1516.29,-185 1522.29,-185"/>
-<text text-anchor="middle" x="1532.29" y="-448.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">BDE</text>
+<path fill="#0f2434" stroke="#456174" stroke-width="1.1" d="M4394.65,-97C4394.65,-97 5022.15,-97 5022.15,-97 5028.15,-97 5034.15,-103 5034.15,-109 5034.15,-109 5034.15,-363 5034.15,-363 5034.15,-369 5028.15,-375 5022.15,-375 5022.15,-375 4394.65,-375 4394.65,-375 4388.65,-375 4382.65,-369 4382.65,-363 4382.65,-363 4382.65,-109 4382.65,-109 4382.65,-103 4388.65,-97 4394.65,-97"/>
+<text text-anchor="middle" x="4404.65" y="-360.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">BDE</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_CRP</title>
-<path fill="#102b2e" stroke="#456174" stroke-width="1.1" d="M852.79,-1564C852.79,-1564 2205.29,-1564 2205.29,-1564 2211.29,-1564 2217.29,-1570 2217.29,-1576 2217.29,-1576 2217.29,-1694 2217.29,-1694 2217.29,-1700 2211.29,-1706 2205.29,-1706 2205.29,-1706 852.79,-1706 852.79,-1706 846.79,-1706 840.79,-1700 840.79,-1694 840.79,-1694 840.79,-1576 840.79,-1576 840.79,-1570 846.79,-1564 852.79,-1564"/>
-<text text-anchor="middle" x="863.29" y="-1691.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">CRP</text>
+<path fill="#102b2e" stroke="#456174" stroke-width="1.1" d="M601,-1788C601,-1788 5008.15,-1788 5008.15,-1788 5014.15,-1788 5020.15,-1794 5020.15,-1800 5020.15,-1800 5020.15,-1918 5020.15,-1918 5020.15,-1924 5014.15,-1930 5008.15,-1930 5008.15,-1930 601,-1930 601,-1930 595,-1930 589,-1924 589,-1918 589,-1918 589,-1800 589,-1800 589,-1794 595,-1788 601,-1788"/>
+<text text-anchor="middle" x="611.5" y="-1915.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">CRP</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_DAQ_and_Timing</title>
-<path fill="#221f33" stroke="#456174" stroke-width="1.1" d="M1544.29,-978C1544.29,-978 2215.29,-978 2215.29,-978 2221.29,-978 2227.29,-984 2227.29,-990 2227.29,-990 2227.29,-1108 2227.29,-1108 2227.29,-1114 2221.29,-1120 2215.29,-1120 2215.29,-1120 1544.29,-1120 1544.29,-1120 1538.29,-1120 1532.29,-1114 1532.29,-1108 1532.29,-1108 1532.29,-990 1532.29,-990 1532.29,-984 1538.29,-978 1544.29,-978"/>
-<text text-anchor="middle" x="1589.29" y="-1105.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">DAQ and Timing</text>
+<path fill="#221f33" stroke="#456174" stroke-width="1.1" d="M3349.27,-1604C3349.27,-1604 5015.15,-1604 5015.15,-1604 5021.15,-1604 5027.15,-1610 5027.15,-1616 5027.15,-1616 5027.15,-1673 5027.15,-1673 5027.15,-1679 5021.15,-1685 5015.15,-1685 5015.15,-1685 3349.27,-1685 3349.27,-1685 3343.27,-1685 3337.27,-1679 3337.27,-1673 3337.27,-1673 3337.27,-1616 3337.27,-1616 3337.27,-1610 3343.27,-1604 3349.27,-1604"/>
+<text text-anchor="middle" x="3394.27" y="-1670.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">DAQ and Timing</text>
 </g>
 <g id="clust4" class="cluster">
 <title>cluster_Facilities_and_DPS</title>
-<path fill="#302720" stroke="#456174" stroke-width="1.1" d="M20,-16C20,-16 1141.23,-16 1141.23,-16 1147.23,-16 1153.23,-22 1153.23,-28 1153.23,-28 1153.23,-133 1153.23,-133 1153.23,-139 1147.23,-145 1141.23,-145 1141.23,-145 20,-145 20,-145 14,-145 8,-139 8,-133 8,-133 8,-28 8,-28 8,-22 14,-16 20,-16"/>
-<text text-anchor="middle" x="71.5" y="-130.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Facilities and DPS</text>
+<path fill="#302720" stroke="#456174" stroke-width="1.1" d="M2673.22,-332C2673.22,-332 4069.15,-332 4069.15,-332 4075.15,-332 4081.15,-338 4081.15,-344 4081.15,-344 4081.15,-497 4081.15,-497 4081.15,-503 4075.15,-509 4069.15,-509 4069.15,-509 2673.22,-509 2673.22,-509 2667.22,-509 2661.22,-503 2661.22,-497 2661.22,-497 2661.22,-344 2661.22,-344 2661.22,-338 2667.22,-332 2673.22,-332"/>
+<text text-anchor="middle" x="2724.72" y="-494.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Facilities and DPS</text>
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_HVS</title>
-<path fill="#2a2430" stroke="#456174" stroke-width="1.1" d="M1435.29,-35C1435.29,-35 2199.79,-35 2199.79,-35 2205.79,-35 2211.79,-41 2211.79,-47 2211.79,-47 2211.79,-165 2211.79,-165 2211.79,-171 2205.79,-177 2199.79,-177 2199.79,-177 1435.29,-177 1435.29,-177 1429.29,-177 1423.29,-171 1423.29,-165 1423.29,-165 1423.29,-47 1423.29,-47 1423.29,-41 1429.29,-35 1435.29,-35"/>
-<text text-anchor="middle" x="1445.29" y="-162.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">HVS</text>
+<path fill="#2a2430" stroke="#456174" stroke-width="1.1" d="M4307.65,-383C4307.65,-383 5002.65,-383 5002.65,-383 5008.65,-383 5014.65,-389 5014.65,-395 5014.65,-395 5014.65,-513 5014.65,-513 5014.65,-519 5008.65,-525 5002.65,-525 5002.65,-525 4307.65,-525 4307.65,-525 4301.65,-525 4295.65,-519 4295.65,-513 4295.65,-513 4295.65,-395 4295.65,-395 4295.65,-389 4301.65,-383 4307.65,-383"/>
+<text text-anchor="middle" x="4317.65" y="-510.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">HVS</text>
 </g>
 <g id="clust6" class="cluster">
 <title>cluster_Network_and_Racks</title>
-<path fill="#1f2c24" stroke="#456174" stroke-width="1.1" d="M958.79,-1414C958.79,-1414 2186.79,-1414 2186.79,-1414 2192.79,-1414 2198.79,-1420 2198.79,-1426 2198.79,-1426 2198.79,-1544 2198.79,-1544 2198.79,-1550 2192.79,-1556 2186.79,-1556 2186.79,-1556 958.79,-1556 958.79,-1556 952.79,-1556 946.79,-1550 946.79,-1544 946.79,-1544 946.79,-1426 946.79,-1426 946.79,-1420 952.79,-1414 958.79,-1414"/>
-<text text-anchor="middle" x="1013.79" y="-1541.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Network and Racks</text>
+<path fill="#1f2c24" stroke="#456174" stroke-width="1.1" d="M711,-584C711,-584 4989.65,-584 4989.65,-584 4995.65,-584 5001.65,-590 5001.65,-596 5001.65,-596 5001.65,-930 5001.65,-930 5001.65,-936 4995.65,-942 4989.65,-942 4989.65,-942 711,-942 711,-942 705,-942 699,-936 699,-930 699,-930 699,-596 699,-596 699,-590 705,-584 711,-584"/>
+<text text-anchor="middle" x="766" y="-927.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Network and Racks</text>
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_PDS</title>
-<path fill="#2b2632" stroke="#456174" stroke-width="1.1" d="M943.79,-560C943.79,-560 2223.79,-560 2223.79,-560 2229.79,-560 2235.79,-566 2235.79,-572 2235.79,-572 2235.79,-900 2235.79,-900 2235.79,-906 2229.79,-912 2223.79,-912 2223.79,-912 943.79,-912 943.79,-912 937.79,-912 931.79,-906 931.79,-900 931.79,-900 931.79,-572 931.79,-572 931.79,-566 937.79,-560 943.79,-560"/>
-<text text-anchor="middle" x="953.79" y="-897.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">PDS</text>
+<path fill="#2b2632" stroke="#456174" stroke-width="1.1" d="M692,-986C692,-986 5021.15,-986 5021.15,-986 5027.15,-986 5033.15,-992 5033.15,-998 5033.15,-998 5033.15,-1258 5033.15,-1258 5033.15,-1264 5027.15,-1270 5021.15,-1270 5021.15,-1270 692,-1270 692,-1270 686,-1270 680,-1264 680,-1258 680,-1258 680,-998 680,-998 680,-992 686,-986 692,-986"/>
+<text text-anchor="middle" x="702" y="-1255.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">PDS</text>
 </g>
 <g id="clust8" class="cluster">
 <title>cluster_Slow_Controls_Core</title>
-<path fill="#0f2434" stroke="#456174" stroke-width="1.1" d="M69.97,-1714C69.97,-1714 3360.79,-1714 3360.79,-1714 3366.79,-1714 3372.79,-1720 3372.79,-1726 3372.79,-1726 3372.79,-1850 3372.79,-1850 3372.79,-1856 3366.79,-1862 3360.79,-1862 3360.79,-1862 69.97,-1862 69.97,-1862 63.97,-1862 57.97,-1856 57.97,-1850 57.97,-1850 57.97,-1726 57.97,-1726 57.97,-1720 63.97,-1714 69.97,-1714"/>
-<text text-anchor="middle" x="124.47" y="-1847.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Slow Controls Core</text>
+<path fill="#0f2434" stroke="#456174" stroke-width="1.1" d="M20,-1938C20,-1938 6159.15,-1938 6159.15,-1938 6165.15,-1938 6171.15,-1944 6171.15,-1950 6171.15,-1950 6171.15,-2074 6171.15,-2074 6171.15,-2080 6165.15,-2086 6159.15,-2086 6159.15,-2086 20,-2086 20,-2086 14,-2086 8,-2080 8,-2074 8,-2074 8,-1950 8,-1950 8,-1944 14,-1938 20,-1938"/>
+<text text-anchor="middle" x="74.5" y="-2071.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Slow Controls Core</text>
 </g>
 <g id="clust9" class="cluster">
 <title>cluster_TDE</title>
-<path fill="#102b2e" stroke="#456174" stroke-width="1.1" d="M1438.29,-1128C1438.29,-1128 2209.79,-1128 2209.79,-1128 2215.79,-1128 2221.79,-1134 2221.79,-1140 2221.79,-1140 2221.79,-1394 2221.79,-1394 2221.79,-1400 2215.79,-1406 2209.79,-1406 2209.79,-1406 1438.29,-1406 1438.29,-1406 1432.29,-1406 1426.29,-1400 1426.29,-1394 1426.29,-1394 1426.29,-1140 1426.29,-1140 1426.29,-1134 1432.29,-1128 1438.29,-1128"/>
-<text text-anchor="middle" x="1448.29" y="-1391.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">TDE</text>
+<path fill="#102b2e" stroke="#456174" stroke-width="1.1" d="M3243.27,-1386C3243.27,-1386 5012.65,-1386 5012.65,-1386 5018.65,-1386 5024.65,-1392 5024.65,-1398 5024.65,-1398 5024.65,-1584 5024.65,-1584 5024.65,-1590 5018.65,-1596 5012.65,-1596 5012.65,-1596 3243.27,-1596 3243.27,-1596 3237.27,-1596 3231.27,-1590 3231.27,-1584 3231.27,-1584 3231.27,-1398 3231.27,-1398 3231.27,-1392 3237.27,-1386 3243.27,-1386"/>
+<text text-anchor="middle" x="3253.27" y="-1581.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">TDE</text>
 </g>
 <g id="clust10" class="cluster">
 <title>cluster_Topology_Source</title>
-<path fill="#221f33" stroke="#456174" stroke-width="1.1" d="M454.36,-471C454.36,-471 2202.79,-471 2202.79,-471 2208.79,-471 2214.79,-477 2214.79,-483 2214.79,-483 2214.79,-540 2214.79,-540 2214.79,-546 2208.79,-552 2202.79,-552 2202.79,-552 454.36,-552 454.36,-552 448.36,-552 442.36,-546 442.36,-540 442.36,-540 442.36,-483 442.36,-483 442.36,-477 448.36,-471 454.36,-471"/>
-<text text-anchor="middle" x="500.86" y="-537.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Topology Source</text>
+<path fill="#221f33" stroke="#456174" stroke-width="1.1" d="M291,-8C291,-8 5005.65,-8 5005.65,-8 5011.65,-8 5017.65,-14 5017.65,-20 5017.65,-20 5017.65,-77 5017.65,-77 5017.65,-83 5011.65,-89 5005.65,-89 5005.65,-89 291,-89 291,-89 285,-89 279,-83 279,-77 279,-77 279,-20 279,-20 279,-14 285,-8 291,-8"/>
+<text text-anchor="middle" x="337.5" y="-74.6" font-family="Arial" font-size="13.00" fill="#e8f7ff">Topology Source</text>
 </g>
 <!-- bde_zmq_bridge -->
 <g id="node1" class="node">
 <title>bde_zmq_bridge</title>
 <g id="a_node1"><a xlink:href="https://edms.cern.ch/document/3362709" xlink:title="BDE ZMQ to OPC&#45;UA bridge" target="_top">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2223.29,-433 2055.29,-433 2055.29,-429 2051.29,-429 2051.29,-425 2055.29,-425 2055.29,-405 2051.29,-405 2051.29,-401 2055.29,-401 2055.29,-397 2223.29,-397 2223.29,-433"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2055.29,-429 2059.29,-429 2059.29,-425 2055.29,-425 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2055.29,-405 2059.29,-405 2059.29,-401 2055.29,-401 "/>
-<text text-anchor="middle" x="2139.29" y="-412.2" font-family="Arial" font-size="11.00" fill="#0b2f25">BDE ZMQ to OPC&#45;UA bridge</text>
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5026.15,-345 4858.15,-345 4858.15,-341 4854.15,-341 4854.15,-337 4858.15,-337 4858.15,-317 4854.15,-317 4854.15,-313 4858.15,-313 4858.15,-309 5026.15,-309 5026.15,-345"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4858.15,-341 4862.15,-341 4862.15,-337 4858.15,-337 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4858.15,-317 4862.15,-317 4862.15,-313 4858.15,-313 "/>
+<text text-anchor="middle" x="4942.15" y="-324.2" font-family="Arial" font-size="11.00" fill="#0b2f25">BDE ZMQ to OPC&#45;UA bridge</text>
 </a>
 </g>
 </g>
 <!-- opcua_namespace -->
-<g id="node40" class="node">
+<g id="node51" class="node">
 <title>opcua_namespace</title>
-<g id="a_node40"><a xlink:title="OPC&#45;UA namespaces">
-<path fill="#e7f4ff" stroke="#3f87b5" stroke-width="1.3" d="M2492.79,-1758C2492.79,-1758 2383.79,-1758 2383.79,-1758 2377.79,-1758 2371.79,-1752 2371.79,-1746 2371.79,-1746 2371.79,-1734 2371.79,-1734 2371.79,-1728 2377.79,-1722 2383.79,-1722 2383.79,-1722 2492.79,-1722 2492.79,-1722 2498.79,-1722 2504.79,-1728 2504.79,-1734 2504.79,-1734 2504.79,-1746 2504.79,-1746 2504.79,-1752 2498.79,-1758 2492.79,-1758"/>
-<text text-anchor="middle" x="2438.29" y="-1737.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">OPC&#45;UA namespaces</text>
+<g id="a_node51"><a xlink:title="OPC&#45;UA namespaces">
+<path fill="#e7f4ff" stroke="#3f87b5" stroke-width="1.3" d="M5291.15,-1982C5291.15,-1982 5182.15,-1982 5182.15,-1982 5176.15,-1982 5170.15,-1976 5170.15,-1970 5170.15,-1970 5170.15,-1958 5170.15,-1958 5170.15,-1952 5176.15,-1946 5182.15,-1946 5182.15,-1946 5291.15,-1946 5291.15,-1946 5297.15,-1946 5303.15,-1952 5303.15,-1958 5303.15,-1958 5303.15,-1970 5303.15,-1970 5303.15,-1976 5297.15,-1982 5291.15,-1982"/>
+<text text-anchor="middle" x="5236.65" y="-1961.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">OPC&#45;UA namespaces</text>
 </a>
 </g>
 </g>
 <!-- bde_zmq_bridge&#45;&gt;opcua_namespace -->
-<g id="edge29" class="edge">
+<g id="edge43" class="edge">
 <title>bde_zmq_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge29"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2185.82,-433.2C2202.45,-441.01 2220.83,-451.11 2235.79,-463 2291.87,-507.58 2311.6,-520.71 2338.79,-587 2426.52,-800.91 2436.12,-1562.2 2437.16,-1713.68"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2434.36,-1714.01 2437.22,-1722 2439.96,-1713.98 2434.36,-1714.01"/>
+<g id="a_edge43"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M4981.81,-345.13C4998.39,-353.47 5017.68,-363.96 5034.15,-375 5040.35,-379.15 5133.78,-454.35 5137.15,-461 5206.73,-597.89 5231.55,-1748.92 5235.17,-1937.82"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5232.37,-1937.89 5235.33,-1945.84 5237.97,-1937.79 5232.37,-1937.89"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-590" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-464" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- bde_power_bridge -->
 <g id="node2" class="node">
 <title>bde_power_bridge</title>
 <g id="a_node2"><a xlink:title="BDE power bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2197.29,-297 2081.29,-297 2081.29,-293 2077.29,-293 2077.29,-289 2081.29,-289 2081.29,-269 2077.29,-269 2077.29,-265 2081.29,-265 2081.29,-261 2197.29,-261 2197.29,-297"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2081.29,-293 2085.29,-293 2085.29,-289 2081.29,-289 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2081.29,-269 2085.29,-269 2085.29,-265 2081.29,-265 "/>
-<text text-anchor="middle" x="2139.29" y="-276.2" font-family="Arial" font-size="11.00" fill="#0b2f25">BDE power bridge</text>
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5000.15,-209 4884.15,-209 4884.15,-205 4880.15,-205 4880.15,-201 4884.15,-201 4884.15,-181 4880.15,-181 4880.15,-177 4884.15,-177 4884.15,-173 5000.15,-173 5000.15,-209"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4884.15,-205 4888.15,-205 4888.15,-201 4884.15,-201 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4884.15,-181 4888.15,-181 4888.15,-177 4884.15,-177 "/>
+<text text-anchor="middle" x="4942.15" y="-188.2" font-family="Arial" font-size="11.00" fill="#0b2f25">BDE power bridge</text>
 </a>
 </g>
 </g>
 <!-- bde_power_bridge&#45;&gt;opcua_namespace -->
-<g id="edge31" class="edge">
+<g id="edge45" class="edge">
 <title>bde_power_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge31"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2171.14,-297.22C2216.96,-326.19 2301.6,-387.51 2338.79,-465 2394.74,-581.56 2430.42,-1541.73 2436.4,-1713.69"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.61,-1714.03 2436.68,-1721.93 2439.2,-1713.84 2433.61,-1714.03"/>
+<g id="a_edge45"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M4960.94,-209.39C4983.45,-232.53 5023.59,-273.31 5059.15,-307 5092.97,-339.04 5116.86,-335.07 5137.15,-377 5207.91,-523.22 5231.82,-1742.22 5235.22,-1937.62"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5232.42,-1937.95 5235.36,-1945.9 5238.02,-1937.85 5232.42,-1937.95"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-468" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-380" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- pl506_supplies -->
 <g id="node3" class="node">
 <title>pl506_supplies</title>
 <g id="a_node3"><a xlink:title="PL506 power supplies">
-<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1671.79,-297C1671.79,-297 1562.79,-297 1562.79,-297 1556.79,-297 1550.79,-291 1550.79,-285 1550.79,-285 1550.79,-273 1550.79,-273 1550.79,-267 1556.79,-261 1562.79,-261 1562.79,-261 1671.79,-261 1671.79,-261 1677.79,-261 1683.79,-267 1683.79,-273 1683.79,-273 1683.79,-285 1683.79,-285 1683.79,-291 1677.79,-297 1671.79,-297"/>
-<text text-anchor="middle" x="1617.29" y="-276.2" font-family="Arial" font-size="11.00" fill="#4a1f12">PL506 power supplies</text>
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M4544.15,-209C4544.15,-209 4435.15,-209 4435.15,-209 4429.15,-209 4423.15,-203 4423.15,-197 4423.15,-197 4423.15,-185 4423.15,-185 4423.15,-179 4429.15,-173 4435.15,-173 4435.15,-173 4544.15,-173 4544.15,-173 4550.15,-173 4556.15,-179 4556.15,-185 4556.15,-185 4556.15,-197 4556.15,-197 4556.15,-203 4550.15,-209 4544.15,-209"/>
+<text text-anchor="middle" x="4489.65" y="-188.2" font-family="Arial" font-size="11.00" fill="#4a1f12">PL506 power supplies</text>
 </a>
 </g>
 </g>
 <!-- pl506_supplies&#45;&gt;bde_power_bridge -->
-<g id="edge30" class="edge">
+<g id="edge44" class="edge">
 <title>pl506_supplies&#45;&gt;bde_power_bridge</title>
-<g id="a_edge30"><a xlink:title="protocol: SNMP/native">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1683.88,-279C1783.87,-279 1973.29,-279 2073.06,-279"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2073.26,-281.8 2081.26,-279 2073.26,-276.2 2073.26,-281.8"/>
+<g id="a_edge44"><a xlink:title="protocol: SNMP/native">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4556.16,-191C4641.74,-191 4790.7,-191 4876.07,-191"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4876.13,-193.8 4884.13,-191 4876.13,-188.2 4876.13,-193.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-282" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/native</text>
+<text text-anchor="middle" x="4769.15" y="-194" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/native</text>
 </g>
 <!-- ptc_endpoints -->
 <g id="node4" class="node">
 <title>ptc_endpoints</title>
 <g id="a_node4"><a xlink:title="PTC endpoints\nplanning scale: 80">
-<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1702.29,-433C1702.29,-433 1532.29,-433 1532.29,-433 1526.29,-433 1520.29,-427 1520.29,-421 1520.29,-421 1520.29,-409 1520.29,-409 1520.29,-403 1526.29,-397 1532.29,-397 1532.29,-397 1702.29,-397 1702.29,-397 1708.29,-397 1714.29,-403 1714.29,-409 1714.29,-409 1714.29,-421 1714.29,-421 1714.29,-427 1708.29,-433 1702.29,-433"/>
-<text text-anchor="middle" x="1617.29" y="-412.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">PTC endpoints\nplanning scale: 80</text>
+<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M4574.65,-345C4574.65,-345 4404.65,-345 4404.65,-345 4398.65,-345 4392.65,-339 4392.65,-333 4392.65,-333 4392.65,-321 4392.65,-321 4392.65,-315 4398.65,-309 4404.65,-309 4404.65,-309 4574.65,-309 4574.65,-309 4580.65,-309 4586.65,-315 4586.65,-321 4586.65,-321 4586.65,-333 4586.65,-333 4586.65,-339 4580.65,-345 4574.65,-345"/>
+<text text-anchor="middle" x="4489.65" y="-324.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">PTC endpoints\nplanning scale: 80</text>
 </a>
 </g>
 </g>
 <!-- ptc_endpoints&#45;&gt;bde_zmq_bridge -->
-<g id="edge28" class="edge">
+<g id="edge42" class="edge">
 <title>ptc_endpoints&#45;&gt;bde_zmq_bridge</title>
-<g id="a_edge28"><a xlink:title="protocol: ZMQ/protobuf">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1714.57,-415C1809.57,-415 1953.72,-415 2046.96,-415"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2046.98,-417.8 2054.98,-415 2046.98,-412.2 2046.98,-417.8"/>
+<g id="a_edge42"><a xlink:title="protocol: ZMQ/protobuf">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4586.74,-327C4664.53,-327 4773.37,-327 4849.85,-327"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4850.07,-329.8 4858.07,-327 4850.07,-324.2 4850.07,-329.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-418" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/protobuf</text>
+<text text-anchor="middle" x="4769.15" y="-330" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/protobuf</text>
 </g>
 <!-- wib_endpoints -->
 <g id="node5" class="node">
 <title>wib_endpoints</title>
 <g id="a_node5"><a xlink:title="WIB endpoints\nplanning scale: 480">
-<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1704.29,-365C1704.29,-365 1530.29,-365 1530.29,-365 1524.29,-365 1518.29,-359 1518.29,-353 1518.29,-353 1518.29,-341 1518.29,-341 1518.29,-335 1524.29,-329 1530.29,-329 1530.29,-329 1704.29,-329 1704.29,-329 1710.29,-329 1716.29,-335 1716.29,-341 1716.29,-341 1716.29,-353 1716.29,-353 1716.29,-359 1710.29,-365 1704.29,-365"/>
-<text text-anchor="middle" x="1617.29" y="-344.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">WIB endpoints\nplanning scale: 480</text>
+<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M4576.65,-277C4576.65,-277 4402.65,-277 4402.65,-277 4396.65,-277 4390.65,-271 4390.65,-265 4390.65,-265 4390.65,-253 4390.65,-253 4390.65,-247 4396.65,-241 4402.65,-241 4402.65,-241 4576.65,-241 4576.65,-241 4582.65,-241 4588.65,-247 4588.65,-253 4588.65,-253 4588.65,-265 4588.65,-265 4588.65,-271 4582.65,-277 4576.65,-277"/>
+<text text-anchor="middle" x="4489.65" y="-256.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">WIB endpoints\nplanning scale: 480</text>
 </a>
 </g>
 </g>
 <!-- wib_endpoints&#45;&gt;bde_zmq_bridge -->
-<g id="edge27" class="edge">
+<g id="edge41" class="edge">
 <title>wib_endpoints&#45;&gt;bde_zmq_bridge</title>
-<g id="a_edge27"><a xlink:title="protocol: ZMQ/protobuf">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1716.51,-358.09C1797.45,-367.47 1915.2,-381.62 2017.79,-396 2027.31,-397.33 2037.23,-398.79 2047.13,-400.29"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2046.72,-403.06 2055.05,-401.49 2047.56,-397.52 2046.72,-403.06"/>
+<g id="a_edge41"><a xlink:title="protocol: ZMQ/protobuf">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4588.78,-272.93C4655.48,-282.51 4745.69,-295.67 4825.15,-308 4833.18,-309.24 4841.51,-310.56 4849.86,-311.9"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4849.52,-314.68 4857.86,-313.18 4850.4,-309.15 4849.52,-314.68"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-399" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/protobuf</text>
+<text text-anchor="middle" x="4769.15" y="-311" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/protobuf</text>
 </g>
 <!-- wiec_fans_heaters -->
 <g id="node6" class="node">
 <title>wiec_fans_heaters</title>
 <g id="a_node6"><a xlink:href="https://edms.cern.ch/document/3342150" xlink:title="WIEC fans and heaters" target="_top">
-<path fill="#f4e5c4" stroke="#b48225" stroke-width="1.3" d="M1674.79,-229C1674.79,-229 1559.79,-229 1559.79,-229 1553.79,-229 1547.79,-223 1547.79,-217 1547.79,-217 1547.79,-205 1547.79,-205 1547.79,-199 1553.79,-193 1559.79,-193 1559.79,-193 1674.79,-193 1674.79,-193 1680.79,-193 1686.79,-199 1686.79,-205 1686.79,-205 1686.79,-217 1686.79,-217 1686.79,-223 1680.79,-229 1674.79,-229"/>
-<text text-anchor="middle" x="1617.29" y="-208.2" font-family="Arial" font-size="11.00" fill="#4b3307">WIEC fans and heaters</text>
+<path fill="#f4e5c4" stroke="#b48225" stroke-width="1.3" d="M4547.15,-141C4547.15,-141 4432.15,-141 4432.15,-141 4426.15,-141 4420.15,-135 4420.15,-129 4420.15,-129 4420.15,-117 4420.15,-117 4420.15,-111 4426.15,-105 4432.15,-105 4432.15,-105 4547.15,-105 4547.15,-105 4553.15,-105 4559.15,-111 4559.15,-117 4559.15,-117 4559.15,-129 4559.15,-129 4559.15,-135 4553.15,-141 4547.15,-141"/>
+<text text-anchor="middle" x="4489.65" y="-120.2" font-family="Arial" font-size="11.00" fill="#4b3307">WIEC fans and heaters</text>
 </a>
 </g>
 </g>
 <!-- wiec_fans_heaters&#45;&gt;bde_power_bridge -->
-<g id="edge32" class="edge">
+<g id="edge46" class="edge">
 <title>wiec_fans_heaters&#45;&gt;bde_power_bridge</title>
-<g id="a_edge32"><a xlink:title="monitors">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M1686.95,-218.7C1766.62,-227.79 1901.88,-243.76 2017.79,-260 2035.7,-262.51 2055.08,-265.46 2072.95,-268.28"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2072.7,-271.07 2081.04,-269.56 2073.58,-265.54 2072.7,-271.07"/>
+<g id="a_edge46"><a xlink:title="monitors">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M4559.25,-132.7C4626.9,-142.35 4733.22,-157.74 4825.15,-172 4841.62,-174.55 4859.38,-177.41 4875.93,-180.12"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="4875.6,-182.9 4883.95,-181.43 4876.51,-177.38 4875.6,-182.9"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-263" font-family="Arial" font-size="10.00" fill="#bdefff">monitors</text>
+<text text-anchor="middle" x="4769.15" y="-175" font-family="Arial" font-size="10.00" fill="#bdefff">monitors</text>
 </g>
 <!-- bottom_crp_topology -->
 <g id="node7" class="node">
 <title>bottom_crp_topology</title>
 <g id="a_node7"><a xlink:href="https://edms.cern.ch/document/3416260" xlink:title="Bottom CRP topology map\n80 bottom CRPs; 160 CRUs" target="_top">
-<polygon fill="#e9edf2" stroke="#5b6675" stroke-width="1.3" points="1180.29,-1608 882.29,-1608 878.29,-1604 878.29,-1572 1176.29,-1572 1180.29,-1576 1180.29,-1608"/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1176.29,-1604 878.29,-1604 "/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1176.29,-1604 1176.29,-1572 "/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1176.29,-1604 1180.29,-1608 "/>
-<text text-anchor="middle" x="1029.29" y="-1587.2" font-family="Arial" font-size="11.00" fill="#17202a">Bottom CRP topology map\n80 bottom CRPs; 160 CRUs</text>
+<polygon fill="#e9edf2" stroke="#5b6675" stroke-width="1.3" points="928.5,-1900 630.5,-1900 626.5,-1896 626.5,-1864 924.5,-1864 928.5,-1868 928.5,-1900"/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="924.5,-1896 626.5,-1896 "/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="924.5,-1896 924.5,-1864 "/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="924.5,-1896 928.5,-1900 "/>
+<text text-anchor="middle" x="777.5" y="-1879.2" font-family="Arial" font-size="11.00" fill="#17202a">Bottom CRP topology map\n80 bottom CRPs; 160 CRUs</text>
 </a>
 </g>
 </g>
@@ -203,51 +203,51 @@
 <g id="node8" class="node">
 <title>crp_level_meter_bridge</title>
 <g id="a_node8"><a xlink:title="CRP level&#45;meter bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2209.29,-1675 2069.29,-1675 2069.29,-1671 2065.29,-1671 2065.29,-1667 2069.29,-1667 2069.29,-1647 2065.29,-1647 2065.29,-1643 2069.29,-1643 2069.29,-1639 2209.29,-1639 2209.29,-1675"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2069.29,-1671 2073.29,-1671 2073.29,-1667 2069.29,-1667 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2069.29,-1647 2073.29,-1647 2073.29,-1643 2069.29,-1643 "/>
-<text text-anchor="middle" x="2139.29" y="-1654.2" font-family="Arial" font-size="11.00" fill="#0b2f25">CRP level&#45;meter bridge</text>
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5012.15,-1899 4872.15,-1899 4872.15,-1895 4868.15,-1895 4868.15,-1891 4872.15,-1891 4872.15,-1871 4868.15,-1871 4868.15,-1867 4872.15,-1867 4872.15,-1863 5012.15,-1863 5012.15,-1899"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4872.15,-1895 4876.15,-1895 4876.15,-1891 4872.15,-1891 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4872.15,-1871 4876.15,-1871 4876.15,-1867 4872.15,-1867 "/>
+<text text-anchor="middle" x="4942.15" y="-1878.2" font-family="Arial" font-size="11.00" fill="#0b2f25">CRP level&#45;meter bridge</text>
 </a>
 </g>
 </g>
 <!-- crp_level_meter_bridge&#45;&gt;opcua_namespace -->
-<g id="edge36" class="edge">
+<g id="edge50" class="edge">
 <title>crp_level_meter_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge36"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2204.73,-1675.01C2251.94,-1688.2 2316.04,-1706.12 2364.99,-1719.8"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2364.26,-1722.5 2372.71,-1721.95 2365.76,-1717.1 2364.26,-1722.5"/>
+<g id="a_edge50"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5006.62,-1899.01C5053.02,-1912.17 5115.98,-1930.04 5164.15,-1943.71"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5163.6,-1946.46 5172.06,-1945.95 5165.13,-1941.08 5163.6,-1946.46"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-1713" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-1937" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- crp_level_meters -->
 <g id="node9" class="node">
 <title>crp_level_meters</title>
 <g id="a_node9"><a xlink:title="CRP level&#45;meter devices">
-<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="1617.29" cy="-1655" rx="103.48" ry="21.43"/>
-<text text-anchor="middle" x="1617.29" y="-1652.2" font-family="Arial" font-size="11.00" fill="#3f3000">CRP level&#45;meter devices</text>
+<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="4489.65" cy="-1879" rx="103.48" ry="21.43"/>
+<text text-anchor="middle" x="4489.65" y="-1876.2" font-family="Arial" font-size="11.00" fill="#3f3000">CRP level&#45;meter devices</text>
 </a>
 </g>
 </g>
 <!-- crp_level_meters&#45;&gt;crp_level_meter_bridge -->
-<g id="edge35" class="edge">
+<g id="edge49" class="edge">
 <title>crp_level_meters&#45;&gt;crp_level_meter_bridge</title>
-<g id="a_edge35"><a xlink:title="protocol: ZMQ/native">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1720.71,-1655.39C1820.81,-1655.78 1970.93,-1656.36 2061.27,-1656.7"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2061.27,-1659.5 2069.28,-1656.73 2061.29,-1653.9 2061.27,-1659.5"/>
+<g id="a_edge49"><a xlink:title="protocol: ZMQ/native">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4592.88,-1879.45C4675.16,-1879.82 4789.03,-1880.32 4863.85,-1880.66"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4863.86,-1883.46 4871.87,-1880.69 4863.89,-1877.86 4863.86,-1883.46"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1659" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/native</text>
+<text text-anchor="middle" x="4769.15" y="-1883" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/native</text>
 </g>
 <!-- top_crp_topology -->
 <g id="node10" class="node">
 <title>top_crp_topology</title>
 <g id="a_node10"><a xlink:href="https://edms.cern.ch/document/3416260" xlink:title="Top CRP topology map\n80 top CRPs; 160 CRUs; 7680 signal cables" target="_top">
-<polygon fill="#e9edf2" stroke="#5b6675" stroke-width="1.3" points="1209.79,-1676 852.79,-1676 848.79,-1672 848.79,-1640 1205.79,-1640 1209.79,-1644 1209.79,-1676"/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1205.79,-1672 848.79,-1672 "/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1205.79,-1672 1205.79,-1640 "/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1205.79,-1672 1209.79,-1676 "/>
-<text text-anchor="middle" x="1029.29" y="-1655.2" font-family="Arial" font-size="11.00" fill="#17202a">Top CRP topology map\n80 top CRPs; 160 CRUs; 7680 signal cables</text>
+<polygon fill="#e9edf2" stroke="#5b6675" stroke-width="1.3" points="958,-1832 601,-1832 597,-1828 597,-1796 954,-1796 958,-1800 958,-1832"/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="954,-1828 597,-1828 "/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="954,-1828 954,-1796 "/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="954,-1828 958,-1832 "/>
+<text text-anchor="middle" x="777.5" y="-1811.2" font-family="Arial" font-size="11.00" fill="#17202a">Top CRP topology map\n80 top CRPs; 160 CRUs; 7680 signal cables</text>
 </a>
 </g>
 </g>
@@ -255,264 +255,370 @@
 <g id="node11" class="node">
 <title>daq_network_bridge</title>
 <g id="a_node11"><a xlink:title="DAQ network SNMP bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2219.29,-1022 2059.29,-1022 2059.29,-1018 2055.29,-1018 2055.29,-1014 2059.29,-1014 2059.29,-994 2055.29,-994 2055.29,-990 2059.29,-990 2059.29,-986 2219.29,-986 2219.29,-1022"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2059.29,-1018 2063.29,-1018 2063.29,-1014 2059.29,-1014 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2059.29,-994 2063.29,-994 2063.29,-990 2059.29,-990 "/>
-<text text-anchor="middle" x="2139.29" y="-1001.2" font-family="Arial" font-size="11.00" fill="#0b2f25">DAQ network SNMP bridge</text>
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="4266.15,-1655 4106.15,-1655 4106.15,-1651 4102.15,-1651 4102.15,-1647 4106.15,-1647 4106.15,-1627 4102.15,-1627 4102.15,-1623 4106.15,-1623 4106.15,-1619 4266.15,-1619 4266.15,-1655"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4106.15,-1651 4110.15,-1651 4110.15,-1647 4106.15,-1647 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4106.15,-1627 4110.15,-1627 4110.15,-1623 4106.15,-1623 "/>
+<text text-anchor="middle" x="4186.15" y="-1634.2" font-family="Arial" font-size="11.00" fill="#0b2f25">DAQ network SNMP bridge</text>
 </a>
 </g>
 </g>
 <!-- daq_network_bridge&#45;&gt;opcua_namespace -->
-<g id="edge46" class="edge">
+<g id="edge60" class="edge">
 <title>daq_network_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge46"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2199.36,-1022.12C2246.41,-1040.02 2309.12,-1072.46 2338.79,-1125 2397.43,-1228.83 2428.14,-1610.22 2435.52,-1713.86"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2432.73,-1714.15 2436.09,-1721.93 2438.32,-1713.75 2432.73,-1714.15"/>
+<g id="a_edge60"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M4228.89,-1655.01C4248.74,-1662.79 4273.04,-1671.2 4295.65,-1676 4479.07,-1714.96 4984.18,-1629.56 5137.15,-1738 5204.19,-1785.52 5226.07,-1888.86 5232.83,-1937.58"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5230.08,-1938.17 5233.89,-1945.74 5235.64,-1937.45 5230.08,-1938.17"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-1128" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="4769.15" y="-1684" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- daq_servers_switches -->
 <g id="node12" class="node">
 <title>daq_servers_switches</title>
 <g id="a_node12"><a xlink:title="DAQ servers and switches">
-<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="1694.29,-1022 1691.29,-1026 1670.29,-1026 1667.29,-1022 1540.29,-1022 1540.29,-986 1694.29,-986 1694.29,-1022"/>
-<text text-anchor="middle" x="1617.29" y="-1001.2" font-family="Arial" font-size="11.00" fill="#2d2540">DAQ servers and switches</text>
+<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="3499.27,-1648 3496.27,-1652 3475.27,-1652 3472.27,-1648 3345.27,-1648 3345.27,-1612 3499.27,-1612 3499.27,-1648"/>
+<text text-anchor="middle" x="3422.27" y="-1627.2" font-family="Arial" font-size="11.00" fill="#2d2540">DAQ servers and switches</text>
 </a>
 </g>
 </g>
 <!-- daq_servers_switches&#45;&gt;daq_network_bridge -->
-<g id="edge45" class="edge">
+<g id="edge59" class="edge">
 <title>daq_servers_switches&#45;&gt;daq_network_bridge</title>
-<g id="a_edge45"><a xlink:title="protocol: SNMP/IPMI">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1694.46,-1004C1789.26,-1004 1950.82,-1004 2050.66,-1004"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2050.93,-1006.8 2058.93,-1004 2050.93,-1001.2 2050.93,-1006.8"/>
+<g id="a_edge59"><a xlink:title="protocol: SNMP/IPMI">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M3499.54,-1632.13C3583.32,-1634.37 3721.87,-1637.71 3841.27,-1639 3947.88,-1640.15 3974.54,-1640.03 4081.15,-1639 4086.55,-1638.95 4092.11,-1638.88 4097.71,-1638.8"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4097.99,-1641.6 4105.94,-1638.68 4097.9,-1636 4097.99,-1641.6"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1007" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/IPMI</text>
+<text text-anchor="middle" x="3723.27" y="-1641" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/IPMI</text>
 </g>
 <!-- daq_timing_bridge -->
 <g id="node13" class="node">
 <title>daq_timing_bridge</title>
 <g id="a_node13"><a xlink:href="https://edms.cern.ch/document/3449868" xlink:title="DAQ timing monitor bridge" target="_top">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2216.29,-1090 2062.29,-1090 2062.29,-1086 2058.29,-1086 2058.29,-1082 2062.29,-1082 2062.29,-1062 2058.29,-1062 2058.29,-1058 2062.29,-1058 2062.29,-1054 2216.29,-1054 2216.29,-1090"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2062.29,-1086 2066.29,-1086 2066.29,-1082 2062.29,-1082 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2062.29,-1062 2066.29,-1062 2066.29,-1058 2062.29,-1058 "/>
-<text text-anchor="middle" x="2139.29" y="-1069.2" font-family="Arial" font-size="11.00" fill="#0b2f25">DAQ timing monitor bridge</text>
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5019.15,-1648 4865.15,-1648 4865.15,-1644 4861.15,-1644 4861.15,-1640 4865.15,-1640 4865.15,-1620 4861.15,-1620 4861.15,-1616 4865.15,-1616 4865.15,-1612 5019.15,-1612 5019.15,-1648"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4865.15,-1644 4869.15,-1644 4869.15,-1640 4865.15,-1640 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4865.15,-1620 4869.15,-1620 4869.15,-1616 4865.15,-1616 "/>
+<text text-anchor="middle" x="4942.15" y="-1627.2" font-family="Arial" font-size="11.00" fill="#0b2f25">DAQ timing monitor bridge</text>
 </a>
 </g>
 </g>
 <!-- daq_timing_bridge&#45;&gt;opcua_namespace -->
-<g id="edge44" class="edge">
+<g id="edge58" class="edge">
 <title>daq_timing_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge44"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2187.98,-1090.04C2204.29,-1097.68 2221.9,-1107.69 2235.79,-1120 2297.7,-1174.85 2306.76,-1198.74 2338.79,-1275 2405.27,-1433.28 2428.75,-1641.4 2435.21,-1713.82"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2432.44,-1714.24 2435.92,-1721.97 2438.02,-1713.76 2432.44,-1714.24"/>
+<g id="a_edge58"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5019.54,-1624.32C5058.86,-1625.45 5105.14,-1633.62 5137.15,-1661 5221.5,-1733.13 5234.14,-1878.31 5235.66,-1937.73"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5232.86,-1937.91 5235.81,-1945.86 5238.46,-1937.81 5232.86,-1937.91"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-1278" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-1664" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- gpsdo_gib_mib_fib -->
 <g id="node14" class="node">
 <title>gpsdo_gib_mib_fib</title>
 <g id="a_node14"><a xlink:href="https://edms.cern.ch/document/3416252" xlink:title="GPS&#45;DO / GIB / MIB / FIB" target="_top">
-<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="1693.79,-1090 1690.79,-1094 1669.79,-1094 1666.79,-1090 1540.79,-1090 1540.79,-1054 1693.79,-1054 1693.79,-1090"/>
-<text text-anchor="middle" x="1617.29" y="-1069.2" font-family="Arial" font-size="11.00" fill="#2d2540">GPS&#45;DO / GIB / MIB / FIB</text>
+<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="4566.15,-1648 4563.15,-1652 4542.15,-1652 4539.15,-1648 4413.15,-1648 4413.15,-1612 4566.15,-1612 4566.15,-1648"/>
+<text text-anchor="middle" x="4489.65" y="-1627.2" font-family="Arial" font-size="11.00" fill="#2d2540">GPS&#45;DO / GIB / MIB / FIB</text>
 </a>
 </g>
 </g>
 <!-- gpsdo_gib_mib_fib&#45;&gt;daq_timing_bridge -->
-<g id="edge43" class="edge">
+<g id="edge57" class="edge">
 <title>gpsdo_gib_mib_fib&#45;&gt;daq_timing_bridge</title>
-<g id="a_edge43"><a xlink:title="protocol: SNMP/native">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1693.9,-1072C1789.66,-1072 1954.16,-1072 2053.91,-1072"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2054.16,-1074.8 2062.16,-1072 2054.16,-1069.2 2054.16,-1074.8"/>
+<g id="a_edge57"><a xlink:title="protocol: SNMP/native">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4566.31,-1630C4646.59,-1630 4773.15,-1630 4856.64,-1630"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4856.84,-1632.8 4864.84,-1630 4856.84,-1627.2 4856.84,-1632.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1075" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/native</text>
+<text text-anchor="middle" x="4769.15" y="-1633" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/native</text>
 </g>
 <!-- building_bacnet_bridge -->
 <g id="node15" class="node">
 <title>building_bacnet_bridge</title>
 <g id="a_node15"><a xlink:title="Building BACnet / PLC bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="815.79,-60 645.79,-60 645.79,-56 641.79,-56 641.79,-52 645.79,-52 645.79,-32 641.79,-32 641.79,-28 645.79,-28 645.79,-24 815.79,-24 815.79,-60"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="645.79,-56 649.79,-56 649.79,-52 645.79,-52 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="645.79,-32 649.79,-32 649.79,-28 645.79,-28 "/>
-<text text-anchor="middle" x="730.79" y="-39.2" font-family="Arial" font-size="11.00" fill="#0b2f25">Building BACnet / PLC bridge</text>
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="3808.27,-479 3638.27,-479 3638.27,-475 3634.27,-475 3634.27,-471 3638.27,-471 3638.27,-451 3634.27,-451 3634.27,-447 3638.27,-447 3638.27,-443 3808.27,-443 3808.27,-479"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="3638.27,-475 3642.27,-475 3642.27,-471 3638.27,-471 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="3638.27,-451 3642.27,-451 3642.27,-447 3638.27,-447 "/>
+<text text-anchor="middle" x="3723.27" y="-458.2" font-family="Arial" font-size="11.00" fill="#0b2f25">Building BACnet / PLC bridge</text>
 </a>
 </g>
 </g>
 <!-- building_bacnet_bridge&#45;&gt;opcua_namespace -->
-<g id="edge51" class="edge">
+<g id="edge65" class="edge">
 <title>building_bacnet_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge51"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M816.01,-32.15C929.64,-19.74 1138.44,0 1317.29,0 1317.29,0 1317.29,0 2140.29,0 2263.96,0 2302.38,-76.81 2338.79,-195 2384.11,-342.13 2362.23,-733.34 2371.79,-887 2392.09,-1213.22 2425.89,-1608.91 2434.98,-1713.58"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2432.2,-1713.98 2435.69,-1721.71 2437.78,-1713.49 2432.2,-1713.98"/>
+<g id="a_edge65"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M3801.3,-479C3878.08,-496.17 3999.59,-521.24 4106.15,-534 4208.66,-546.28 4953.86,-515.1 5034.15,-580 5144.76,-669.4 5221.68,-1754.3 5233.94,-1937.74"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5231.15,-1937.99 5234.47,-1945.78 5236.73,-1937.61 5231.15,-1937.99"/>
 </a>
 </g>
-<text text-anchor="middle" x="1617.29" y="-3" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="4489.65" y="-541" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- cryogenics_environment -->
 <g id="node16" class="node">
 <title>cryogenics_environment</title>
 <g id="a_node16"><a xlink:title="Cryogenics and environment">
-<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="131.97" cy="-75" rx="115.93" ry="21.43"/>
-<text text-anchor="middle" x="131.97" y="-72.2" font-family="Arial" font-size="11.00" fill="#3f3000">Cryogenics and environment</text>
+<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="2789.24" cy="-456" rx="115.93" ry="21.43"/>
+<text text-anchor="middle" x="2789.24" y="-453.2" font-family="Arial" font-size="11.00" fill="#3f3000">Cryogenics and environment</text>
 </a>
 </g>
 </g>
 <!-- cryogenics_environment&#45;&gt;building_bacnet_bridge -->
-<g id="edge50" class="edge">
+<g id="edge64" class="edge">
 <title>cryogenics_environment&#45;&gt;building_bacnet_bridge</title>
-<g id="a_edge50"><a xlink:title="protocol: BACnet/PLC">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M236.84,-65.82C251.64,-64.53 266.67,-63.23 280.93,-62 339.14,-57 353.6,-54.27 411.93,-51 487.91,-46.74 574.24,-44.46 637.73,-43.26"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="637.8,-46.06 645.75,-43.11 637.7,-40.46 637.8,-46.06"/>
+<g id="a_edge64"><a xlink:title="protocol: BACnet/PLC">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M2905.46,-456.62C3092.59,-457.62 3458.82,-459.59 3629.99,-460.5"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="3630.22,-463.31 3638.24,-460.55 3630.25,-457.71 3630.22,-463.31"/>
 </a>
 </g>
-<text text-anchor="middle" x="329.93" y="-65" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: BACnet/PLC</text>
+<text text-anchor="middle" x="3074.27" y="-461" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: BACnet/PLC</text>
 </g>
 <!-- dps_plc -->
 <g id="node17" class="node">
 <title>dps_plc</title>
 <g id="a_node17"><a xlink:href="https://edms.cern.ch/document/2401090" xlink:title="DPS PLC interlocks" target="_top">
-<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="612.72,-91 562.54,-115.49 462.18,-115.49 412,-91 462.18,-66.51 562.54,-66.51 612.72,-91"/>
-<text text-anchor="middle" x="512.36" y="-88.2" font-family="Arial" font-size="11.00" fill="#4b1622">DPS PLC interlocks</text>
+<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="3522.63,-409 3472.45,-433.49 3372.09,-433.49 3321.91,-409 3372.09,-384.51 3472.45,-384.51 3522.63,-409"/>
+<text text-anchor="middle" x="3422.27" y="-406.2" font-family="Arial" font-size="11.00" fill="#4b1622">DPS PLC interlocks</text>
 </a>
 </g>
 </g>
 <!-- cryogenics_environment&#45;&gt;dps_plc -->
-<g id="edge52" class="edge">
+<g id="edge66" class="edge">
 <title>cryogenics_environment&#45;&gt;dps_plc</title>
-<g id="a_edge52"><a xlink:title="hard inputs">
-<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M245.22,-79.75C298.06,-81.98 360.56,-84.62 411.71,-86.79"/>
-<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="411.7,-89.59 419.81,-87.13 411.94,-83.99 411.7,-89.59"/>
+<g id="a_edge66"><a xlink:title="hard inputs">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M2851.06,-437.98C2878.64,-430.65 2911.83,-422.97 2942.27,-419 3072.63,-401.98 3224.61,-402.17 3321.82,-404.8"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="3321.81,-407.6 3329.89,-405.03 3321.97,-402 3321.81,-407.6"/>
 </a>
 </g>
-<text text-anchor="middle" x="329.93" y="-88" font-family="Arial" font-size="10.00" fill="#ffb8c2">hard inputs</text>
+<text text-anchor="middle" x="3074.27" y="-422" font-family="Arial" font-size="10.00" fill="#ffb8c2">hard inputs</text>
 </g>
 <!-- supply_inhibit_chain -->
-<g id="node18" class="node">
+<g id="node19" class="node">
 <title>supply_inhibit_chain</title>
-<g id="a_node18"><a xlink:title="Supply&#45;side inhibit chain">
-<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="1145.17,-91 1087.23,-115.49 971.35,-115.49 913.4,-91 971.35,-66.51 1087.23,-66.51 1145.17,-91"/>
-<text text-anchor="middle" x="1029.29" y="-88.2" font-family="Arial" font-size="11.00" fill="#4b1622">Supply&#45;side inhibit chain</text>
+<g id="a_node19"><a xlink:title="Supply&#45;side inhibit chain">
+<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="4073.1,-409 4015.15,-433.49 3899.27,-433.49 3841.33,-409 3899.27,-384.51 4015.15,-384.51 4073.1,-409"/>
+<text text-anchor="middle" x="3957.21" y="-406.2" font-family="Arial" font-size="11.00" fill="#4b1622">Supply&#45;side inhibit chain</text>
 </a>
 </g>
 </g>
 <!-- dps_plc&#45;&gt;supply_inhibit_chain -->
-<g id="edge53" class="edge">
+<g id="edge67" class="edge">
 <title>dps_plc&#45;&gt;supply_inhibit_chain</title>
-<g id="a_edge53"><a xlink:title="inhibits">
-<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M612.95,-91C696.38,-91 815.85,-91 905.25,-91"/>
-<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="905.27,-93.8 913.27,-91 905.27,-88.2 905.27,-93.8"/>
+<g id="a_edge67"><a xlink:title="inhibits">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M3522.89,-409C3610.56,-409 3738.56,-409 3832.72,-409"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="3832.87,-411.8 3840.87,-409 3832.87,-406.2 3832.87,-411.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="730.79" y="-94" font-family="Arial" font-size="10.00" fill="#ffb8c2">inhibits</text>
+<text text-anchor="middle" x="3723.27" y="-412" font-family="Arial" font-size="10.00" fill="#ffb8c2">inhibits</text>
+</g>
+<!-- facility_safety_dry_contact -->
+<g id="node18" class="node">
+<title>facility_safety_dry_contact</title>
+<g id="a_node18"><a xlink:title="Fail&#45;safe relay or dry&#45;contact output from rack protection into the facility/DPS safety boundary.">
+<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="2909.29,-374 2849.27,-398.49 2729.22,-398.49 2669.19,-374 2729.22,-349.51 2849.27,-349.51 2909.29,-374"/>
+<text text-anchor="middle" x="2789.24" y="-371.2" font-family="Arial" font-size="11.00" fill="#4b1622">Facility safety dry contact</text>
+</a>
+</g>
+</g>
+<!-- facility_safety_dry_contact&#45;&gt;dps_plc -->
+<g id="edge26" class="edge">
+<title>facility_safety_dry_contact&#45;&gt;dps_plc</title>
+<g id="a_edge26"><a xlink:title="facility/DPS input">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M2903.56,-371.52C2916.61,-371.3 2929.73,-371.12 2942.27,-371 3059.6,-369.84 3089.38,-360.75 3206.27,-371 3252.64,-375.07 3304,-383.98 3344.89,-392.15"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="3344.53,-394.93 3352.93,-393.77 3345.64,-389.44 3344.53,-394.93"/>
+</a>
+</g>
+<text text-anchor="middle" x="3074.27" y="-374" font-family="Arial" font-size="10.00" fill="#ffb8c2">facility/DPS input</text>
 </g>
 <!-- supply_inhibit_chain&#45;&gt;pl506_supplies -->
-<g id="edge55" class="edge">
+<g id="edge69" class="edge">
 <title>supply_inhibit_chain&#45;&gt;pl506_supplies</title>
-<g id="a_edge55"><a xlink:title="permit">
-<path fill="none" stroke="#df704e" stroke-width="1.2" d="M1082.85,-115.49C1157.16,-149.22 1297.89,-209.76 1423.29,-245 1461.96,-255.87 1506.02,-263.94 1542.26,-269.49"/>
-<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="1542.02,-272.28 1550.35,-270.7 1542.85,-266.75 1542.02,-272.28"/>
+<g id="a_edge69"><a xlink:title="permit">
+<path fill="none" stroke="#df704e" stroke-width="1.2" d="M3993.83,-384.45C4053.46,-344.56 4178.51,-266.01 4295.65,-225 4333.87,-211.62 4378.26,-203.33 4414.82,-198.29"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="4415.42,-201.04 4422.98,-197.21 4414.68,-195.49 4415.42,-201.04"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-238" font-family="Arial" font-size="10.00" fill="#ffb39e">permit</text>
+<text text-anchor="middle" x="4186.15" y="-317" font-family="Arial" font-size="10.00" fill="#ffb39e">permit</text>
 </g>
 <!-- iseg_hv -->
-<g id="node21" class="node">
+<g id="node22" class="node">
 <title>iseg_hv</title>
-<g id="a_node21"><a xlink:title="ISEG HV modules/channels\nplanning scale: 72 modules / 576 channels">
-<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1791.29,-79C1791.29,-79 1443.29,-79 1443.29,-79 1437.29,-79 1431.29,-73 1431.29,-67 1431.29,-67 1431.29,-55 1431.29,-55 1431.29,-49 1437.29,-43 1443.29,-43 1443.29,-43 1791.29,-43 1791.29,-43 1797.29,-43 1803.29,-49 1803.29,-55 1803.29,-55 1803.29,-67 1803.29,-67 1803.29,-73 1797.29,-79 1791.29,-79"/>
-<text text-anchor="middle" x="1617.29" y="-58.2" font-family="Arial" font-size="11.00" fill="#4a1f12">ISEG HV modules/channels\nplanning scale: 72 modules / 576 channels</text>
+<g id="a_node22"><a xlink:title="ISEG HV modules/channels\nplanning scale: 72 modules / 576 channels">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M4663.65,-427C4663.65,-427 4315.65,-427 4315.65,-427 4309.65,-427 4303.65,-421 4303.65,-415 4303.65,-415 4303.65,-403 4303.65,-403 4303.65,-397 4309.65,-391 4315.65,-391 4315.65,-391 4663.65,-391 4663.65,-391 4669.65,-391 4675.65,-397 4675.65,-403 4675.65,-403 4675.65,-415 4675.65,-415 4675.65,-421 4669.65,-427 4663.65,-427"/>
+<text text-anchor="middle" x="4489.65" y="-406.2" font-family="Arial" font-size="11.00" fill="#4a1f12">ISEG HV modules/channels\nplanning scale: 72 modules / 576 channels</text>
 </a>
 </g>
 </g>
 <!-- supply_inhibit_chain&#45;&gt;iseg_hv -->
-<g id="edge56" class="edge">
+<g id="edge70" class="edge">
 <title>supply_inhibit_chain&#45;&gt;iseg_hv</title>
-<g id="a_edge56"><a xlink:title="permit">
-<path fill="none" stroke="#df704e" stroke-width="1.2" d="M1133.03,-85.74C1213.01,-81.65 1326.31,-75.85 1423.1,-70.89"/>
-<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="1423.38,-73.68 1431.22,-70.47 1423.09,-68.09 1423.38,-73.68"/>
+<g id="a_edge70"><a xlink:title="permit">
+<path fill="none" stroke="#df704e" stroke-width="1.2" d="M4073.31,-409C4138.13,-409 4220.8,-409 4295.29,-409"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="4295.39,-411.8 4303.39,-409 4295.39,-406.2 4295.39,-411.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-82" font-family="Arial" font-size="10.00" fill="#ffb39e">permit</text>
+<text text-anchor="middle" x="4186.15" y="-412" font-family="Arial" font-size="10.00" fill="#ffb39e">permit</text>
 </g>
 <!-- pds_mezz_racks -->
-<g id="node33" class="node">
+<g id="node44" class="node">
 <title>pds_mezz_racks</title>
-<g id="a_node33"><a xlink:title="PDS mezzanine racks / MPV8060\n4 racks; MPV8060 8&#45;channel modules">
-<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1795.79,-746C1795.79,-746 1438.79,-746 1438.79,-746 1432.79,-746 1426.79,-740 1426.79,-734 1426.79,-734 1426.79,-722 1426.79,-722 1426.79,-716 1432.79,-710 1438.79,-710 1438.79,-710 1795.79,-710 1795.79,-710 1801.79,-710 1807.79,-716 1807.79,-722 1807.79,-722 1807.79,-734 1807.79,-734 1807.79,-740 1801.79,-746 1795.79,-746"/>
-<text text-anchor="middle" x="1617.29" y="-725.2" font-family="Arial" font-size="11.00" fill="#4a1f12">PDS mezzanine racks / MPV8060\n4 racks; MPV8060 8&#45;channel modules</text>
+<g id="a_node44"><a xlink:title="PDS mezzanine racks / MPV8060\n4 racks; MPV8060 8&#45;channel modules">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M4668.15,-1172C4668.15,-1172 4311.15,-1172 4311.15,-1172 4305.15,-1172 4299.15,-1166 4299.15,-1160 4299.15,-1160 4299.15,-1148 4299.15,-1148 4299.15,-1142 4305.15,-1136 4311.15,-1136 4311.15,-1136 4668.15,-1136 4668.15,-1136 4674.15,-1136 4680.15,-1142 4680.15,-1148 4680.15,-1148 4680.15,-1160 4680.15,-1160 4680.15,-1166 4674.15,-1172 4668.15,-1172"/>
+<text text-anchor="middle" x="4489.65" y="-1151.2" font-family="Arial" font-size="11.00" fill="#4a1f12">PDS mezzanine racks / MPV8060\n4 racks; MPV8060 8&#45;channel modules</text>
 </a>
 </g>
 </g>
 <!-- supply_inhibit_chain&#45;&gt;pds_mezz_racks -->
-<g id="edge54" class="edge">
+<g id="edge68" class="edge">
 <title>supply_inhibit_chain&#45;&gt;pds_mezz_racks</title>
-<g id="a_edge54"><a xlink:title="permit">
-<path fill="none" stroke="#df704e" stroke-width="1.2" d="M1068.5,-115.59C1145.24,-167.32 1317.27,-295.62 1393.79,-452 1417.6,-500.66 1386.01,-654.69 1423.29,-694 1427.22,-698.15 1431.47,-701.9 1435.97,-705.28"/>
-<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="1434.58,-707.72 1442.75,-709.99 1437.77,-703.12 1434.58,-707.72"/>
+<g id="a_edge68"><a xlink:title="permit">
+<path fill="none" stroke="#df704e" stroke-width="1.2" d="M4035.64,-425C4108.64,-444.56 4214.34,-485.38 4266.15,-565 4299.35,-616.02 4255.72,-1053.64 4294.94,-1129.14"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="4292.74,-1130.88 4299.57,-1135.91 4297.37,-1127.73 4292.74,-1130.88"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-455" font-family="Arial" font-size="10.00" fill="#ffb39e">permit</text>
+<text text-anchor="middle" x="4186.15" y="-568" font-family="Arial" font-size="10.00" fill="#ffb39e">permit</text>
 </g>
 <!-- hvs_opcua_bridge -->
-<g id="node19" class="node">
+<g id="node20" class="node">
 <title>hvs_opcua_bridge</title>
-<g id="a_node19"><a xlink:href="https://edms.cern.ch/document/3315615" xlink:title="HVS OPC&#45;UA bridge" target="_top">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2203.79,-147 2074.79,-147 2074.79,-143 2070.79,-143 2070.79,-139 2074.79,-139 2074.79,-119 2070.79,-119 2070.79,-115 2074.79,-115 2074.79,-111 2203.79,-111 2203.79,-147"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2074.79,-143 2078.79,-143 2078.79,-139 2074.79,-139 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2074.79,-119 2078.79,-119 2078.79,-115 2074.79,-115 "/>
-<text text-anchor="middle" x="2139.29" y="-126.2" font-family="Arial" font-size="11.00" fill="#0b2f25">HVS OPC&#45;UA bridge</text>
+<g id="a_node20"><a xlink:href="https://edms.cern.ch/document/3315615" xlink:title="HVS OPC&#45;UA bridge" target="_top">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5006.65,-495 4877.65,-495 4877.65,-491 4873.65,-491 4873.65,-487 4877.65,-487 4877.65,-467 4873.65,-467 4873.65,-463 4877.65,-463 4877.65,-459 5006.65,-459 5006.65,-495"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4877.65,-491 4881.65,-491 4881.65,-487 4877.65,-487 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4877.65,-467 4881.65,-467 4881.65,-463 4877.65,-463 "/>
+<text text-anchor="middle" x="4942.15" y="-474.2" font-family="Arial" font-size="11.00" fill="#0b2f25">HVS OPC&#45;UA bridge</text>
 </a>
 </g>
 </g>
 <!-- hvs_opcua_bridge&#45;&gt;opcua_namespace -->
-<g id="edge49" class="edge">
+<g id="edge63" class="edge">
 <title>hvs_opcua_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge49"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2189.26,-147.18C2205.31,-154.73 2222.43,-164.66 2235.79,-177 2300.67,-236.95 2312.04,-262.81 2338.79,-347 2360.31,-414.74 2425.07,-1527.48 2435.78,-1713.67"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433,-1714 2436.25,-1721.83 2438.59,-1713.68 2433,-1714"/>
+<g id="a_edge63"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5006.79,-473.99C5050.34,-475.67 5105.71,-485.9 5137.15,-523 5232.22,-635.15 5235.77,-1751.22 5235.7,-1937.65"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5232.9,-1937.82 5235.69,-1945.82 5238.5,-1937.82 5232.9,-1937.82"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-350" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-526" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- heinzinger_crio -->
-<g id="node20" class="node">
+<g id="node21" class="node">
 <title>heinzinger_crio</title>
-<g id="a_node20"><a xlink:title="Heinzinger / cRIO">
-<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1661.29,-147C1661.29,-147 1573.29,-147 1573.29,-147 1567.29,-147 1561.29,-141 1561.29,-135 1561.29,-135 1561.29,-123 1561.29,-123 1561.29,-117 1567.29,-111 1573.29,-111 1573.29,-111 1661.29,-111 1661.29,-111 1667.29,-111 1673.29,-117 1673.29,-123 1673.29,-123 1673.29,-135 1673.29,-135 1673.29,-141 1667.29,-147 1661.29,-147"/>
-<text text-anchor="middle" x="1617.29" y="-126.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Heinzinger / cRIO</text>
+<g id="a_node21"><a xlink:title="Heinzinger / cRIO">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M4533.65,-495C4533.65,-495 4445.65,-495 4445.65,-495 4439.65,-495 4433.65,-489 4433.65,-483 4433.65,-483 4433.65,-471 4433.65,-471 4433.65,-465 4439.65,-459 4445.65,-459 4445.65,-459 4533.65,-459 4533.65,-459 4539.65,-459 4545.65,-465 4545.65,-471 4545.65,-471 4545.65,-483 4545.65,-483 4545.65,-489 4539.65,-495 4533.65,-495"/>
+<text text-anchor="middle" x="4489.65" y="-474.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Heinzinger / cRIO</text>
 </a>
 </g>
 </g>
 <!-- heinzinger_crio&#45;&gt;hvs_opcua_bridge -->
-<g id="edge48" class="edge">
+<g id="edge62" class="edge">
 <title>heinzinger_crio&#45;&gt;hvs_opcua_bridge</title>
-<g id="a_edge48"><a xlink:title="protocol: cRIO/native">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1673.45,-129C1768.08,-129 1961.33,-129 2066.4,-129"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2066.42,-131.8 2074.42,-129 2066.42,-126.2 2066.42,-131.8"/>
+<g id="a_edge62"><a xlink:title="protocol: cRIO/native">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4545.89,-477C4627.23,-477 4779.28,-477 4869.23,-477"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4869.47,-479.8 4877.47,-477 4869.47,-474.2 4869.47,-479.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-132" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: cRIO/native</text>
+<text text-anchor="middle" x="4769.15" y="-480" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: cRIO/native</text>
 </g>
 <!-- iseg_hv&#45;&gt;hvs_opcua_bridge -->
-<g id="edge47" class="edge">
+<g id="edge61" class="edge">
 <title>iseg_hv&#45;&gt;hvs_opcua_bridge</title>
-<g id="a_edge47"><a xlink:title="protocol: OPC&#45;UA/SNMP">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1775.46,-79.01C1849.12,-87.78 1938.03,-98.82 2017.79,-110 2033.51,-112.2 2050.35,-114.74 2066.31,-117.24"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2066.22,-120.06 2074.56,-118.53 2067.09,-114.53 2066.22,-120.06"/>
+<g id="a_edge61"><a xlink:title="protocol: OPC&#45;UA/SNMP">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4617.4,-427.05C4679.97,-436.1 4756.57,-447.36 4825.15,-458 4839.45,-460.22 4854.72,-462.66 4869.33,-465.04"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4869.02,-467.83 4877.37,-466.35 4869.92,-462.3 4869.02,-467.83"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-113" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: OPC&#45;UA/SNMP</text>
+<text text-anchor="middle" x="4769.15" y="-461" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: OPC&#45;UA/SNMP</text>
+</g>
+<!-- pdu_candidate_profiles -->
+<g id="node23" class="node">
+<title>pdu_candidate_profiles</title>
+<g id="a_node23"><a xlink:title="Candidate profiles include detector&#45;electronics, top&#45;plate detector&#45;electronics, and DAQ/server rack PDU classes pending final installation/procurement selection.">
+<polygon fill="#fff0bf" stroke="#d69a2d" stroke-width="1.3" points="842,-713 707,-713 707,-677 848,-677 848,-707 842,-713"/>
+<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="842,-713 842,-707 "/>
+<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="848,-707 842,-707 "/>
+<text text-anchor="middle" x="777.5" y="-692.2" font-family="Arial" font-size="11.00" fill="#3f2a08">Candidate PDU profiles</text>
+</a>
+</g>
+</g>
+<!-- daq_server_pdu_profile -->
+<g id="node25" class="node">
+<title>daq_server_pdu_profile</title>
+<g id="a_node25"><a xlink:href="https://www.raritan.com/product-selector/pdu-detail/PX3-5701U" xlink:title="Candidate DAQ/server rack PDU profile, including redundant&#45;server&#45;power use cases." target="_top">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1378.5,-628C1378.5,-628 1268.5,-628 1268.5,-628 1262.5,-628 1256.5,-622 1256.5,-616 1256.5,-616 1256.5,-604 1256.5,-604 1256.5,-598 1262.5,-592 1268.5,-592 1268.5,-592 1378.5,-592 1378.5,-592 1384.5,-592 1390.5,-598 1390.5,-604 1390.5,-604 1390.5,-616 1390.5,-616 1390.5,-622 1384.5,-628 1378.5,-628"/>
+<text text-anchor="middle" x="1323.5" y="-607.2" font-family="Arial" font-size="11.00" fill="#4a1f12">DAQ/server rack PDU</text>
+</a>
+</g>
+</g>
+<!-- pdu_candidate_profiles&#45;&gt;daq_server_pdu_profile -->
+<g id="edge15" class="edge">
+<title>pdu_candidate_profiles&#45;&gt;daq_server_pdu_profile</title>
+<g id="a_edge15"><a xlink:title="contains">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M848.18,-680.49C889.58,-672.13 943.16,-661.78 991,-654 1079.1,-639.67 1180.95,-626.68 1248.26,-618.59"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1248.68,-621.36 1256.29,-617.63 1248.01,-615.8 1248.68,-621.36"/>
+</a>
+</g>
+<text text-anchor="middle" x="1066.5" y="-657" font-family="Arial" font-size="10.00" fill="#bdefff">contains</text>
+</g>
+<!-- detector_electronics_pdu_profile -->
+<g id="node26" class="node">
+<title>detector_electronics_pdu_profile</title>
+<g id="a_node26"><a xlink:href="https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5" xlink:title="Candidate detector&#45;electronics rack PDU profile for switched/metered outlet control and environmental inputs." target="_top">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1397.5,-696C1397.5,-696 1249.5,-696 1249.5,-696 1243.5,-696 1237.5,-690 1237.5,-684 1237.5,-684 1237.5,-672 1237.5,-672 1237.5,-666 1243.5,-660 1249.5,-660 1249.5,-660 1397.5,-660 1397.5,-660 1403.5,-660 1409.5,-666 1409.5,-672 1409.5,-672 1409.5,-684 1409.5,-684 1409.5,-690 1403.5,-696 1397.5,-696"/>
+<text text-anchor="middle" x="1323.5" y="-675.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Detector electronics rack PDU</text>
+</a>
+</g>
+</g>
+<!-- pdu_candidate_profiles&#45;&gt;detector_electronics_pdu_profile -->
+<g id="edge13" class="edge">
+<title>pdu_candidate_profiles&#45;&gt;detector_electronics_pdu_profile</title>
+<g id="a_edge13"><a xlink:title="contains">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M848.25,-686.77C889.67,-682.3 943.25,-677.24 991,-675 1058.04,-671.85 1074.89,-674.44 1142,-675 1170.24,-675.23 1200.96,-675.68 1228.92,-676.15"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1229.07,-678.95 1237.11,-676.29 1229.16,-673.35 1229.07,-678.95"/>
+</a>
+</g>
+<text text-anchor="middle" x="1066.5" y="-678" font-family="Arial" font-size="10.00" fill="#bdefff">contains</text>
+</g>
+<!-- pdus -->
+<g id="node33" class="node">
+<title>pdus</title>
+<g id="a_node33"><a xlink:title="Intelligent rack PDUs with outlet mapping, telemetry, switched outlets, sensor inputs, and local rack&#45;protection logic.">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1381,-832C1381,-832 1266,-832 1266,-832 1260,-832 1254,-826 1254,-820 1254,-820 1254,-808 1254,-808 1254,-802 1260,-796 1266,-796 1266,-796 1381,-796 1381,-796 1387,-796 1393,-802 1393,-808 1393,-808 1393,-820 1393,-820 1393,-826 1387,-832 1381,-832"/>
+<text text-anchor="middle" x="1323.5" y="-811.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Rack PDUs and outlets</text>
+</a>
+</g>
+</g>
+<!-- pdu_candidate_profiles&#45;&gt;pdus -->
+<g id="edge16" class="edge">
+<title>pdu_candidate_profiles&#45;&gt;pdus</title>
+<g id="a_edge16"><a xlink:title="selected rack profile">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M848.23,-710.25C950.36,-732.59 1139.95,-774.07 1245.87,-797.24"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1245.56,-800.03 1253.97,-799.01 1246.75,-794.56 1245.56,-800.03"/>
+</a>
+</g>
+<text text-anchor="middle" x="1066.5" y="-775" font-family="Arial" font-size="10.00" fill="#bdefff">selected rack profile</text>
+</g>
+<!-- top_plate_pdu_profile -->
+<g id="node36" class="node">
+<title>top_plate_pdu_profile</title>
+<g id="a_node36"><a xlink:href="https://www.raritan.com/product-selector/pdu-detail/px3-5147r" xlink:title="Candidate VD top&#45;plate detector&#45;electronics rack PDU profile." target="_top">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1372,-764C1372,-764 1275,-764 1275,-764 1269,-764 1263,-758 1263,-752 1263,-752 1263,-740 1263,-740 1263,-734 1269,-728 1275,-728 1275,-728 1372,-728 1372,-728 1378,-728 1384,-734 1384,-740 1384,-740 1384,-752 1384,-752 1384,-758 1378,-764 1372,-764"/>
+<text text-anchor="middle" x="1323.5" y="-743.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Top&#45;plate rack PDU</text>
+</a>
+</g>
+</g>
+<!-- pdu_candidate_profiles&#45;&gt;top_plate_pdu_profile -->
+<g id="edge14" class="edge">
+<title>pdu_candidate_profiles&#45;&gt;top_plate_pdu_profile</title>
+<g id="a_edge14"><a xlink:title="contains">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M848.28,-699.34C921.52,-704.13 1039.99,-712.58 1142,-723 1179.39,-726.82 1221,-732.06 1254.85,-736.57"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1254.53,-739.35 1262.83,-737.64 1255.27,-733.8 1254.53,-739.35"/>
+</a>
+</g>
+<text text-anchor="middle" x="1066.5" y="-726" font-family="Arial" font-size="10.00" fill="#bdefff">contains</text>
 </g>
 <!-- control_network -->
-<g id="node22" class="node">
+<g id="node24" class="node">
 <title>control_network</title>
-<g id="a_node22"><a xlink:title="Control network">
-<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="2190.79,-1481 2187.79,-1485 2166.79,-1485 2163.79,-1481 2087.79,-1481 2087.79,-1445 2190.79,-1445 2190.79,-1481"/>
-<text text-anchor="middle" x="2139.29" y="-1460.2" font-family="Arial" font-size="11.00" fill="#2d2540">Control network</text>
+<g id="a_node24"><a xlink:title="Control network">
+<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="4993.65,-912 4990.65,-916 4969.65,-916 4966.65,-912 4890.65,-912 4890.65,-876 4993.65,-876 4993.65,-912"/>
+<text text-anchor="middle" x="4942.15" y="-891.2" font-family="Arial" font-size="11.00" fill="#2d2540">Control network</text>
 </a>
 </g>
 </g>
@@ -520,339 +626,496 @@
 <g id="edge11" class="edge">
 <title>control_network&#45;&gt;opcua_namespace</title>
 <g id="a_edge11"><a xlink:title="hosts">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M2191.12,-1462.48C2234.92,-1464.65 2297.45,-1474.34 2338.79,-1509 2402.77,-1562.64 2426.15,-1665.29 2433.87,-1713.61"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2431.13,-1714.22 2435.09,-1721.71 2436.66,-1713.38 2431.13,-1714.22"/>
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M4975.58,-912.12C5020.48,-939.17 5100.24,-994.64 5137.15,-1066 5218.77,-1223.8 5233.07,-1805.55 5235.28,-1937.34"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="5232.49,-1937.74 5235.42,-1945.7 5238.09,-1937.65 5232.49,-1937.74"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-1512" font-family="Arial" font-size="10.00" fill="#bdefff">hosts</text>
+<text text-anchor="middle" x="5098.15" y="-1069" font-family="Arial" font-size="10.00" fill="#bdefff">hosts</text>
 </g>
 <!-- server_bmc_bridge -->
-<g id="node23" class="node">
+<g id="node27" class="node">
 <title>server_bmc_bridge</title>
-<g id="a_node23"><a xlink:title="IPMI/BMC monitor bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="1103.79,-1458 954.79,-1458 954.79,-1454 950.79,-1454 950.79,-1450 954.79,-1450 954.79,-1430 950.79,-1430 950.79,-1426 954.79,-1426 954.79,-1422 1103.79,-1422 1103.79,-1458"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="954.79,-1454 958.79,-1454 958.79,-1450 954.79,-1450 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="954.79,-1430 958.79,-1430 958.79,-1426 954.79,-1426 "/>
-<text text-anchor="middle" x="1029.29" y="-1437.2" font-family="Arial" font-size="11.00" fill="#0b2f25">IPMI/BMC monitor bridge</text>
+<g id="a_node27"><a xlink:title="IPMI/BMC monitor bridge">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2863.74,-844 2714.74,-844 2714.74,-840 2710.74,-840 2710.74,-836 2714.74,-836 2714.74,-816 2710.74,-816 2710.74,-812 2714.74,-812 2714.74,-808 2863.74,-808 2863.74,-844"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2714.74,-840 2718.74,-840 2718.74,-836 2714.74,-836 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2714.74,-816 2718.74,-816 2718.74,-812 2714.74,-812 "/>
+<text text-anchor="middle" x="2789.24" y="-823.2" font-family="Arial" font-size="11.00" fill="#0b2f25">IPMI/BMC monitor bridge</text>
 </a>
 </g>
 </g>
 <!-- server_bmc_bridge&#45;&gt;daq_servers_switches -->
-<g id="edge14" class="edge">
+<g id="edge28" class="edge">
 <title>server_bmc_bridge&#45;&gt;daq_servers_switches</title>
-<g id="a_edge14"><a xlink:title="monitors: IPMI/BMC">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M1040.46,-1421.96C1079.38,-1355.04 1226.65,-1120.54 1423.29,-1038 1457.27,-1023.74 1497.05,-1015.46 1531.63,-1010.65"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1532.28,-1013.39 1539.84,-1009.56 1531.54,-1007.84 1532.28,-1013.39"/>
+<g id="a_edge28"><a xlink:title="monitors: IPMI/BMC">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M2863.75,-838.97C2879.64,-843.9 2895.72,-850.69 2909.27,-860 2954.52,-891.1 3187.04,-1203.56 3206.27,-1255 3233.8,-1328.66 3176.91,-1551.17 3231.27,-1608 3257.83,-1635.78 3299.22,-1642.93 3336.59,-1642.44"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="3337.07,-1645.22 3344.99,-1642.2 3336.92,-1639.63 3337.07,-1645.22"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-1160" font-family="Arial" font-size="10.00" fill="#bdefff">monitors: IPMI/BMC</text>
+<text text-anchor="middle" x="3074.27" y="-1258" font-family="Arial" font-size="10.00" fill="#bdefff">monitors: IPMI/BMC</text>
 </g>
 <!-- server_bmc_bridge&#45;&gt;opcua_namespace -->
-<g id="edge15" class="edge">
+<g id="edge29" class="edge">
 <title>server_bmc_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge15"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M1035.48,-1421.77C1053.71,-1360.77 1120.43,-1161.34 1242.79,-1049 1405.85,-899.29 2026.86,-896.87 2235.79,-970 2288.99,-988.62 2309.61,-995.78 2338.79,-1044 2409.14,-1160.26 2431.63,-1600.95 2436.29,-1713.63"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.5,-1713.88 2436.62,-1721.76 2439.1,-1713.65 2433.5,-1713.88"/>
+<g id="a_edge29"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2860.75,-844.01C2876.86,-848.71 2893.8,-854.13 2909.27,-860 3338.78,-1023.01 3397.29,-1188.96 3841.27,-1307 4036.95,-1359.02 4093.6,-1326.92 4295.65,-1340 4377.67,-1345.31 4961.06,-1344.41 5034.15,-1382 5099.09,-1415.4 5105.68,-1444.11 5137.15,-1510 5209.31,-1661.06 5229.21,-1865.61 5234.16,-1937.61"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5231.37,-1937.93 5234.69,-1945.73 5236.96,-1937.56 5231.37,-1937.93"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-933" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="4186.15" y="-1341" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+</g>
+<!-- network_switch_outlet_exception -->
+<g id="node28" class="node">
+<title>network_switch_outlet_exception</title>
+<g id="a_node28"><a xlink:title="Explicit outlet exception used when the approved trip mode keeps the local network path powered for diagnosis and recovery.">
+<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="2878.24,-912 2875.24,-916 2854.24,-916 2851.24,-912 2700.24,-912 2700.24,-876 2878.24,-876 2878.24,-912"/>
+<text text-anchor="middle" x="2789.24" y="-891.2" font-family="Arial" font-size="11.00" fill="#2d2540">Network switch outlet exception</text>
+</a>
+</g>
+</g>
+<!-- network_switch_outlet_exception&#45;&gt;daq_servers_switches -->
+<g id="edge76" class="edge">
+<title>network_switch_outlet_exception&#45;&gt;daq_servers_switches</title>
+<g id="a_edge76"><a xlink:title="management/network path remains available when approved">
+<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M2795.12,-912.02C2810.83,-968.34 2863.74,-1145.03 2942.27,-1274 3044.36,-1441.67 3057.73,-1516.24 3231.27,-1608 3263.2,-1624.88 3302.3,-1631.39 3336.71,-1633.29"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="3336.77,-1636.1 3344.89,-1633.66 3337.03,-1630.5 3336.77,-1636.1"/>
+</a>
+</g>
+<text text-anchor="middle" x="3074.27" y="-1594" font-family="Arial" font-size="10.00" fill="#ffb39e">management/network path remains available when approved</text>
 </g>
 <!-- pdu_snmp_bridge -->
-<g id="node24" class="node">
+<g id="node29" class="node">
 <title>pdu_snmp_bridge</title>
-<g id="a_node24"><a xlink:title="PDU SNMP to OPC&#45;UA bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2017.79,-1526 1840.79,-1526 1840.79,-1522 1836.79,-1522 1836.79,-1518 1840.79,-1518 1840.79,-1498 1836.79,-1498 1836.79,-1494 1840.79,-1494 1840.79,-1490 2017.79,-1490 2017.79,-1526"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="1840.79,-1522 1844.79,-1522 1844.79,-1518 1840.79,-1518 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="1840.79,-1498 1844.79,-1498 1844.79,-1494 1840.79,-1494 "/>
-<text text-anchor="middle" x="1929.29" y="-1505.2" font-family="Arial" font-size="11.00" fill="#0b2f25">PDU SNMP to OPC&#45;UA bridge</text>
+<g id="a_node29"><a xlink:title="PDU SNMP to OPC&#45;UA bridge">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2877.74,-776 2700.74,-776 2700.74,-772 2696.74,-772 2696.74,-768 2700.74,-768 2700.74,-748 2696.74,-748 2696.74,-744 2700.74,-744 2700.74,-740 2877.74,-740 2877.74,-776"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2700.74,-772 2704.74,-772 2704.74,-768 2700.74,-768 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2700.74,-748 2704.74,-748 2704.74,-744 2700.74,-744 "/>
+<text text-anchor="middle" x="2789.24" y="-755.2" font-family="Arial" font-size="11.00" fill="#0b2f25">PDU SNMP to OPC&#45;UA bridge</text>
 </a>
 </g>
 </g>
 <!-- pdu_snmp_bridge&#45;&gt;opcua_namespace -->
-<g id="edge13" class="edge">
+<g id="edge27" class="edge">
 <title>pdu_snmp_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge13"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2018.01,-1504.06C2081.41,-1504.6 2167.55,-1512.47 2235.79,-1545 2318.84,-1584.58 2389.08,-1671.99 2420.16,-1715.04"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2418.06,-1716.92 2424.99,-1721.8 2422.62,-1713.66 2418.06,-1716.92"/>
+<g id="a_edge27"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2878.02,-775.89C2963.14,-794.33 3095.32,-825.86 3206.27,-865 3620.56,-1011.16 3680.89,-1163.77 4106.15,-1274 4329.29,-1331.84 4990.59,-1210.09 5137.15,-1388 5207.98,-1473.98 5229.78,-1836.29 5234.54,-1937.59"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5231.75,-1937.91 5234.92,-1945.77 5237.35,-1937.65 5231.75,-1937.91"/>
 </a>
 </g>
-<text text-anchor="middle" x="2139.29" y="-1548" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="4186.15" y="-1293" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
-<!-- pdus -->
-<g id="node25" class="node">
-<title>pdus</title>
-<g id="a_node25"><a xlink:title="Rack PDUs and outlets">
-<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1086.79,-1526C1086.79,-1526 971.79,-1526 971.79,-1526 965.79,-1526 959.79,-1520 959.79,-1514 959.79,-1514 959.79,-1502 959.79,-1502 959.79,-1496 965.79,-1490 971.79,-1490 971.79,-1490 1086.79,-1490 1086.79,-1490 1092.79,-1490 1098.79,-1496 1098.79,-1502 1098.79,-1502 1098.79,-1514 1098.79,-1514 1098.79,-1520 1092.79,-1526 1086.79,-1526"/>
-<text text-anchor="middle" x="1029.29" y="-1505.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Rack PDUs and outlets</text>
+<!-- pdu_local_protection_logic -->
+<g id="node30" class="node">
+<title>pdu_local_protection_logic</title>
+<g id="a_node30"><a xlink:title="Local PDU/rack logic that removes power from mapped utilization outlets without depending on Ignition.">
+<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="2459.19,-725 2397.97,-749.49 2275.52,-749.49 2214.29,-725 2275.52,-700.51 2397.97,-700.51 2459.19,-725"/>
+<text text-anchor="middle" x="2336.74" y="-722.2" font-family="Arial" font-size="11.00" fill="#4b1622">PDU local protection logic</text>
 </a>
 </g>
+</g>
+<!-- pdu_local_protection_logic&#45;&gt;facility_safety_dry_contact -->
+<g id="edge23" class="edge">
+<title>pdu_local_protection_logic&#45;&gt;facility_safety_dry_contact</title>
+<g id="a_edge23"><a xlink:title="open dry contact">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M2357.42,-700.35C2404.24,-643.19 2528.34,-500.29 2661.22,-419 2675.8,-410.08 2692.4,-402.59 2708.68,-396.43"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="2710.09,-398.9 2716.64,-393.52 2708.16,-393.64 2710.09,-398.9"/>
+</a>
+</g>
+<text text-anchor="middle" x="2564.22" y="-549" font-family="Arial" font-size="10.00" fill="#ffb8c2">open dry contact</text>
+</g>
+<!-- pdu_local_protection_logic&#45;&gt;network_switch_outlet_exception -->
+<g id="edge22" class="edge">
+<title>pdu_local_protection_logic&#45;&gt;network_switch_outlet_exception</title>
+<g id="a_edge22"><a xlink:title="approved recovery exception">
+<path fill="none" stroke="#df704e" stroke-width="1.2" d="M2390.42,-749.55C2453.76,-778.48 2563.73,-826.78 2661.22,-860 2675.66,-864.92 2691.23,-869.59 2706.34,-873.81"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="2705.73,-876.54 2714.19,-875.97 2707.22,-871.15 2705.73,-876.54"/>
+</a>
+</g>
+<text text-anchor="middle" x="2564.22" y="-853" font-family="Arial" font-size="10.00" fill="#ffb39e">approved recovery exception</text>
+</g>
+<!-- pdu_local_protection_logic&#45;&gt;pdu_snmp_bridge -->
+<g id="edge25" class="edge">
+<title>pdu_local_protection_logic&#45;&gt;pdu_snmp_bridge</title>
+<g id="a_edge25"><a xlink:title="trip/status/readback: SNMP">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M2440.53,-732.53C2516.17,-738.07 2618.28,-745.55 2692.27,-750.97"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2692.51,-753.79 2700.69,-751.59 2692.92,-748.21 2692.51,-753.79"/>
+</a>
+</g>
+<text text-anchor="middle" x="2564.22" y="-749" font-family="Arial" font-size="10.00" fill="#bdefff">trip/status/readback: SNMP</text>
+</g>
+<!-- protected_utilization_outlets -->
+<g id="node32" class="node">
+<title>protected_utilization_outlets</title>
+<g id="a_node32"><a xlink:title="PDU outlets feeding rack loads that can be removed by local smoke, temperature, water, or fail&#45;safe relay actions.">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M2854.74,-628C2854.74,-628 2723.74,-628 2723.74,-628 2717.74,-628 2711.74,-622 2711.74,-616 2711.74,-616 2711.74,-604 2711.74,-604 2711.74,-598 2717.74,-592 2723.74,-592 2723.74,-592 2854.74,-592 2854.74,-592 2860.74,-592 2866.74,-598 2866.74,-604 2866.74,-604 2866.74,-616 2866.74,-616 2866.74,-622 2860.74,-628 2854.74,-628"/>
+<text text-anchor="middle" x="2789.24" y="-607.2" font-family="Arial" font-size="11.00" fill="#4a1f12">Protected utilization outlets</text>
+</a>
+</g>
+</g>
+<!-- pdu_local_protection_logic&#45;&gt;protected_utilization_outlets -->
+<g id="edge21" class="edge">
+<title>pdu_local_protection_logic&#45;&gt;protected_utilization_outlets</title>
+<g id="a_edge21"><a xlink:title="remove mapped utilization power">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M2406.32,-703.61C2433.02,-695.54 2463.95,-686.5 2492.22,-679 2563.12,-660.2 2644.31,-641.47 2703.7,-628.28"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="2704.36,-631 2711.57,-626.54 2703.15,-625.53 2704.36,-631"/>
+</a>
+</g>
+<text text-anchor="middle" x="2564.22" y="-682" font-family="Arial" font-size="10.00" fill="#ffb8c2">remove mapped utilization power</text>
+</g>
+<!-- rack_local_alarm -->
+<g id="node34" class="node">
+<title>rack_local_alarm</title>
+<g id="a_node34"><a xlink:title="Local audible alarm state, silence/reset state, and recovery&#45;owner indication.">
+<polygon fill="#ffe0e4" stroke="#bf5267" stroke-width="1.3" points="2906.89,-684 2848.07,-708.49 2730.42,-708.49 2671.59,-684 2730.42,-659.51 2848.07,-659.51 2906.89,-684"/>
+<text text-anchor="middle" x="2789.24" y="-681.2" font-family="Arial" font-size="11.00" fill="#4b1622">Rack local audible alarm</text>
+</a>
+</g>
+</g>
+<!-- pdu_local_protection_logic&#45;&gt;rack_local_alarm -->
+<g id="edge24" class="edge">
+<title>pdu_local_protection_logic&#45;&gt;rack_local_alarm</title>
+<g id="a_edge24"><a xlink:title="audible alarm">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M2436.89,-715.98C2510.25,-709.3 2609.94,-700.23 2684.4,-693.45"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="2684.72,-696.23 2692.43,-692.72 2684.21,-690.66 2684.72,-696.23"/>
+</a>
+</g>
+<text text-anchor="middle" x="2564.22" y="-713" font-family="Arial" font-size="10.00" fill="#ffb8c2">audible alarm</text>
+</g>
+<!-- pdu_outlet_load_map -->
+<g id="node31" class="node">
+<title>pdu_outlet_load_map</title>
+<g id="a_node31"><a xlink:title="Controlled mapping from each PDU outlet to affected rack load, subsystem, detector region, owner, and recovery path.">
+<polygon fill="#fff0bf" stroke="#d69a2d" stroke-width="1.3" points="842,-819 707,-819 707,-783 848,-783 848,-813 842,-819"/>
+<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="842,-819 842,-813 "/>
+<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="848,-813 842,-813 "/>
+<text text-anchor="middle" x="777.5" y="-798.2" font-family="Arial" font-size="11.00" fill="#3f2a08">PDU outlet&#45;to&#45;load map</text>
+</a>
+</g>
+</g>
+<!-- pdu_outlet_load_map&#45;&gt;pdus -->
+<g id="edge18" class="edge">
+<title>pdu_outlet_load_map&#45;&gt;pdus</title>
+<g id="a_edge18"><a xlink:title="configures">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M848.23,-802.67C950.36,-805.11 1139.95,-809.64 1245.87,-812.17"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1245.91,-814.97 1253.97,-812.36 1246.04,-809.37 1245.91,-814.97"/>
+</a>
+</g>
+<text text-anchor="middle" x="1066.5" y="-812" font-family="Arial" font-size="10.00" fill="#bdefff">configures</text>
+</g>
+<!-- protected_utilization_outlets&#45;&gt;pds_mezz_racks -->
+<g id="edge72" class="edge">
+<title>protected_utilization_outlets&#45;&gt;pds_mezz_racks</title>
+<g id="a_edge72"><a xlink:title="mapped rack loads">
+<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M2866.89,-621.88C2882.08,-626.87 2897.08,-633.95 2909.27,-644 2934.26,-664.61 2916.64,-689.17 2942.27,-709 3020.18,-769.28 3715.1,-866.99 3808.27,-899 4035.33,-977.02 4064.89,-1065.71 4295.65,-1132 4297.97,-1132.67 4300.31,-1133.31 4302.66,-1133.94"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="4302.3,-1136.73 4310.74,-1135.99 4303.68,-1131.31 4302.3,-1136.73"/>
+</a>
+</g>
+<text text-anchor="middle" x="3723.27" y="-902" font-family="Arial" font-size="10.00" fill="#ffb39e">mapped rack loads</text>
+</g>
+<!-- utca_crates_mch -->
+<g id="node58" class="node">
+<title>utca_crates_mch</title>
+<g id="a_node58"><a xlink:title="uTCA crates / MCH / WR&#45;MCH\nplanning scale: 326 crates/MCH units">
+<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M3593.27,-1498C3593.27,-1498 3251.27,-1498 3251.27,-1498 3245.27,-1498 3239.27,-1492 3239.27,-1486 3239.27,-1486 3239.27,-1474 3239.27,-1474 3239.27,-1468 3245.27,-1462 3251.27,-1462 3251.27,-1462 3593.27,-1462 3593.27,-1462 3599.27,-1462 3605.27,-1468 3605.27,-1474 3605.27,-1474 3605.27,-1486 3605.27,-1486 3605.27,-1492 3599.27,-1498 3593.27,-1498"/>
+<text text-anchor="middle" x="3422.27" y="-1477.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">uTCA crates / MCH / WR&#45;MCH\nplanning scale: 326 crates/MCH units</text>
+</a>
+</g>
+</g>
+<!-- protected_utilization_outlets&#45;&gt;utca_crates_mch -->
+<g id="edge74" class="edge">
+<title>protected_utilization_outlets&#45;&gt;utca_crates_mch</title>
+<g id="a_edge74"><a xlink:title="mapped rack loads">
+<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M2866.94,-618.82C2882.77,-623.95 2898.02,-631.86 2909.27,-644 2958.92,-697.58 2892.11,-751.9 2942.27,-805 3025.62,-893.25 3130.2,-780.4 3206.27,-875 3246.9,-925.53 3187.11,-1410.52 3231.27,-1458 3231.89,-1458.67 3232.52,-1459.33 3233.16,-1459.97"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="3231.34,-1462.11 3239.13,-1465.47 3235.14,-1457.99 3231.34,-1462.11"/>
+</a>
+</g>
+<text text-anchor="middle" x="3074.27" y="-878" font-family="Arial" font-size="10.00" fill="#ffb39e">mapped rack loads</text>
 </g>
 <!-- pdus&#45;&gt;daq_servers_switches -->
-<g id="edge59" class="edge">
+<g id="edge75" class="edge">
 <title>pdus&#45;&gt;daq_servers_switches</title>
-<g id="a_edge59"><a xlink:title="power">
-<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M1099.12,-1512.68C1136.78,-1511.36 1181.41,-1502.81 1209.79,-1474 1269.93,-1412.94 1186.24,-1348.41 1242.79,-1284 1289.16,-1231.18 1348.07,-1290.39 1393.79,-1237 1451.94,-1169.08 1360.93,-1102.08 1423.29,-1038 1451.09,-1009.43 1493.87,-999.89 1532.1,-997.95"/>
-<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="1532.29,-1000.74 1540.18,-997.64 1532.08,-995.15 1532.29,-1000.74"/>
+<g id="a_edge75"><a xlink:title="power">
+<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M1393.28,-831.76C1426.87,-840.17 1467.94,-850.09 1505,-858 1803.85,-921.77 1897.7,-868.14 2181.27,-982 2418.27,-1077.16 2442.19,-1166.66 2661.22,-1298 2908.55,-1446.32 2956.33,-1520.94 3231.27,-1608 3264.83,-1618.63 3303.18,-1624.23 3336.59,-1627.14"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="3336.78,-1629.96 3344.98,-1627.82 3337.23,-1624.38 3336.78,-1629.96"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-1287" font-family="Arial" font-size="10.00" fill="#ffb39e">power</text>
+<text text-anchor="middle" x="2336.74" y="-1154" font-family="Arial" font-size="10.00" fill="#ffb39e">power</text>
 </g>
 <!-- pdus&#45;&gt;pdu_snmp_bridge -->
 <g id="edge12" class="edge">
 <title>pdus&#45;&gt;pdu_snmp_bridge</title>
 <g id="a_edge12"><a xlink:title="protocol: SNMP">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1098.89,-1508C1257.48,-1508 1649.83,-1508 1832.22,-1508"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="1832.48,-1510.8 1840.48,-1508 1832.48,-1505.2 1832.48,-1510.8"/>
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1393.04,-816.08C1645.83,-823.43 2517.39,-845.82 2636.22,-809 2649.05,-805.02 2649,-797.59 2661.22,-792 2672.56,-786.81 2684.85,-782.28 2697.17,-778.37"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2698.01,-781.05 2704.83,-776.02 2696.36,-775.69 2698.01,-781.05"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-1511" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP</text>
+<text text-anchor="middle" x="2089.27" y="-832" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP</text>
+</g>
+<!-- rack_environment_sensors -->
+<g id="node35" class="node">
+<title>rack_environment_sensors</title>
+<g id="a_node35"><a xlink:title="Rack&#45;local smoke, high&#45;temperature, water, disconnected&#45;sensor, and loose&#45;sensor&#45;head inputs.">
+<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="1801.63" cy="-733" rx="162.77" ry="21.43"/>
+<text text-anchor="middle" x="1801.63" y="-730.2" font-family="Arial" font-size="11.00" fill="#3f3000">Rack smoke / temperature / water sensors</text>
+</a>
+</g>
+</g>
+<!-- pdus&#45;&gt;rack_environment_sensors -->
+<g id="edge19" class="edge">
+<title>pdus&#45;&gt;rack_environment_sensors</title>
+<g id="a_edge19"><a xlink:title="sensor ports">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M1393.23,-802.31C1471.93,-788.92 1601.82,-766.82 1693.75,-751.18"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="1694.28,-753.93 1701.69,-749.83 1693.34,-748.41 1694.28,-753.93"/>
+</a>
+</g>
+<text text-anchor="middle" x="1555.5" y="-786" font-family="Arial" font-size="10.00" fill="#bdefff">sensor ports</text>
 </g>
 <!-- pdus&#45;&gt;pds_mezz_racks -->
-<g id="edge57" class="edge">
+<g id="edge71" class="edge">
 <title>pdus&#45;&gt;pds_mezz_racks</title>
-<g id="a_edge57"><a xlink:title="power">
-<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M1099.15,-1513.16C1137.07,-1512.04 1181.94,-1503.54 1209.79,-1474 1288.48,-1390.52 1167.68,-1304.71 1242.79,-1218 1288.4,-1165.35 1349.7,-1229.93 1393.79,-1176 1452.17,-1104.59 1361.52,-830.5 1423.29,-762 1426.88,-758.02 1430.76,-754.4 1434.87,-751.11"/>
-<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="1436.75,-753.21 1441.53,-746.22 1433.43,-748.7 1436.75,-753.21"/>
+<g id="a_edge71"><a xlink:title="power">
+<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M1393.09,-803.9C1418.58,-798.69 1447.28,-791.03 1472,-780 1492.38,-770.91 1778.32,-549 1800.63,-549 1800.63,-549 1800.63,-549 2565.22,-549 3134.18,-549 3291.86,-616.17 3808.27,-855 4034.41,-959.59 4058.77,-1054.77 4295.65,-1132 4297.41,-1132.57 4299.18,-1133.13 4300.97,-1133.68"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="4300.39,-1136.43 4308.86,-1135.98 4301.96,-1131.05 4300.39,-1136.43"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-1221" font-family="Arial" font-size="10.00" fill="#ffb39e">power</text>
-</g>
-<!-- utca_crates_mch -->
-<g id="node47" class="node">
-<title>utca_crates_mch</title>
-<g id="a_node47"><a xlink:title="uTCA crates / MCH / WR&#45;MCH\nplanning scale: 326 crates/MCH units">
-<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1788.29,-1240C1788.29,-1240 1446.29,-1240 1446.29,-1240 1440.29,-1240 1434.29,-1234 1434.29,-1228 1434.29,-1228 1434.29,-1216 1434.29,-1216 1434.29,-1210 1440.29,-1204 1446.29,-1204 1446.29,-1204 1788.29,-1204 1788.29,-1204 1794.29,-1204 1800.29,-1210 1800.29,-1216 1800.29,-1216 1800.29,-1228 1800.29,-1228 1800.29,-1234 1794.29,-1240 1788.29,-1240"/>
-<text text-anchor="middle" x="1617.29" y="-1219.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">uTCA crates / MCH / WR&#45;MCH\nplanning scale: 326 crates/MCH units</text>
-</a>
-</g>
+<text text-anchor="middle" x="2789.24" y="-564" font-family="Arial" font-size="10.00" fill="#ffb39e">power</text>
 </g>
 <!-- pdus&#45;&gt;utca_crates_mch -->
-<g id="edge58" class="edge">
+<g id="edge73" class="edge">
 <title>pdus&#45;&gt;utca_crates_mch</title>
-<g id="a_edge58"><a xlink:title="power">
-<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M1098.82,-1504.05C1133.56,-1499.85 1175.54,-1491.31 1209.79,-1474 1309.43,-1423.64 1322.62,-1389.01 1393.79,-1303 1409.51,-1284 1402.83,-1269.77 1423.29,-1256 1430.42,-1251.2 1438.02,-1247.02 1445.94,-1243.38"/>
-<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="1447.07,-1245.94 1453.29,-1240.18 1444.83,-1240.8 1447.07,-1245.94"/>
+<g id="a_edge73"><a xlink:title="power">
+<path fill="none" stroke="#df704e" stroke-width="1.2" stroke-dasharray="5,2" d="M1393.21,-819.76C1634.87,-840.01 2432.57,-906.92 2459.22,-910 2538.2,-919.13 2562.03,-907.39 2636.22,-936 2920.77,-1045.75 3039.5,-1062.65 3206.27,-1318 3240.83,-1370.92 3185.22,-1414.7 3231.27,-1458 3231.74,-1458.45 3232.22,-1458.89 3232.71,-1459.33"/>
+<polygon fill="#df704e" stroke="#df704e" stroke-width="1.2" points="3231.26,-1461.76 3239.21,-1464.7 3234.83,-1457.44 3231.26,-1461.76"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-1456" font-family="Arial" font-size="10.00" fill="#ffb39e">power</text>
+<text text-anchor="middle" x="2336.74" y="-913" font-family="Arial" font-size="10.00" fill="#ffb39e">power</text>
+</g>
+<!-- rack_environment_sensors&#45;&gt;pdu_local_protection_logic -->
+<g id="edge20" class="edge">
+<title>rack_environment_sensors&#45;&gt;pdu_local_protection_logic</title>
+<g id="a_edge20"><a xlink:title="smoke / temperature / water / sensor fault">
+<path fill="none" stroke="#ff6b7f" stroke-width="1.8" d="M1963.31,-730.59C2042.42,-729.4 2136.4,-727.99 2210.16,-726.88"/>
+<polygon fill="#ff6b7f" stroke="#ff6b7f" stroke-width="1.8" points="2210.63,-729.68 2218.59,-726.76 2210.55,-724.08 2210.63,-729.68"/>
+</a>
+</g>
+<text text-anchor="middle" x="2089.27" y="-732" font-family="Arial" font-size="10.00" fill="#ffb8c2">smoke / temperature / water / sensor fault</text>
 </g>
 <!-- pds_daphne_bridge -->
-<g id="node26" class="node">
+<g id="node37" class="node">
 <title>pds_daphne_bridge</title>
-<g id="a_node26"><a xlink:href="https://github.com/marroyav/daphne-sc" xlink:title="DAPHNE ZMQ/protobuf bridge" target="_top">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2227.79,-735 2050.79,-735 2050.79,-731 2046.79,-731 2046.79,-727 2050.79,-727 2050.79,-707 2046.79,-707 2046.79,-703 2050.79,-703 2050.79,-699 2227.79,-699 2227.79,-735"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2050.79,-731 2054.79,-731 2054.79,-727 2050.79,-727 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2050.79,-707 2054.79,-707 2054.79,-703 2050.79,-703 "/>
-<text text-anchor="middle" x="2139.29" y="-714.2" font-family="Arial" font-size="11.00" fill="#0b2f25">DAPHNE ZMQ/protobuf bridge</text>
+<g id="a_node37"><a xlink:href="https://github.com/marroyav/daphne-sc" xlink:title="DAPHNE ZMQ/protobuf bridge" target="_top">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2177.77,-1227 2000.77,-1227 2000.77,-1223 1996.77,-1223 1996.77,-1219 2000.77,-1219 2000.77,-1199 1996.77,-1199 1996.77,-1195 2000.77,-1195 2000.77,-1191 2177.77,-1191 2177.77,-1227"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2000.77,-1223 2004.77,-1223 2004.77,-1219 2000.77,-1219 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2000.77,-1199 2004.77,-1199 2004.77,-1195 2000.77,-1195 "/>
+<text text-anchor="middle" x="2089.27" y="-1206.2" font-family="Arial" font-size="11.00" fill="#0b2f25">DAPHNE ZMQ/protobuf bridge</text>
 </a>
 </g>
 </g>
 <!-- pds_daphne_bridge&#45;&gt;opcua_namespace -->
-<g id="edge17" class="edge">
+<g id="edge31" class="edge">
 <title>pds_daphne_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge17"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2200.54,-735.03C2252.4,-751.82 2321.53,-777.7 2338.79,-801 2394.63,-876.4 2429.38,-1568.02 2436.09,-1713.3"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.31,-1713.83 2436.48,-1721.7 2438.91,-1713.58 2433.31,-1713.83"/>
+<g id="a_edge31"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2091.67,-1227.24C2098.63,-1312.77 2132.51,-1672.97 2214.27,-1742 2332.99,-1842.23 2407.85,-1763 2563.22,-1763 2563.22,-1763 2563.22,-1763 4943.15,-1763 5066.35,-1763 5175.54,-1885.62 5217.44,-1939.31"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5215.35,-1941.18 5222.45,-1945.81 5219.78,-1937.76 5215.35,-1941.18"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-804" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="3723.27" y="-1766" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- daphne_board_services -->
-<g id="node27" class="node">
+<g id="node38" class="node">
 <title>daphne_board_services</title>
-<g id="a_node27"><a xlink:title="DAPHNE board services\nplanning scale: 150 endpoints">
-<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1753.79,-678C1753.79,-678 1480.79,-678 1480.79,-678 1474.79,-678 1468.79,-672 1468.79,-666 1468.79,-666 1468.79,-654 1468.79,-654 1468.79,-648 1474.79,-642 1480.79,-642 1480.79,-642 1753.79,-642 1753.79,-642 1759.79,-642 1765.79,-648 1765.79,-654 1765.79,-654 1765.79,-666 1765.79,-666 1765.79,-672 1759.79,-678 1753.79,-678"/>
-<text text-anchor="middle" x="1617.29" y="-657.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">DAPHNE board services\nplanning scale: 150 endpoints</text>
+<g id="a_node38"><a xlink:title="DAPHNE board services\nplanning scale: 150 endpoints">
+<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1460,-1105C1460,-1105 1187,-1105 1187,-1105 1181,-1105 1175,-1099 1175,-1093 1175,-1093 1175,-1081 1175,-1081 1175,-1075 1181,-1069 1187,-1069 1187,-1069 1460,-1069 1460,-1069 1466,-1069 1472,-1075 1472,-1081 1472,-1081 1472,-1093 1472,-1093 1472,-1099 1466,-1105 1460,-1105"/>
+<text text-anchor="middle" x="1323.5" y="-1084.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">DAPHNE board services\nplanning scale: 150 endpoints</text>
 </a>
 </g>
 </g>
 <!-- daphne_board_services&#45;&gt;pds_daphne_bridge -->
-<g id="edge16" class="edge">
+<g id="edge30" class="edge">
 <title>daphne_board_services&#45;&gt;pds_daphne_bridge</title>
-<g id="a_edge16"><a xlink:title="protocol: ZMQ/protobuf">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1766.02,-663.76C1841.67,-667.26 1935.04,-674.01 2017.79,-687 2033.9,-689.53 2051,-693.18 2067.11,-697.07"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2066.49,-699.81 2074.93,-699 2067.83,-694.37 2066.49,-699.81"/>
+<g id="a_edge30"><a xlink:title="protocol: ZMQ/protobuf">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1437.2,-1105C1587.53,-1129.01 1851.09,-1171.11 1992.38,-1193.68"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="1992.33,-1196.51 2000.67,-1195.01 1993.21,-1190.98 1992.33,-1196.51"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-690" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/protobuf</text>
+<text text-anchor="middle" x="1555.5" y="-1132" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: ZMQ/protobuf</text>
 </g>
 <!-- gizmo_bridge -->
-<g id="node28" class="node">
+<g id="node39" class="node">
 <title>gizmo_bridge</title>
-<g id="a_node28"><a xlink:title="GIZMO / impedance bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2217.29,-645 2061.29,-645 2061.29,-641 2057.29,-641 2057.29,-637 2061.29,-637 2061.29,-617 2057.29,-617 2057.29,-613 2061.29,-613 2061.29,-609 2217.29,-609 2217.29,-645"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2061.29,-641 2065.29,-641 2065.29,-637 2061.29,-637 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2061.29,-617 2065.29,-617 2065.29,-613 2061.29,-613 "/>
-<text text-anchor="middle" x="2139.29" y="-624.2" font-family="Arial" font-size="11.00" fill="#0b2f25">GIZMO / impedance bridge</text>
+<g id="a_node39"><a xlink:title="GIZMO / impedance bridge">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5020.15,-1077 4864.15,-1077 4864.15,-1073 4860.15,-1073 4860.15,-1069 4864.15,-1069 4864.15,-1049 4860.15,-1049 4860.15,-1045 4864.15,-1045 4864.15,-1041 5020.15,-1041 5020.15,-1077"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4864.15,-1073 4868.15,-1073 4868.15,-1069 4864.15,-1069 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4864.15,-1049 4868.15,-1049 4868.15,-1045 4864.15,-1045 "/>
+<text text-anchor="middle" x="4942.15" y="-1056.2" font-family="Arial" font-size="11.00" fill="#0b2f25">GIZMO / impedance bridge</text>
 </a>
 </g>
 </g>
 <!-- gizmo_bridge&#45;&gt;opcua_namespace -->
-<g id="edge26" class="edge">
+<g id="edge40" class="edge">
 <title>gizmo_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge26"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2204.57,-645.02C2249.95,-661.31 2307.96,-690.08 2338.79,-737 2394.02,-821.05 2429.49,-1563.17 2436.15,-1713.51"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.36,-1713.91 2436.51,-1721.78 2438.96,-1713.66 2433.36,-1713.91"/>
+<g id="a_edge40"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5020.51,-1072.35C5061.65,-1083.58 5109.34,-1104.04 5137.15,-1141 5234.83,-1270.83 5236.83,-1811.96 5235.94,-1937.78"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5233.14,-1937.76 5235.88,-1945.79 5238.74,-1937.81 5233.14,-1937.76"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-740" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-1144" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- gizmo_impedance_monitor -->
-<g id="node29" class="node">
+<g id="node40" class="node">
 <title>gizmo_impedance_monitor</title>
-<g id="a_node29"><a xlink:title="GIZMO / impedance monitor">
-<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="1617.29" cy="-589" rx="114.6" ry="21.43"/>
-<text text-anchor="middle" x="1617.29" y="-586.2" font-family="Arial" font-size="11.00" fill="#3f3000">GIZMO / impedance monitor</text>
+<g id="a_node40"><a xlink:title="GIZMO / impedance monitor">
+<ellipse fill="#fff2cc" stroke="#c99700" stroke-width="1.3" cx="4489.65" cy="-1015" rx="114.6" ry="21.43"/>
+<text text-anchor="middle" x="4489.65" y="-1012.2" font-family="Arial" font-size="11.00" fill="#3f3000">GIZMO / impedance monitor</text>
 </a>
 </g>
 </g>
 <!-- gizmo_impedance_monitor&#45;&gt;gizmo_bridge -->
-<g id="edge25" class="edge">
+<g id="edge39" class="edge">
 <title>gizmo_impedance_monitor&#45;&gt;gizmo_bridge</title>
-<g id="a_edge25"><a xlink:title="protocol: native/OPC&#45;UA">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1724.15,-596.74C1821.14,-603.82 1962.94,-614.19 2052.89,-620.76"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2052.71,-623.55 2060.89,-621.34 2053.12,-617.97 2052.71,-623.55"/>
+<g id="a_edge39"><a xlink:title="protocol: native/OPC&#45;UA">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4591.19,-1024.82C4670.76,-1032.59 4780.64,-1043.32 4855.93,-1050.68"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4855.78,-1053.48 4864.02,-1051.47 4856.33,-1047.9 4855.78,-1053.48"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-620" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: native/OPC&#45;UA</text>
+<text text-anchor="middle" x="4769.15" y="-1050" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: native/OPC&#45;UA</text>
 </g>
 <!-- lcm_bridge -->
-<g id="node30" class="node">
+<g id="node41" class="node">
 <title>lcm_bridge</title>
-<g id="a_node30"><a xlink:title="LCM OPC&#45;UA bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2203.79,-882 2074.79,-882 2074.79,-878 2070.79,-878 2070.79,-874 2074.79,-874 2074.79,-854 2070.79,-854 2070.79,-850 2074.79,-850 2074.79,-846 2203.79,-846 2203.79,-882"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2074.79,-878 2078.79,-878 2078.79,-874 2074.79,-874 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2074.79,-854 2078.79,-854 2078.79,-850 2074.79,-850 "/>
-<text text-anchor="middle" x="2139.29" y="-861.2" font-family="Arial" font-size="11.00" fill="#0b2f25">LCM OPC&#45;UA bridge</text>
+<g id="a_node41"><a xlink:title="LCM OPC&#45;UA bridge">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5006.65,-1240 4877.65,-1240 4877.65,-1236 4873.65,-1236 4873.65,-1232 4877.65,-1232 4877.65,-1212 4873.65,-1212 4873.65,-1208 4877.65,-1208 4877.65,-1204 5006.65,-1204 5006.65,-1240"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4877.65,-1236 4881.65,-1236 4881.65,-1232 4877.65,-1232 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4877.65,-1212 4881.65,-1212 4881.65,-1208 4877.65,-1208 "/>
+<text text-anchor="middle" x="4942.15" y="-1219.2" font-family="Arial" font-size="11.00" fill="#0b2f25">LCM OPC&#45;UA bridge</text>
 </a>
 </g>
 </g>
 <!-- lcm_bridge&#45;&gt;opcua_namespace -->
-<g id="edge24" class="edge">
+<g id="edge38" class="edge">
 <title>lcm_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge24"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2203.95,-867.81C2254.9,-872.27 2320.72,-881.67 2338.79,-901 2395.75,-961.94 2429.26,-1577.18 2436.02,-1713.39"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.23,-1713.81 2436.42,-1721.66 2438.83,-1713.53 2433.23,-1713.81"/>
+<g id="a_edge38"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5007.09,-1216.49C5049.93,-1216.53 5104.3,-1224.47 5137.15,-1259 5232.42,-1359.12 5236.41,-1822.4 5235.9,-1937.87"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5233.1,-1937.86 5235.85,-1945.88 5238.7,-1937.89 5233.1,-1937.86"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-904" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-1262" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- lcm_modules -->
-<g id="node31" class="node">
+<g id="node42" class="node">
 <title>lcm_modules</title>
-<g id="a_node31"><a xlink:title="LCM modules and fiber chains\nplanning scale: 18 LCM modules">
-<path fill="#efe2ff" stroke="#7b5bb4" stroke-width="1.3" d="M1773.79,-882C1773.79,-882 1460.79,-882 1460.79,-882 1454.79,-882 1448.79,-876 1448.79,-870 1448.79,-870 1448.79,-858 1448.79,-858 1448.79,-852 1454.79,-846 1460.79,-846 1460.79,-846 1773.79,-846 1773.79,-846 1779.79,-846 1785.79,-852 1785.79,-858 1785.79,-858 1785.79,-870 1785.79,-870 1785.79,-876 1779.79,-882 1773.79,-882"/>
-<text text-anchor="middle" x="1617.29" y="-861.2" font-family="Arial" font-size="11.00" fill="#2b2445">LCM modules and fiber chains\nplanning scale: 18 LCM modules</text>
+<g id="a_node42"><a xlink:title="LCM modules and fiber chains\nplanning scale: 18 LCM modules">
+<path fill="#efe2ff" stroke="#7b5bb4" stroke-width="1.3" d="M4646.15,-1240C4646.15,-1240 4333.15,-1240 4333.15,-1240 4327.15,-1240 4321.15,-1234 4321.15,-1228 4321.15,-1228 4321.15,-1216 4321.15,-1216 4321.15,-1210 4327.15,-1204 4333.15,-1204 4333.15,-1204 4646.15,-1204 4646.15,-1204 4652.15,-1204 4658.15,-1210 4658.15,-1216 4658.15,-1216 4658.15,-1228 4658.15,-1228 4658.15,-1234 4652.15,-1240 4646.15,-1240"/>
+<text text-anchor="middle" x="4489.65" y="-1219.2" font-family="Arial" font-size="11.00" fill="#2b2445">LCM modules and fiber chains\nplanning scale: 18 LCM modules</text>
 </a>
 </g>
 </g>
 <!-- lcm_modules&#45;&gt;lcm_bridge -->
-<g id="edge23" class="edge">
+<g id="edge37" class="edge">
 <title>lcm_modules&#45;&gt;lcm_bridge</title>
-<g id="a_edge23"><a xlink:title="protocol: native/OPC&#45;UA">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1786.04,-864C1880.78,-864 1994.3,-864 2066.36,-864"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2066.51,-866.8 2074.51,-864 2066.51,-861.2 2066.51,-866.8"/>
+<g id="a_edge37"><a xlink:title="protocol: native/OPC&#45;UA">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4658.4,-1222C4731.25,-1222 4812.69,-1222 4869.38,-1222"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4869.57,-1224.8 4877.57,-1222 4869.57,-1219.2 4869.57,-1224.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-867" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: native/OPC&#45;UA</text>
+<text text-anchor="middle" x="4769.15" y="-1225" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: native/OPC&#45;UA</text>
 </g>
 <!-- pds_power_bridge -->
-<g id="node32" class="node">
+<g id="node43" class="node">
 <title>pds_power_bridge</title>
-<g id="a_node32"><a xlink:title="PDS MPV/PoF power bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2222.29,-814 2056.29,-814 2056.29,-810 2052.29,-810 2052.29,-806 2056.29,-806 2056.29,-786 2052.29,-786 2052.29,-782 2056.29,-782 2056.29,-778 2222.29,-778 2222.29,-814"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2056.29,-810 2060.29,-810 2060.29,-806 2056.29,-806 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2056.29,-786 2060.29,-786 2060.29,-782 2056.29,-782 "/>
-<text text-anchor="middle" x="2139.29" y="-793.2" font-family="Arial" font-size="11.00" fill="#0b2f25">PDS MPV/PoF power bridge</text>
+<g id="a_node43"><a xlink:title="PDS MPV/PoF power bridge">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5025.15,-1172 4859.15,-1172 4859.15,-1168 4855.15,-1168 4855.15,-1164 4859.15,-1164 4859.15,-1144 4855.15,-1144 4855.15,-1140 4859.15,-1140 4859.15,-1136 5025.15,-1136 5025.15,-1172"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4859.15,-1168 4863.15,-1168 4863.15,-1164 4859.15,-1164 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4859.15,-1144 4863.15,-1144 4863.15,-1140 4859.15,-1140 "/>
+<text text-anchor="middle" x="4942.15" y="-1151.2" font-family="Arial" font-size="11.00" fill="#0b2f25">PDS MPV/PoF power bridge</text>
 </a>
 </g>
 </g>
 <!-- pds_power_bridge&#45;&gt;opcua_namespace -->
-<g id="edge21" class="edge">
+<g id="edge35" class="edge">
 <title>pds_power_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge21"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2222.31,-810.89C2269.88,-821.28 2323.37,-836.55 2338.79,-855 2395.43,-922.74 2429.42,-1574.44 2436.08,-1713.84"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.29,-1714.05 2436.46,-1721.91 2438.88,-1713.79 2433.29,-1714.05"/>
+<g id="a_edge35"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5025.28,-1153.88C5064.71,-1158.34 5109.32,-1170.8 5137.15,-1202 5236.98,-1313.91 5237.43,-1817.09 5236.07,-1937.88"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5233.27,-1937.87 5235.97,-1945.9 5238.87,-1937.94 5233.27,-1937.87"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-858" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-1205" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- pds_mezz_racks&#45;&gt;pds_power_bridge -->
-<g id="edge20" class="edge">
+<g id="edge34" class="edge">
 <title>pds_mezz_racks&#45;&gt;pds_power_bridge</title>
-<g id="a_edge20"><a xlink:title="protocol: SNMP/native">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1775.46,-746.01C1849.12,-754.78 1938.03,-765.82 2017.79,-777 2027.55,-778.37 2037.75,-779.87 2047.9,-781.4"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2047.69,-784.2 2056.02,-782.64 2048.54,-778.67 2047.69,-784.2"/>
+<g id="a_edge34"><a xlink:title="protocol: SNMP/native">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4680.4,-1154C4739.51,-1154 4801.97,-1154 4850.93,-1154"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4850.98,-1156.8 4858.98,-1154 4850.98,-1151.2 4850.98,-1156.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-780" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/native</text>
+<text text-anchor="middle" x="4769.15" y="-1157" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: SNMP/native</text>
 </g>
 <!-- pds_modules_channels -->
-<g id="node34" class="node">
+<g id="node45" class="node">
 <title>pds_modules_channels</title>
-<g id="a_node34"><a xlink:href="https://edms.cern.ch/document/3357086" xlink:title="PDS modules and channel map" target="_top">
-<polygon fill="#e9edf2" stroke="#5b6675" stroke-width="1.3" points="1118.79,-611 943.79,-611 939.79,-607 939.79,-575 1114.79,-575 1118.79,-579 1118.79,-611"/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1114.79,-607 939.79,-607 "/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1114.79,-607 1114.79,-575 "/>
-<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="1114.79,-607 1118.79,-611 "/>
-<text text-anchor="middle" x="1029.29" y="-590.2" font-family="Arial" font-size="11.00" fill="#17202a">PDS modules and channel map</text>
+<g id="a_node45"><a xlink:href="https://edms.cern.ch/document/3357086" xlink:title="PDS modules and channel map" target="_top">
+<polygon fill="#e9edf2" stroke="#5b6675" stroke-width="1.3" points="867,-1037 692,-1037 688,-1033 688,-1001 863,-1001 867,-1005 867,-1037"/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="863,-1033 688,-1033 "/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="863,-1033 863,-1001 "/>
+<polyline fill="none" stroke="#5b6675" stroke-width="1.3" points="863,-1033 867,-1037 "/>
+<text text-anchor="middle" x="777.5" y="-1016.2" font-family="Arial" font-size="11.00" fill="#17202a">PDS modules and channel map</text>
 </a>
 </g>
 </g>
 <!-- pds_modules_channels&#45;&gt;daphne_board_services -->
-<g id="edge19" class="edge">
+<g id="edge33" class="edge">
 <title>pds_modules_channels&#45;&gt;daphne_board_services</title>
-<g id="a_edge19"><a xlink:title="warm cable to channel">
-<path fill="none" stroke="#e3a63b" stroke-width="1.2" stroke-dasharray="5,2" d="M1118.97,-603.14C1209.34,-613.47 1351.34,-629.71 1460.51,-642.19"/>
-<polygon fill="#e3a63b" stroke="#e3a63b" stroke-width="1.2" points="1460.37,-644.99 1468.64,-643.12 1461.01,-639.43 1460.37,-644.99"/>
+<g id="a_edge33"><a xlink:title="warm cable to channel">
+<path fill="none" stroke="#e3a63b" stroke-width="1.2" stroke-dasharray="5,2" d="M867.11,-1030.08C949.04,-1040.32 1072.5,-1055.75 1170.21,-1067.96"/>
+<polygon fill="#e3a63b" stroke="#e3a63b" stroke-width="1.2" points="1170.11,-1070.77 1178.39,-1068.99 1170.8,-1065.22 1170.11,-1070.77"/>
 </a>
 </g>
-<text text-anchor="middle" x="1318.29" y="-637" font-family="Arial" font-size="10.00" fill="#f4c86f">warm cable to channel</text>
+<text text-anchor="middle" x="1066.5" y="-1066" font-family="Arial" font-size="10.00" fill="#f4c86f">warm cable to channel</text>
 </g>
 <!-- pof_laser_box -->
-<g id="node35" class="node">
+<g id="node46" class="node">
 <title>pof_laser_box</title>
-<g id="a_node35"><a xlink:title="PoF / laser box">
-<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M1654.79,-814C1654.79,-814 1579.79,-814 1579.79,-814 1573.79,-814 1567.79,-808 1567.79,-802 1567.79,-802 1567.79,-790 1567.79,-790 1567.79,-784 1573.79,-778 1579.79,-778 1579.79,-778 1654.79,-778 1654.79,-778 1660.79,-778 1666.79,-784 1666.79,-790 1666.79,-790 1666.79,-802 1666.79,-802 1666.79,-808 1660.79,-814 1654.79,-814"/>
-<text text-anchor="middle" x="1617.29" y="-793.2" font-family="Arial" font-size="11.00" fill="#4a1f12">PoF / laser box</text>
+<g id="a_node46"><a xlink:title="PoF / laser box">
+<path fill="#ffe0d2" stroke="#df704e" stroke-width="1.3" d="M4527.15,-1104C4527.15,-1104 4452.15,-1104 4452.15,-1104 4446.15,-1104 4440.15,-1098 4440.15,-1092 4440.15,-1092 4440.15,-1080 4440.15,-1080 4440.15,-1074 4446.15,-1068 4452.15,-1068 4452.15,-1068 4527.15,-1068 4527.15,-1068 4533.15,-1068 4539.15,-1074 4539.15,-1080 4539.15,-1080 4539.15,-1092 4539.15,-1092 4539.15,-1098 4533.15,-1104 4527.15,-1104"/>
+<text text-anchor="middle" x="4489.65" y="-1083.2" font-family="Arial" font-size="11.00" fill="#4a1f12">PoF / laser box</text>
 </a>
 </g>
 </g>
 <!-- pof_laser_box&#45;&gt;pds_power_bridge -->
-<g id="edge22" class="edge">
+<g id="edge36" class="edge">
 <title>pof_laser_box&#45;&gt;pds_power_bridge</title>
-<g id="a_edge22"><a xlink:title="controls">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M1667.21,-796C1754.28,-796 1937.34,-796 2047.88,-796"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2048.03,-798.8 2056.03,-796 2048.03,-793.2 2048.03,-798.8"/>
+<g id="a_edge36"><a xlink:title="controls">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M4539.29,-1093.34C4613.68,-1104.57 4756.95,-1126.2 4850.78,-1140.36"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="4850.53,-1143.15 4858.86,-1141.58 4851.37,-1137.62 4850.53,-1143.15"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-799" font-family="Arial" font-size="10.00" fill="#bdefff">controls</text>
+<text text-anchor="middle" x="4769.15" y="-1138" font-family="Arial" font-size="10.00" fill="#bdefff">controls</text>
 </g>
 <!-- daq_status_exports -->
-<g id="node36" class="node">
+<g id="node47" class="node">
 <title>daq_status_exports</title>
-<g id="a_node36"><a xlink:title="DAQ/DQM/offline status exports">
-<path fill="#e7f4ff" stroke="#3f87b5" stroke-width="1.3" d="M3352.79,-1772C3352.79,-1772 3196.79,-1772 3196.79,-1772 3190.79,-1772 3184.79,-1766 3184.79,-1760 3184.79,-1760 3184.79,-1748 3184.79,-1748 3184.79,-1742 3190.79,-1736 3196.79,-1736 3196.79,-1736 3352.79,-1736 3352.79,-1736 3358.79,-1736 3364.79,-1742 3364.79,-1748 3364.79,-1748 3364.79,-1760 3364.79,-1760 3364.79,-1766 3358.79,-1772 3352.79,-1772"/>
-<text text-anchor="middle" x="3274.79" y="-1751.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">DAQ/DQM/offline status exports</text>
+<g id="a_node47"><a xlink:title="DAQ/DQM/offline status exports">
+<path fill="#e7f4ff" stroke="#3f87b5" stroke-width="1.3" d="M6151.15,-1996C6151.15,-1996 5995.15,-1996 5995.15,-1996 5989.15,-1996 5983.15,-1990 5983.15,-1984 5983.15,-1984 5983.15,-1972 5983.15,-1972 5983.15,-1966 5989.15,-1960 5995.15,-1960 5995.15,-1960 6151.15,-1960 6151.15,-1960 6157.15,-1960 6163.15,-1966 6163.15,-1972 6163.15,-1972 6163.15,-1984 6163.15,-1984 6163.15,-1990 6157.15,-1996 6151.15,-1996"/>
+<text text-anchor="middle" x="6073.15" y="-1975.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">DAQ/DQM/offline status exports</text>
 </a>
 </g>
 </g>
 <!-- fd2_vd_slow_controls -->
-<g id="node37" class="node">
+<g id="node48" class="node">
 <title>fd2_vd_slow_controls</title>
-<g id="a_node37"><a xlink:href="https://edms.cern.ch/project/CERN-0000266175" xlink:title="FD2&#45;VD slow controls" target="_top">
-<path fill="#08243a" stroke="#58c7e8" stroke-width="1.3" d="M185.97,-1758C185.97,-1758 77.97,-1758 77.97,-1758 71.97,-1758 65.97,-1752 65.97,-1746 65.97,-1746 65.97,-1734 65.97,-1734 65.97,-1728 71.97,-1722 77.97,-1722 77.97,-1722 185.97,-1722 185.97,-1722 191.97,-1722 197.97,-1728 197.97,-1734 197.97,-1734 197.97,-1746 197.97,-1746 197.97,-1752 191.97,-1758 185.97,-1758"/>
-<text text-anchor="middle" x="131.97" y="-1737.2" font-family="Arial" font-size="11.00" fill="#ffffff">FD2&#45;VD slow controls</text>
+<g id="a_node48"><a xlink:href="https://edms.cern.ch/project/CERN-0000266175" xlink:title="FD2&#45;VD slow controls" target="_top">
+<path fill="#08243a" stroke="#58c7e8" stroke-width="1.3" d="M136,-1982C136,-1982 28,-1982 28,-1982 22,-1982 16,-1976 16,-1970 16,-1970 16,-1958 16,-1958 16,-1952 22,-1946 28,-1946 28,-1946 136,-1946 136,-1946 142,-1946 148,-1952 148,-1958 148,-1958 148,-1970 148,-1970 148,-1976 142,-1982 136,-1982"/>
+<text text-anchor="middle" x="82" y="-1961.2" font-family="Arial" font-size="11.00" fill="#ffffff">FD2&#45;VD slow controls</text>
 </a>
 </g>
 </g>
 <!-- hwdb -->
-<g id="node48" class="node">
+<g id="node59" class="node">
 <title>hwdb</title>
-<g id="a_node48"><a xlink:href="https://edms.cern.ch/project/CERN-0000279681" xlink:title="Source of installed identity, hierarchy, cable and fiber maps, geographic names, and channel maps." target="_top">
-<path fill="#dbeafe" stroke="#4379b2" stroke-width="1.3" d="M574.36,-517.98C574.36,-520.06 546.57,-521.75 512.36,-521.75 478.15,-521.75 450.36,-520.06 450.36,-517.98 450.36,-517.98 450.36,-484.02 450.36,-484.02 450.36,-481.94 478.15,-480.25 512.36,-480.25 546.57,-480.25 574.36,-481.94 574.36,-484.02 574.36,-484.02 574.36,-517.98 574.36,-517.98"/>
-<path fill="none" stroke="#4379b2" stroke-width="1.3" d="M574.36,-517.98C574.36,-515.9 546.57,-514.21 512.36,-514.21 478.15,-514.21 450.36,-515.9 450.36,-517.98"/>
-<text text-anchor="middle" x="512.36" y="-498.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">Hardware Database</text>
+<g id="a_node59"><a xlink:href="https://edms.cern.ch/project/CERN-0000279681" xlink:title="Source of installed identity, hierarchy, cable and fiber maps, geographic names, and channel maps." target="_top">
+<path fill="#dbeafe" stroke="#4379b2" stroke-width="1.3" d="M411,-54.98C411,-57.06 383.21,-58.75 349,-58.75 314.79,-58.75 287,-57.06 287,-54.98 287,-54.98 287,-21.02 287,-21.02 287,-18.94 314.79,-17.25 349,-17.25 383.21,-17.25 411,-18.94 411,-21.02 411,-21.02 411,-54.98 411,-54.98"/>
+<path fill="none" stroke="#4379b2" stroke-width="1.3" d="M411,-54.98C411,-52.9 383.21,-51.21 349,-51.21 314.79,-51.21 287,-52.9 287,-54.98"/>
+<text text-anchor="middle" x="349" y="-35.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">Hardware Database</text>
 </a>
 </g>
 </g>
@@ -860,19 +1123,19 @@
 <g id="edge1" class="edge">
 <title>fd2_vd_slow_controls&#45;&gt;hwdb</title>
 <g id="a_edge1"><a xlink:title="inventory source">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M138.61,-1721.52C181.08,-1582.47 450.33,-700.83 502.58,-529.74"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="505.31,-530.38 504.97,-521.91 499.96,-528.74 505.31,-530.38"/>
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M85.5,-1945.86C110.35,-1765.25 313.04,-292.09 344.03,-66.84"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="346.82,-67.09 345.14,-58.78 341.28,-66.32 346.82,-67.09"/>
 </a>
 </g>
-<text text-anchor="middle" x="329.93" y="-1234" font-family="Arial" font-size="10.00" fill="#bdefff">inventory source</text>
+<text text-anchor="middle" x="217.5" y="-1233" font-family="Arial" font-size="10.00" fill="#bdefff">inventory source</text>
 </g>
 <!-- historian_status_db -->
-<g id="node38" class="node">
+<g id="node49" class="node">
 <title>historian_status_db</title>
-<g id="a_node38"><a xlink:title="Historian / status DB">
-<path fill="#dbeafe" stroke="#4379b2" stroke-width="1.3" d="M3038.79,-1759.98C3038.79,-1762.06 3010.55,-1763.75 2975.79,-1763.75 2941.03,-1763.75 2912.79,-1762.06 2912.79,-1759.98 2912.79,-1759.98 2912.79,-1726.02 2912.79,-1726.02 2912.79,-1723.94 2941.03,-1722.25 2975.79,-1722.25 3010.55,-1722.25 3038.79,-1723.94 3038.79,-1726.02 3038.79,-1726.02 3038.79,-1759.98 3038.79,-1759.98"/>
-<path fill="none" stroke="#4379b2" stroke-width="1.3" d="M3038.79,-1759.98C3038.79,-1757.9 3010.55,-1756.21 2975.79,-1756.21 2941.03,-1756.21 2912.79,-1757.9 2912.79,-1759.98"/>
-<text text-anchor="middle" x="2975.79" y="-1740.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">Historian / status DB</text>
+<g id="a_node49"><a xlink:title="Historian / status DB">
+<path fill="#dbeafe" stroke="#4379b2" stroke-width="1.3" d="M5837.15,-1983.98C5837.15,-1986.06 5808.92,-1987.75 5774.15,-1987.75 5739.39,-1987.75 5711.15,-1986.06 5711.15,-1983.98 5711.15,-1983.98 5711.15,-1950.02 5711.15,-1950.02 5711.15,-1947.94 5739.39,-1946.25 5774.15,-1946.25 5808.92,-1946.25 5837.15,-1947.94 5837.15,-1950.02 5837.15,-1950.02 5837.15,-1983.98 5837.15,-1983.98"/>
+<path fill="none" stroke="#4379b2" stroke-width="1.3" d="M5837.15,-1983.98C5837.15,-1981.9 5808.92,-1980.21 5774.15,-1980.21 5739.39,-1980.21 5711.15,-1981.9 5711.15,-1983.98"/>
+<text text-anchor="middle" x="5774.15" y="-1964.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">Historian / status DB</text>
 </a>
 </g>
 </g>
@@ -880,19 +1143,19 @@
 <g id="edge10" class="edge">
 <title>historian_status_db&#45;&gt;daq_status_exports</title>
 <g id="a_edge10"><a xlink:title="detector status">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M3039.05,-1745.31C3078.84,-1746.78 3131.28,-1748.72 3176.5,-1750.4"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="3176.47,-1753.2 3184.57,-1750.7 3176.68,-1747.6 3176.47,-1753.2"/>
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M5837.41,-1969.31C5877.21,-1970.78 5929.65,-1972.72 5974.87,-1974.4"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="5974.83,-1977.2 5982.93,-1974.7 5975.04,-1971.6 5974.83,-1977.2"/>
 </a>
 </g>
-<text text-anchor="middle" x="3118.79" y="-1752" font-family="Arial" font-size="10.00" fill="#bdefff">detector status</text>
+<text text-anchor="middle" x="5917.15" y="-1976" font-family="Arial" font-size="10.00" fill="#bdefff">detector status</text>
 </g>
 <!-- ignition_gateway -->
-<g id="node39" class="node">
+<g id="node50" class="node">
 <title>ignition_gateway</title>
-<g id="a_node39"><a xlink:title="Ignition gateway">
-<polygon fill="#e2f6f3" stroke="#2a9d8f" stroke-width="1.3" points="2762.79,-1772 2669.79,-1772 2669.79,-1776 2657.79,-1776 2657.79,-1736 2762.79,-1736 2762.79,-1772"/>
-<polyline fill="none" stroke="#2a9d8f" stroke-width="1.3" points="2657.79,-1772 2669.79,-1772 "/>
-<text text-anchor="middle" x="2710.29" y="-1751.2" font-family="Arial" font-size="11.00" fill="#0c3934">Ignition gateway</text>
+<g id="a_node50"><a xlink:title="Ignition gateway">
+<polygon fill="#e2f6f3" stroke="#2a9d8f" stroke-width="1.3" points="5561.15,-1996 5468.15,-1996 5468.15,-2000 5456.15,-2000 5456.15,-1960 5561.15,-1960 5561.15,-1996"/>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="1.3" points="5456.15,-1996 5468.15,-1996 "/>
+<text text-anchor="middle" x="5508.65" y="-1975.2" font-family="Arial" font-size="11.00" fill="#0c3934">Ignition gateway</text>
 </a>
 </g>
 </g>
@@ -900,19 +1163,19 @@
 <g id="edge9" class="edge">
 <title>ignition_gateway&#45;&gt;historian_status_db</title>
 <g id="a_edge9"><a xlink:title="history">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M2763.03,-1751.84C2803.39,-1750.16 2859.86,-1747.8 2904.33,-1745.94"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2904.62,-1748.73 2912.49,-1745.6 2904.38,-1743.14 2904.62,-1748.73"/>
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M5561.4,-1975.84C5601.75,-1974.16 5658.22,-1971.8 5702.7,-1969.94"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="5702.98,-1972.73 5710.86,-1969.6 5702.75,-1967.14 5702.98,-1972.73"/>
 </a>
 </g>
-<text text-anchor="middle" x="2830.79" y="-1753" font-family="Arial" font-size="10.00" fill="#bdefff">history</text>
+<text text-anchor="middle" x="5629.15" y="-1977" font-family="Arial" font-size="10.00" fill="#bdefff">history</text>
 </g>
 <!-- operator_hmi -->
-<g id="node41" class="node">
+<g id="node52" class="node">
 <title>operator_hmi</title>
-<g id="a_node41"><a xlink:title="Operator HMIs and alarms">
-<polygon fill="#e2f6f3" stroke="#2a9d8f" stroke-width="1.3" points="3052.79,-1832 2910.79,-1832 2910.79,-1836 2898.79,-1836 2898.79,-1796 3052.79,-1796 3052.79,-1832"/>
-<polyline fill="none" stroke="#2a9d8f" stroke-width="1.3" points="2898.79,-1832 2910.79,-1832 "/>
-<text text-anchor="middle" x="2975.79" y="-1811.2" font-family="Arial" font-size="11.00" fill="#0c3934">Operator HMIs and alarms</text>
+<g id="a_node52"><a xlink:title="Operator HMIs and alarms">
+<polygon fill="#e2f6f3" stroke="#2a9d8f" stroke-width="1.3" points="5851.15,-2056 5709.15,-2056 5709.15,-2060 5697.15,-2060 5697.15,-2020 5851.15,-2020 5851.15,-2056"/>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="1.3" points="5697.15,-2056 5709.15,-2056 "/>
+<text text-anchor="middle" x="5774.15" y="-2035.2" font-family="Arial" font-size="11.00" fill="#0c3934">Operator HMIs and alarms</text>
 </a>
 </g>
 </g>
@@ -920,169 +1183,179 @@
 <g id="edge8" class="edge">
 <title>ignition_gateway&#45;&gt;operator_hmi</title>
 <g id="a_edge8"><a xlink:title="HMI/alarm/SFC">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M2763.03,-1765.78C2799.36,-1774.05 2848.75,-1785.3 2890.69,-1794.85"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2890.28,-1797.63 2898.7,-1796.67 2891.52,-1792.17 2890.28,-1797.63"/>
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M5561.4,-1989.78C5597.73,-1998.05 5647.11,-2009.3 5689.06,-2018.85"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="5688.64,-2021.63 5697.07,-2020.67 5689.89,-2016.17 5688.64,-2021.63"/>
 </a>
 </g>
-<text text-anchor="middle" x="2830.79" y="-1790" font-family="Arial" font-size="10.00" fill="#bdefff">HMI/alarm/SFC</text>
+<text text-anchor="middle" x="5629.15" y="-2014" font-family="Arial" font-size="10.00" fill="#bdefff">HMI/alarm/SFC</text>
 </g>
 <!-- opcua_namespace&#45;&gt;ignition_gateway -->
 <g id="edge7" class="edge">
 <title>opcua_namespace&#45;&gt;ignition_gateway</title>
 <g id="a_edge7"><a xlink:title="publishes: OPC&#45;UA">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M2504.99,-1743.41C2549.13,-1745.7 2606.83,-1748.69 2649.65,-1750.91"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2649.6,-1753.71 2657.74,-1751.33 2649.89,-1748.12 2649.6,-1753.71"/>
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" d="M5303.36,-1967.41C5347.5,-1969.7 5405.2,-1972.69 5448.01,-1974.91"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="5447.97,-1977.71 5456.1,-1975.33 5448.26,-1972.12 5447.97,-1977.71"/>
 </a>
 </g>
-<text text-anchor="middle" x="2581.29" y="-1752" font-family="Arial" font-size="10.00" fill="#bdefff">publishes: OPC&#45;UA</text>
+<text text-anchor="middle" x="5379.65" y="-1976" font-family="Arial" font-size="10.00" fill="#bdefff">publishes: OPC&#45;UA</text>
 </g>
 <!-- amc_modules -->
-<g id="node42" class="node">
+<g id="node53" class="node">
 <title>amc_modules</title>
-<g id="a_node42"><a xlink:title="AMC modules\nplanning scale: 3956">
-<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1706.29,-1376C1706.29,-1376 1528.29,-1376 1528.29,-1376 1522.29,-1376 1516.29,-1370 1516.29,-1364 1516.29,-1364 1516.29,-1352 1516.29,-1352 1516.29,-1346 1522.29,-1340 1528.29,-1340 1528.29,-1340 1706.29,-1340 1706.29,-1340 1712.29,-1340 1718.29,-1346 1718.29,-1352 1718.29,-1352 1718.29,-1364 1718.29,-1364 1718.29,-1370 1712.29,-1376 1706.29,-1376"/>
-<text text-anchor="middle" x="1617.29" y="-1355.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">AMC modules\nplanning scale: 3956</text>
+<g id="a_node53"><a xlink:title="AMC modules\nplanning scale: 3956">
+<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M3511.27,-1430C3511.27,-1430 3333.27,-1430 3333.27,-1430 3327.27,-1430 3321.27,-1424 3321.27,-1418 3321.27,-1418 3321.27,-1406 3321.27,-1406 3321.27,-1400 3327.27,-1394 3333.27,-1394 3333.27,-1394 3511.27,-1394 3511.27,-1394 3517.27,-1394 3523.27,-1400 3523.27,-1406 3523.27,-1406 3523.27,-1418 3523.27,-1418 3523.27,-1424 3517.27,-1430 3511.27,-1430"/>
+<text text-anchor="middle" x="3422.27" y="-1409.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">AMC modules\nplanning scale: 3956</text>
 </a>
 </g>
 </g>
 <!-- tde_opcua_bridge -->
-<g id="node44" class="node">
+<g id="node55" class="node">
 <title>tde_opcua_bridge</title>
-<g id="a_node44"><a xlink:href="https://edms.cern.ch/document/3297045" xlink:title="TDE OPC&#45;UA bridge" target="_top">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2203.29,-1337 2075.29,-1337 2075.29,-1333 2071.29,-1333 2071.29,-1329 2075.29,-1329 2075.29,-1309 2071.29,-1309 2071.29,-1305 2075.29,-1305 2075.29,-1301 2203.29,-1301 2203.29,-1337"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2075.29,-1333 2079.29,-1333 2079.29,-1329 2075.29,-1329 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2075.29,-1309 2079.29,-1309 2079.29,-1305 2075.29,-1305 "/>
-<text text-anchor="middle" x="2139.29" y="-1316.2" font-family="Arial" font-size="11.00" fill="#0b2f25">TDE OPC&#45;UA bridge</text>
+<g id="a_node55"><a xlink:href="https://edms.cern.ch/document/3297045" xlink:title="TDE OPC&#45;UA bridge" target="_top">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="4021.21,-1498 3893.21,-1498 3893.21,-1494 3889.21,-1494 3889.21,-1490 3893.21,-1490 3893.21,-1470 3889.21,-1470 3889.21,-1466 3893.21,-1466 3893.21,-1462 4021.21,-1462 4021.21,-1498"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="3893.21,-1494 3897.21,-1494 3897.21,-1490 3893.21,-1490 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="3893.21,-1470 3897.21,-1470 3897.21,-1466 3893.21,-1466 "/>
+<text text-anchor="middle" x="3957.21" y="-1477.2" font-family="Arial" font-size="11.00" fill="#0b2f25">TDE OPC&#45;UA bridge</text>
 </a>
 </g>
 </g>
 <!-- amc_modules&#45;&gt;tde_opcua_bridge -->
-<g id="edge38" class="edge">
+<g id="edge52" class="edge">
 <title>amc_modules&#45;&gt;tde_opcua_bridge</title>
-<g id="a_edge38"><a xlink:title="monitors">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M1718.55,-1350.48C1820.82,-1342.81 1976.94,-1331.1 2067.16,-1324.33"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2067.38,-1327.13 2075.14,-1323.74 2066.96,-1321.54 2067.38,-1327.13"/>
+<g id="a_edge52"><a xlink:title="monitors">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M3523.51,-1424.79C3628.99,-1438.25 3792.31,-1459.09 3885.21,-1470.94"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="3884.86,-1473.72 3893.15,-1471.95 3885.57,-1468.16 3884.86,-1473.72"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1343" font-family="Arial" font-size="10.00" fill="#bdefff">monitors</text>
+<text text-anchor="middle" x="3723.27" y="-1462" font-family="Arial" font-size="10.00" fill="#bdefff">monitors</text>
 </g>
 <!-- febs -->
-<g id="node43" class="node">
+<g id="node54" class="node">
 <title>febs</title>
-<g id="a_node43"><a xlink:title="FEBs\nplanning scale: 4156">
-<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M1685.79,-1308C1685.79,-1308 1548.79,-1308 1548.79,-1308 1542.79,-1308 1536.79,-1302 1536.79,-1296 1536.79,-1296 1536.79,-1284 1536.79,-1284 1536.79,-1278 1542.79,-1272 1548.79,-1272 1548.79,-1272 1685.79,-1272 1685.79,-1272 1691.79,-1272 1697.79,-1278 1697.79,-1284 1697.79,-1284 1697.79,-1296 1697.79,-1296 1697.79,-1302 1691.79,-1308 1685.79,-1308"/>
-<text text-anchor="middle" x="1617.29" y="-1287.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">FEBs\nplanning scale: 4156</text>
+<g id="a_node54"><a xlink:title="FEBs\nplanning scale: 4156">
+<path fill="#d9edf7" stroke="#4c8fb0" stroke-width="1.3" d="M3490.77,-1566C3490.77,-1566 3353.77,-1566 3353.77,-1566 3347.77,-1566 3341.77,-1560 3341.77,-1554 3341.77,-1554 3341.77,-1542 3341.77,-1542 3341.77,-1536 3347.77,-1530 3353.77,-1530 3353.77,-1530 3490.77,-1530 3490.77,-1530 3496.77,-1530 3502.77,-1536 3502.77,-1542 3502.77,-1542 3502.77,-1554 3502.77,-1554 3502.77,-1560 3496.77,-1566 3490.77,-1566"/>
+<text text-anchor="middle" x="3422.27" y="-1545.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">FEBs\nplanning scale: 4156</text>
 </a>
 </g>
 </g>
 <!-- febs&#45;&gt;tde_opcua_bridge -->
-<g id="edge39" class="edge">
+<g id="edge53" class="edge">
 <title>febs&#45;&gt;tde_opcua_bridge</title>
-<g id="a_edge39"><a xlink:title="monitors">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M1698.03,-1289.82C1778.77,-1290.24 1907.17,-1292.56 2017.79,-1302 2033.74,-1303.36 2050.81,-1305.41 2066.94,-1307.61"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="2066.96,-1310.44 2075.27,-1308.78 2067.74,-1304.9 2066.96,-1310.44"/>
+<g id="a_edge53"><a xlink:title="monitors">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M3502.99,-1539.15C3580.9,-1530.34 3702.85,-1516.13 3808.27,-1502 3833.24,-1498.65 3860.54,-1494.68 3884.81,-1491.04"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="3885.42,-1493.78 3892.91,-1489.82 3884.59,-1488.24 3885.42,-1493.78"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1305" font-family="Arial" font-size="10.00" fill="#bdefff">monitors</text>
+<text text-anchor="middle" x="3723.27" y="-1526" font-family="Arial" font-size="10.00" fill="#bdefff">monitors</text>
 </g>
 <!-- tde_opcua_bridge&#45;&gt;opcua_namespace -->
-<g id="edge40" class="edge">
+<g id="edge54" class="edge">
 <title>tde_opcua_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge40"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2181.47,-1337.14C2226.21,-1358.83 2296.9,-1399.2 2338.79,-1454 2401.3,-1535.78 2425.83,-1660 2433.9,-1713.72"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2431.14,-1714.2 2435.05,-1721.72 2436.68,-1713.4 2431.14,-1714.2"/>
+<g id="a_edge54"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M4021.56,-1479C4221.79,-1476.31 4839.29,-1471.75 5034.15,-1514 5082.63,-1524.51 5104.95,-1519.26 5137.15,-1557 5187.24,-1615.7 5221.98,-1856.87 5232.4,-1937.56"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5229.65,-1938.15 5233.44,-1945.73 5235.2,-1937.44 5229.65,-1938.15"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-1457" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="4769.15" y="-1493" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- wr_timing_devices -->
-<g id="node45" class="node">
+<g id="node56" class="node">
 <title>wr_timing_devices</title>
-<g id="a_node45"><a xlink:title="WR switches and fibers\n24 switches; 320 fibers">
-<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="1746.29,-1172 1743.29,-1176 1722.29,-1176 1719.29,-1172 1488.29,-1172 1488.29,-1136 1746.29,-1136 1746.29,-1172"/>
-<text text-anchor="middle" x="1617.29" y="-1151.2" font-family="Arial" font-size="11.00" fill="#2d2540">WR switches and fibers\n24 switches; 320 fibers</text>
+<g id="a_node56"><a xlink:title="WR switches and fibers\n24 switches; 320 fibers">
+<polygon fill="#ede7f6" stroke="#6d5a8d" stroke-width="1.3" points="4618.65,-1566 4615.65,-1570 4594.65,-1570 4591.65,-1566 4360.65,-1566 4360.65,-1530 4618.65,-1530 4618.65,-1566"/>
+<text text-anchor="middle" x="4489.65" y="-1545.2" font-family="Arial" font-size="11.00" fill="#2d2540">WR switches and fibers\n24 switches; 320 fibers</text>
 </a>
 </g>
 </g>
 <!-- wr_timing_bridge -->
-<g id="node46" class="node">
+<g id="node57" class="node">
 <title>wr_timing_bridge</title>
-<g id="a_node46"><a xlink:title="WR timing monitor bridge">
-<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="2213.79,-1254 2064.79,-1254 2064.79,-1250 2060.79,-1250 2060.79,-1246 2064.79,-1246 2064.79,-1226 2060.79,-1226 2060.79,-1222 2064.79,-1222 2064.79,-1218 2213.79,-1218 2213.79,-1254"/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2064.79,-1250 2068.79,-1250 2068.79,-1246 2064.79,-1246 "/>
-<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="2064.79,-1226 2068.79,-1226 2068.79,-1222 2064.79,-1222 "/>
-<text text-anchor="middle" x="2139.29" y="-1233.2" font-family="Arial" font-size="11.00" fill="#0b2f25">WR timing monitor bridge</text>
+<g id="a_node57"><a xlink:title="WR timing monitor bridge">
+<polygon fill="#d9f0e5" stroke="#3a8a68" stroke-width="1.3" points="5016.65,-1566 4867.65,-1566 4867.65,-1562 4863.65,-1562 4863.65,-1558 4867.65,-1558 4867.65,-1538 4863.65,-1538 4863.65,-1534 4867.65,-1534 4867.65,-1530 5016.65,-1530 5016.65,-1566"/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4867.65,-1562 4871.65,-1562 4871.65,-1558 4867.65,-1558 "/>
+<polyline fill="none" stroke="#3a8a68" stroke-width="1.3" points="4867.65,-1538 4871.65,-1538 4871.65,-1534 4867.65,-1534 "/>
+<text text-anchor="middle" x="4942.15" y="-1545.2" font-family="Arial" font-size="11.00" fill="#0b2f25">WR timing monitor bridge</text>
 </a>
 </g>
 </g>
 <!-- wr_timing_devices&#45;&gt;wr_timing_bridge -->
-<g id="edge41" class="edge">
+<g id="edge55" class="edge">
 <title>wr_timing_devices&#45;&gt;wr_timing_bridge</title>
-<g id="a_edge41"><a xlink:title="protocol: WR/SNMP">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1746.54,-1156.62C1825.6,-1160.43 1928.57,-1169.37 2017.79,-1190 2042.87,-1195.8 2069.72,-1205.67 2091.7,-1214.78"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2090.79,-1217.44 2099.25,-1217.96 2092.97,-1212.27 2090.79,-1217.44"/>
+<g id="a_edge55"><a xlink:title="protocol: WR/SNMP">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M4618.84,-1548C4696.2,-1548 4792.44,-1548 4859.53,-1548"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="4859.56,-1550.8 4867.56,-1548 4859.56,-1545.2 4859.56,-1550.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1193" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: WR/SNMP</text>
+<text text-anchor="middle" x="4769.15" y="-1551" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: WR/SNMP</text>
 </g>
 <!-- wr_timing_bridge&#45;&gt;opcua_namespace -->
-<g id="edge42" class="edge">
+<g id="edge56" class="edge">
 <title>wr_timing_bridge&#45;&gt;opcua_namespace</title>
-<g id="a_edge42"><a xlink:title="bridge: OPC&#45;UA">
-<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M2189.52,-1254.19C2235.73,-1273.92 2302.94,-1310.03 2338.79,-1364 2414.9,-1478.58 2432.26,-1649.09 2436.17,-1713.81"/>
-<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="2433.38,-1714.04 2436.62,-1721.87 2438.97,-1713.73 2433.38,-1714.04"/>
+<g id="a_edge56"><a xlink:title="bridge: OPC&#45;UA">
+<path fill="none" stroke="#5eb98c" stroke-width="1.2" stroke-dasharray="5,2" d="M5017.07,-1554.21C5057.62,-1561.38 5105.87,-1576.63 5137.15,-1609 5227.77,-1702.75 5236.53,-1872.29 5236.34,-1937.48"/>
+<polygon fill="#5eb98c" stroke="#5eb98c" stroke-width="1.2" points="5233.54,-1937.58 5236.26,-1945.61 5239.14,-1937.63 5233.54,-1937.58"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-1367" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
+<text text-anchor="middle" x="5098.15" y="-1612" font-family="Arial" font-size="10.00" fill="#a7e3c3">bridge: OPC&#45;UA</text>
 </g>
 <!-- utca_crates_mch&#45;&gt;tde_opcua_bridge -->
-<g id="edge37" class="edge">
+<g id="edge51" class="edge">
 <title>utca_crates_mch&#45;&gt;tde_opcua_bridge</title>
-<g id="a_edge37"><a xlink:title="protocol: native/SNMP/IPMI">
-<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M1800.46,-1236.04C1869.24,-1243.74 1947.77,-1255.43 2017.79,-1273 2042.37,-1279.17 2068.76,-1288.87 2090.56,-1297.78"/>
-<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="2089.61,-1300.41 2098.07,-1300.89 2091.75,-1295.24 2089.61,-1300.41"/>
+<g id="a_edge51"><a xlink:title="protocol: native/SNMP/IPMI">
+<path fill="none" stroke="#40c7f0" stroke-width="1.2" stroke-dasharray="1,5" d="M3605.56,-1480C3701.63,-1480 3813.97,-1480 3885.1,-1480"/>
+<polygon fill="#40c7f0" stroke="#40c7f0" stroke-width="1.2" points="3885.14,-1482.8 3893.13,-1480 3885.13,-1477.2 3885.14,-1482.8"/>
 </a>
 </g>
-<text text-anchor="middle" x="1929.29" y="-1276" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: native/SNMP/IPMI</text>
+<text text-anchor="middle" x="3723.27" y="-1483" font-family="Arial" font-size="10.00" fill="#9ee8ff">protocol: native/SNMP/IPMI</text>
 </g>
 <!-- hwdb&#45;&gt;bottom_crp_topology -->
-<g id="edge34" class="edge">
+<g id="edge48" class="edge">
 <title>hwdb&#45;&gt;bottom_crp_topology</title>
-<g id="a_edge34"><a xlink:title="maps">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M522.74,-521.9C564.6,-616.13 735.78,-1011.66 815.79,-1354 826.49,-1399.76 807.88,-1530.45 840.79,-1564 849.47,-1572.85 859.67,-1579.66 870.75,-1584.83"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="869.69,-1587.43 878.15,-1588 871.89,-1582.28 869.69,-1587.43"/>
+<g id="a_edge48"><a xlink:title="maps">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M349.96,-58.69C350.08,-180.72 355.06,-818.7 444,-1329 485.12,-1564.94 411.95,-1686.71 589,-1848 597.84,-1856.06 607.93,-1862.51 618.73,-1867.67"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="617.86,-1870.35 626.31,-1871.03 620.13,-1865.23 617.86,-1870.35"/>
 </a>
 </g>
-<text text-anchor="middle" x="730.79" y="-1357" font-family="Arial" font-size="10.00" fill="#bdefff">maps</text>
+<text text-anchor="middle" x="504" y="-1822" font-family="Arial" font-size="10.00" fill="#bdefff">maps</text>
 </g>
 <!-- hwdb&#45;&gt;top_crp_topology -->
-<g id="edge33" class="edge">
+<g id="edge47" class="edge">
 <title>hwdb&#45;&gt;top_crp_topology</title>
-<g id="a_edge33"><a xlink:title="maps">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M512.82,-521.89C510.98,-621.09 511.4,-1053.02 645.79,-1369 701.63,-1500.29 719.06,-1549.59 840.79,-1624 848.95,-1628.99 857.66,-1633.28 866.68,-1636.98"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="865.87,-1639.66 874.34,-1639.94 867.89,-1634.44 865.87,-1639.66"/>
+<g id="a_edge47"><a xlink:title="maps">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M350.15,-58.77C351.31,-158.51 361.1,-597.77 444,-945 526.71,-1291.46 713.63,-1685.8 763.87,-1788.5"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="761.47,-1789.97 767.51,-1795.92 766.5,-1787.51 761.47,-1789.97"/>
 </a>
 </g>
-<text text-anchor="middle" x="730.79" y="-1609" font-family="Arial" font-size="10.00" fill="#bdefff">maps</text>
+<text text-anchor="middle" x="504" y="-1313" font-family="Arial" font-size="10.00" fill="#bdefff">maps</text>
+</g>
+<!-- hwdb&#45;&gt;pdu_outlet_load_map -->
+<g id="edge17" class="edge">
+<title>hwdb&#45;&gt;pdu_outlet_load_map</title>
+<g id="a_edge17"><a xlink:title="rack/outlet/load map">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M356.04,-58.76C388.09,-168.4 538.65,-676.93 589,-729 618.19,-759.19 661.41,-776.91 699.01,-787.21"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="698.48,-789.97 706.93,-789.3 699.91,-784.55 698.48,-789.97"/>
+</a>
+</g>
+<text text-anchor="middle" x="504" y="-688" font-family="Arial" font-size="10.00" fill="#bdefff">rack/outlet/load map</text>
 </g>
 <!-- hwdb&#45;&gt;pds_modules_channels -->
-<g id="edge18" class="edge">
+<g id="edge32" class="edge">
 <title>hwdb&#45;&gt;pds_modules_channels</title>
-<g id="a_edge18"><a xlink:title="cable/channel map">
-<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M574.54,-515.1C596.91,-520.07 622.44,-525.52 645.79,-530 742.57,-548.55 853.76,-566.49 931.23,-578.45"/>
-<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="931.22,-581.28 939.56,-579.73 932.08,-575.75 931.22,-581.28"/>
+<g id="a_edge32"><a xlink:title="cable/channel map">
+<path fill="none" stroke="#6ecbe8" stroke-width="1.2" stroke-dasharray="5,2" d="M350.04,-58.81C350.78,-142.32 359.32,-460.24 444,-703 485.93,-823.19 491.34,-868.36 589,-950 615.85,-972.45 650.67,-987.92 683,-998.43"/>
+<polygon fill="#6ecbe8" stroke="#6ecbe8" stroke-width="1.2" points="682.25,-1001.13 690.72,-1000.86 683.93,-995.79 682.25,-1001.13"/>
 </a>
 </g>
-<text text-anchor="middle" x="730.79" y="-562" font-family="Arial" font-size="10.00" fill="#bdefff">cable/channel map</text>
+<text text-anchor="middle" x="504" y="-929" font-family="Arial" font-size="10.00" fill="#bdefff">cable/channel map</text>
 </g>
 <!-- hwdb_sc_json -->
-<g id="node49" class="node">
+<g id="node60" class="node">
 <title>hwdb_sc_json</title>
-<g id="a_node49"><a xlink:title="Slow&#45;controls JSON records derived from HWDB exports or APIs.">
-<polygon fill="#fff0bf" stroke="#d69a2d" stroke-width="1.3" points="1387.79,-522 1242.79,-522 1242.79,-486 1393.79,-486 1393.79,-516 1387.79,-522"/>
-<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="1387.79,-522 1387.79,-516 "/>
-<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="1393.79,-516 1387.79,-516 "/>
-<text text-anchor="middle" x="1318.29" y="-501.2" font-family="Arial" font-size="11.00" fill="#3f2a08">SC topology JSON export</text>
+<g id="a_node60"><a xlink:title="Slow&#45;controls JSON records derived from HWDB exports or APIs.">
+<polygon fill="#fff0bf" stroke="#d69a2d" stroke-width="1.3" points="1136,-59 991,-59 991,-23 1142,-23 1142,-53 1136,-59"/>
+<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="1136,-59 1136,-53 "/>
+<polyline fill="none" stroke="#d69a2d" stroke-width="1.3" points="1142,-53 1136,-53 "/>
+<text text-anchor="middle" x="1066.5" y="-38.2" font-family="Arial" font-size="11.00" fill="#3f2a08">SC topology JSON export</text>
 </a>
 </g>
 </g>
@@ -1090,18 +1363,18 @@
 <g id="edge2" class="edge">
 <title>hwdb&#45;&gt;hwdb_sc_json</title>
 <g id="a_edge2"><a xlink:title="exports: HWDB JSON/API">
-<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M574.45,-501.23C717.14,-501.76 1072.51,-503.09 1234.48,-503.69"/>
-<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="1234.51,-506.49 1242.52,-503.72 1234.53,-500.89 1234.51,-506.49"/>
+<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M411,-38.26C539.36,-38.79 837.46,-40.04 982.82,-40.65"/>
+<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="982.89,-43.45 990.9,-40.69 982.91,-37.85 982.89,-43.45"/>
 </a>
 </g>
-<text text-anchor="middle" x="730.79" y="-505" font-family="Arial" font-size="10.00" fill="#ffe6a3">exports: HWDB JSON/API</text>
+<text text-anchor="middle" x="504" y="-42" font-family="Arial" font-size="10.00" fill="#ffe6a3">exports: HWDB JSON/API</text>
 </g>
 <!-- sc_topology_generator -->
-<g id="node50" class="node">
+<g id="node61" class="node">
 <title>sc_topology_generator</title>
-<g id="a_node50"><a xlink:href="https://github.com/marroyav/daphne_slow_controls_plan" xlink:title="SC topology generator" target="_top">
-<path fill="#e7f4ff" stroke="#3f87b5" stroke-width="1.3" d="M2194.79,-522C2194.79,-522 2083.79,-522 2083.79,-522 2077.79,-522 2071.79,-516 2071.79,-510 2071.79,-510 2071.79,-498 2071.79,-498 2071.79,-492 2077.79,-486 2083.79,-486 2083.79,-486 2194.79,-486 2194.79,-486 2200.79,-486 2206.79,-492 2206.79,-498 2206.79,-498 2206.79,-510 2206.79,-510 2206.79,-516 2200.79,-522 2194.79,-522"/>
-<text text-anchor="middle" x="2139.29" y="-501.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">SC topology generator</text>
+<g id="a_node61"><a xlink:href="https://github.com/marroyav/daphne_slow_controls_plan" xlink:title="SC topology generator" target="_top">
+<path fill="#e7f4ff" stroke="#3f87b5" stroke-width="1.3" d="M4997.65,-59C4997.65,-59 4886.65,-59 4886.65,-59 4880.65,-59 4874.65,-53 4874.65,-47 4874.65,-47 4874.65,-35 4874.65,-35 4874.65,-29 4880.65,-23 4886.65,-23 4886.65,-23 4997.65,-23 4997.65,-23 5003.65,-23 5009.65,-29 5009.65,-35 5009.65,-35 5009.65,-47 5009.65,-47 5009.65,-53 5003.65,-59 4997.65,-59"/>
+<text text-anchor="middle" x="4942.15" y="-38.2" font-family="Arial" font-size="11.00" fill="#0d2b3d">SC topology generator</text>
 </a>
 </g>
 </g>
@@ -1109,41 +1382,41 @@
 <g id="edge3" class="edge">
 <title>hwdb_sc_json&#45;&gt;sc_topology_generator</title>
 <g id="a_edge3"><a xlink:title="feeds">
-<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M1394.14,-504C1550,-504 1907.77,-504 2063.54,-504"/>
-<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="2063.7,-506.8 2071.7,-504 2063.7,-501.2 2063.7,-506.8"/>
+<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M1142.17,-42.74C1237.73,-44.81 1408.43,-48 1554.5,-48 1554.5,-48 1554.5,-48 4490.65,-48 4622.83,-48 4776.79,-44.95 4866.19,-42.88"/>
+<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="4866.44,-45.67 4874.37,-42.69 4866.31,-40.07 4866.44,-45.67"/>
 </a>
 </g>
-<text text-anchor="middle" x="1617.29" y="-507" font-family="Arial" font-size="10.00" fill="#ffe6a3">feeds</text>
+<text text-anchor="middle" x="2789.24" y="-51" font-family="Arial" font-size="10.00" fill="#ffe6a3">feeds</text>
 </g>
 <!-- sc_topology_generator&#45;&gt;historian_status_db -->
 <g id="edge6" class="edge">
 <title>sc_topology_generator&#45;&gt;historian_status_db</title>
 <g id="a_edge6"><a xlink:title="historian policy">
-<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M2207.22,-509.88C2246.51,-514.85 2296.59,-523.86 2338.79,-540 2419.67,-570.93 2448.24,-576.42 2504.79,-642 2810.24,-996.19 2941.86,-1578.46 2969.23,-1714.12"/>
-<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="2966.5,-1714.75 2970.81,-1722.05 2971.99,-1713.66 2966.5,-1714.75"/>
+<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M5009.71,-50.66C5048.51,-58.17 5097.46,-70.96 5137.15,-92 5223.7,-137.89 5251.2,-153.95 5303.15,-237 5684.23,-846.11 5760.22,-1763.48 5771.47,-1937.83"/>
+<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="5768.69,-1938.21 5771.99,-1946.02 5774.28,-1937.86 5768.69,-1938.21"/>
 </a>
 </g>
-<text text-anchor="middle" x="2581.29" y="-805" font-family="Arial" font-size="10.00" fill="#ffe6a3">historian policy</text>
+<text text-anchor="middle" x="5379.65" y="-452" font-family="Arial" font-size="10.00" fill="#ffe6a3">historian policy</text>
 </g>
 <!-- sc_topology_generator&#45;&gt;ignition_gateway -->
 <g id="edge5" class="edge">
 <title>sc_topology_generator&#45;&gt;ignition_gateway</title>
 <g id="a_edge5"><a xlink:title="tag import">
-<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M2201.87,-522.04C2245.89,-537.95 2303.38,-565.34 2338.79,-608 2642.28,-973.66 2698.91,-1593.23 2707.8,-1727.74"/>
-<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="2705.02,-1728.08 2708.32,-1735.89 2710.61,-1727.73 2705.02,-1728.08"/>
+<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M4988.29,-59.14C5034.16,-80.16 5103.17,-119.44 5137.15,-177 5328.35,-500.85 5481.46,-1754.25 5504.62,-1951.74"/>
+<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="5501.86,-1952.22 5505.57,-1959.84 5507.42,-1951.57 5501.86,-1952.22"/>
 </a>
 </g>
-<text text-anchor="middle" x="2438.29" y="-871" font-family="Arial" font-size="10.00" fill="#ffe6a3">tag import</text>
+<text text-anchor="middle" x="5236.65" y="-698" font-family="Arial" font-size="10.00" fill="#ffe6a3">tag import</text>
 </g>
 <!-- sc_topology_generator&#45;&gt;opcua_namespace -->
 <g id="edge4" class="edge">
 <title>sc_topology_generator&#45;&gt;opcua_namespace</title>
 <g id="a_edge4"><a xlink:title="namespaces/tags">
-<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M2191.54,-522.05C2207.21,-529.46 2223.53,-539.34 2235.79,-552 2254.19,-571 2242.95,-586.48 2260.79,-606 2287.79,-635.54 2317.23,-617.28 2338.79,-651 2397.88,-743.42 2430.56,-1556.65 2436.35,-1713.78"/>
-<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="2433.56,-1714.09 2436.65,-1721.98 2439.16,-1713.88 2433.56,-1714.09"/>
+<path fill="none" stroke="#f4c86f" stroke-width="1.2" stroke-dasharray="5,2" d="M4994.69,-59.07C5009.24,-66.37 5023.88,-76.17 5034.15,-89 5060.64,-122.07 5040.81,-142.8 5059.15,-181 5084.62,-234.05 5117.29,-232.6 5137.15,-288 5195.17,-449.79 5229.89,-1736.21 5235,-1937.54"/>
+<polygon fill="#f4c86f" stroke="#f4c86f" stroke-width="1.2" points="5232.21,-1937.86 5235.21,-1945.79 5237.8,-1937.72 5232.21,-1937.86"/>
 </a>
 </g>
-<text text-anchor="middle" x="2299.79" y="-654" font-family="Arial" font-size="10.00" fill="#ffe6a3">namespaces/tags</text>
+<text text-anchor="middle" x="5098.15" y="-291" font-family="Arial" font-size="10.00" fill="#ffe6a3">namespaces/tags</text>
 </g>
 </g>
 </svg>

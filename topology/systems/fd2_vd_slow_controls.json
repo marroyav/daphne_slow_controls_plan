@@ -21,6 +21,14 @@
     "tde_sc": "https://edms.cern.ch/document/3297045",
     "daq_sc": "https://edms.cern.ch/document/3449868",
     "dps": "https://edms.cern.ch/document/2401090",
+    "vd_rack_assignments": "https://edms.cern.ch/document/2741879/1",
+    "hd_rack_assignments": "https://edms.cern.ch/document/2429058/3",
+    "daq_rack_build": "https://edms.cern.ch/document/2794420/1",
+    "major_equipment_context": "https://edms.cern.ch/document/2314935",
+    "major_equipment_context_2": "https://edms.cern.ch/document/2589615",
+    "pdu_detector_electronics_profile": "https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5",
+    "pdu_top_plate_profile": "https://www.raritan.com/product-selector/pdu-detail/px3-5147r",
+    "pdu_daq_rack_profile": "https://www.raritan.com/product-selector/pdu-detail/PX3-5701U",
     "hardware_database_repo": "https://github.com/marroyav/hardware-database",
     "daphne_sc_repo": "https://github.com/marroyav/daphne-sc",
     "pds_sc_interface_repo": "https://github.com/marroyav/sc_interface"
@@ -101,7 +109,88 @@
       "key": "pdus",
       "label": "Rack PDUs and outlets",
       "category": "power",
-      "scope": "Network and Racks"
+      "scope": "Network and Racks",
+      "description": "Intelligent rack PDUs with outlet mapping, telemetry, switched outlets, sensor inputs, and local rack-protection logic."
+    },
+    {
+      "key": "pdu_candidate_profiles",
+      "label": "Candidate PDU profiles",
+      "category": "data",
+      "scope": "Network and Racks",
+      "description": "Candidate profiles include detector-electronics, top-plate detector-electronics, and DAQ/server rack PDU classes pending final installation/procurement selection."
+    },
+    {
+      "key": "detector_electronics_pdu_profile",
+      "label": "Detector electronics rack PDU",
+      "category": "power",
+      "scope": "Network and Racks",
+      "url": "https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5",
+      "description": "Candidate detector-electronics rack PDU profile for switched/metered outlet control and environmental inputs."
+    },
+    {
+      "key": "top_plate_pdu_profile",
+      "label": "Top-plate rack PDU",
+      "category": "power",
+      "scope": "Network and Racks",
+      "url": "https://www.raritan.com/product-selector/pdu-detail/px3-5147r",
+      "description": "Candidate VD top-plate detector-electronics rack PDU profile."
+    },
+    {
+      "key": "daq_server_pdu_profile",
+      "label": "DAQ/server rack PDU",
+      "category": "power",
+      "scope": "Network and Racks",
+      "url": "https://www.raritan.com/product-selector/pdu-detail/PX3-5701U",
+      "description": "Candidate DAQ/server rack PDU profile, including redundant-server-power use cases."
+    },
+    {
+      "key": "pdu_outlet_load_map",
+      "label": "PDU outlet-to-load map",
+      "category": "data",
+      "scope": "Network and Racks",
+      "description": "Controlled mapping from each PDU outlet to affected rack load, subsystem, detector region, owner, and recovery path."
+    },
+    {
+      "key": "rack_environment_sensors",
+      "label": "Rack smoke / temperature / water sensors",
+      "category": "sensor",
+      "scope": "Network and Racks",
+      "description": "Rack-local smoke, high-temperature, water, disconnected-sensor, and loose-sensor-head inputs."
+    },
+    {
+      "key": "pdu_local_protection_logic",
+      "label": "PDU local protection logic",
+      "category": "safety",
+      "scope": "Network and Racks",
+      "description": "Local PDU/rack logic that removes power from mapped utilization outlets without depending on Ignition."
+    },
+    {
+      "key": "protected_utilization_outlets",
+      "label": "Protected utilization outlets",
+      "category": "power",
+      "scope": "Network and Racks",
+      "description": "PDU outlets feeding rack loads that can be removed by local smoke, temperature, water, or fail-safe relay actions."
+    },
+    {
+      "key": "network_switch_outlet_exception",
+      "label": "Network switch outlet exception",
+      "category": "network",
+      "scope": "Network and Racks",
+      "description": "Explicit outlet exception used when the approved trip mode keeps the local network path powered for diagnosis and recovery."
+    },
+    {
+      "key": "facility_safety_dry_contact",
+      "label": "Facility safety dry contact",
+      "category": "safety",
+      "scope": "Facilities and DPS",
+      "description": "Fail-safe relay or dry-contact output from rack protection into the facility/DPS safety boundary."
+    },
+    {
+      "key": "rack_local_alarm",
+      "label": "Rack local audible alarm",
+      "category": "safety",
+      "scope": "Network and Racks",
+      "description": "Local audible alarm state, silence/reset state, and recovery-owner indication."
     },
     {
       "key": "server_bmc_bridge",
@@ -439,6 +528,101 @@
       "tags": ["overview", "network", "power"]
     },
     {
+      "source": "pdu_candidate_profiles",
+      "target": "detector_electronics_pdu_profile",
+      "type": "contains",
+      "tags": ["overview", "power"]
+    },
+    {
+      "source": "pdu_candidate_profiles",
+      "target": "top_plate_pdu_profile",
+      "type": "contains",
+      "tags": ["overview", "power"]
+    },
+    {
+      "source": "pdu_candidate_profiles",
+      "target": "daq_server_pdu_profile",
+      "type": "contains",
+      "tags": ["overview", "power"]
+    },
+    {
+      "source": "pdu_candidate_profiles",
+      "target": "pdus",
+      "type": "maps_to",
+      "label": "selected rack profile",
+      "tags": ["overview", "power"]
+    },
+    {
+      "source": "hwdb",
+      "target": "pdu_outlet_load_map",
+      "type": "maps_to",
+      "label": "rack/outlet/load map",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "pdu_outlet_load_map",
+      "target": "pdus",
+      "type": "configures",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "pdus",
+      "target": "rack_environment_sensors",
+      "type": "monitors",
+      "label": "sensor ports",
+      "tags": ["overview", "control", "network", "protection"]
+    },
+    {
+      "source": "rack_environment_sensors",
+      "target": "pdu_local_protection_logic",
+      "type": "trips",
+      "label": "smoke / temperature / water / sensor fault",
+      "tags": ["overview", "protection", "power"]
+    },
+    {
+      "source": "pdu_local_protection_logic",
+      "target": "protected_utilization_outlets",
+      "type": "trips",
+      "label": "remove mapped utilization power",
+      "tags": ["overview", "protection", "power"]
+    },
+    {
+      "source": "pdu_local_protection_logic",
+      "target": "network_switch_outlet_exception",
+      "type": "permits",
+      "label": "approved recovery exception",
+      "tags": ["overview", "protection", "power", "network"]
+    },
+    {
+      "source": "pdu_local_protection_logic",
+      "target": "facility_safety_dry_contact",
+      "type": "trips",
+      "label": "open dry contact",
+      "tags": ["overview", "protection"]
+    },
+    {
+      "source": "pdu_local_protection_logic",
+      "target": "rack_local_alarm",
+      "type": "trips",
+      "label": "audible alarm",
+      "tags": ["overview", "protection"]
+    },
+    {
+      "source": "pdu_local_protection_logic",
+      "target": "pdu_snmp_bridge",
+      "type": "publishes_to",
+      "label": "trip/status/readback",
+      "protocol": "SNMP",
+      "tags": ["overview", "control", "network", "protection", "power"]
+    },
+    {
+      "source": "facility_safety_dry_contact",
+      "target": "dps_plc",
+      "type": "protects",
+      "label": "facility/DPS input",
+      "tags": ["overview", "protection"]
+    },
+    {
       "source": "pdu_snmp_bridge",
       "target": "opcua_namespace",
       "type": "bridges_to",
@@ -743,16 +927,37 @@
       "tags": ["power"]
     },
     {
+      "source": "protected_utilization_outlets",
+      "target": "pds_mezz_racks",
+      "type": "powers",
+      "label": "mapped rack loads",
+      "tags": ["power", "protection"]
+    },
+    {
       "source": "pdus",
       "target": "utca_crates_mch",
       "type": "powers",
       "tags": ["power"]
     },
     {
+      "source": "protected_utilization_outlets",
+      "target": "utca_crates_mch",
+      "type": "powers",
+      "label": "mapped rack loads",
+      "tags": ["power", "protection"]
+    },
+    {
       "source": "pdus",
       "target": "daq_servers_switches",
       "type": "powers",
       "tags": ["power", "network"]
+    },
+    {
+      "source": "network_switch_outlet_exception",
+      "target": "daq_servers_switches",
+      "type": "powers",
+      "label": "management/network path remains available when approved",
+      "tags": ["power", "network", "protection"]
     }
   ]
 }

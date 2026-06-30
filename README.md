@@ -29,6 +29,17 @@ downloads or extracted files:
 - DAQ slow-controls interface: <https://edms.cern.ch/document/3449868>
 - DPS reference: <https://edms.cern.ch/document/2401090>
 - WIEC fans/heaters reference: <https://edms.cern.ch/document/3342150>
+- VD rack assignments: <https://edms.cern.ch/document/2741879/1>
+- HD rack assignments: <https://edms.cern.ch/document/2429058/3>
+- DAQ rack build reference: <https://edms.cern.ch/document/2794420/1>
+- Major equipment context: <https://edms.cern.ch/document/2314935> and
+  <https://edms.cern.ch/document/2589615>
+- Candidate detector-electronics PDU profile:
+  <https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5>
+- Candidate top-plate PDU profile:
+  <https://www.raritan.com/product-selector/pdu-detail/px3-5147r>
+- Candidate DAQ/server PDU profile:
+  <https://www.raritan.com/product-selector/pdu-detail/PX3-5701U>
 - Hardware-database diagram pipeline: <https://github.com/marroyav/hardware-database>
 - PDS slow-controls interface repository: <https://github.com/marroyav/sc_interface>
 - DAPHNE slow-controls implementation repository: <https://github.com/marroyav/daphne-sc>

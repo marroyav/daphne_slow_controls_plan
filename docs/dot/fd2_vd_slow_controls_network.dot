@@ -101,8 +101,11 @@ digraph SlowControlsTopology {
     fontcolor="#e8f7ff";
     control_network [label="Control network", tooltip="Control network", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
     server_bmc_bridge [label="IPMI/BMC monitor bridge", tooltip="IPMI/BMC monitor bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    network_switch_outlet_exception [label="Network switch outlet exception", tooltip="Explicit outlet exception used when the approved trip mode keeps the local network path powered for diagnosis and recovery.", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
     pdu_snmp_bridge [label="PDU SNMP to OPC-UA bridge", tooltip="PDU SNMP to OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
-    pdus [label="Rack PDUs and outlets", tooltip="Rack PDUs and outlets", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    pdu_local_protection_logic [label="PDU local protection logic", tooltip="Local PDU/rack logic that removes power from mapped utilization outlets without depending on Ignition.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
+    pdus [label="Rack PDUs and outlets", tooltip="Intelligent rack PDUs with outlet mapping, telemetry, switched outlets, sensor inputs, and local rack-protection logic.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    rack_environment_sensors [label="Rack smoke / temperature / water sensors", tooltip="Rack-local smoke, high-temperature, water, disconnected-sensor, and loose-sensor-head inputs.", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
   }
 
   subgraph cluster_PDS {
@@ -163,6 +166,9 @@ digraph SlowControlsTopology {
   historian_status_db -> daq_status_exports [label="detector status", tooltip="detector status", color="#6ecbe8", fontcolor="#bdefff"];
   control_network -> opcua_namespace [label="hosts", tooltip="hosts", style="dashed"];
   pdus -> pdu_snmp_bridge [label="protocol: SNMP", tooltip="protocol: SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  pdus -> rack_environment_sensors [label="sensor ports", tooltip="sensor ports", style="dashed"];
+  pdu_local_protection_logic -> network_switch_outlet_exception [label="approved recovery exception", tooltip="approved recovery exception", color="#df704e", fontcolor="#ffb39e"];
+  pdu_local_protection_logic -> pdu_snmp_bridge [label="trip/status/readback: SNMP", tooltip="trip/status/readback: SNMP", color="#6ecbe8", fontcolor="#bdefff"];
   pdu_snmp_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
   server_bmc_bridge -> daq_servers_switches [label="monitors: IPMI/BMC", tooltip="monitors: IPMI/BMC", style="dashed"];
   server_bmc_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
@@ -185,4 +191,5 @@ digraph SlowControlsTopology {
   heinzinger_crio -> hvs_opcua_bridge [label="protocol: cRIO/native", tooltip="protocol: cRIO/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
   cryogenics_environment -> building_bacnet_bridge [label="protocol: BACnet/PLC", tooltip="protocol: BACnet/PLC", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
   pdus -> daq_servers_switches [label="power", tooltip="power", color="#df704e", fontcolor="#ffb39e", style="dashed"];
+  network_switch_outlet_exception -> daq_servers_switches [label="management/network path remains available when approved", tooltip="management/network path remains available when approved", color="#df704e", fontcolor="#ffb39e", style="dashed"];
 }

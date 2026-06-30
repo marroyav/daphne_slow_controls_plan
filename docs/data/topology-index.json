@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-30 12:02",
+  "generated": "2026-06-30 12:38",
   "systems": [
     {
       "system": {
@@ -23,6 +23,14 @@
         "tde_sc": "https://edms.cern.ch/document/3297045",
         "daq_sc": "https://edms.cern.ch/document/3449868",
         "dps": "https://edms.cern.ch/document/2401090",
+        "vd_rack_assignments": "https://edms.cern.ch/document/2741879/1",
+        "hd_rack_assignments": "https://edms.cern.ch/document/2429058/3",
+        "daq_rack_build": "https://edms.cern.ch/document/2794420/1",
+        "major_equipment_context": "https://edms.cern.ch/document/2314935",
+        "major_equipment_context_2": "https://edms.cern.ch/document/2589615",
+        "pdu_detector_electronics_profile": "https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5",
+        "pdu_top_plate_profile": "https://www.raritan.com/product-selector/pdu-detail/px3-5147r",
+        "pdu_daq_rack_profile": "https://www.raritan.com/product-selector/pdu-detail/PX3-5701U",
         "hardware_database_repo": "https://github.com/marroyav/hardware-database",
         "daphne_sc_repo": "https://github.com/marroyav/daphne-sc",
         "pds_sc_interface_repo": "https://github.com/marroyav/sc_interface"
@@ -38,8 +46,8 @@
           "dot": "dot/fd2_vd_slow_controls_overview.dot",
           "pdf": "pdf/fd2_vd_slow_controls_overview.pdf",
           "page": "views/fd2_vd_slow_controls_overview.html",
-          "relation_count": 53,
-          "node_count": 48
+          "relation_count": 67,
+          "node_count": 59
         },
         {
           "system_key": "fd2_vd_slow_controls",
@@ -51,8 +59,8 @@
           "dot": "dot/fd2_vd_slow_controls_control.dot",
           "pdf": "pdf/fd2_vd_slow_controls_control.pdf",
           "page": "views/fd2_vd_slow_controls_control.html",
-          "relation_count": 49,
-          "node_count": 47
+          "relation_count": 54,
+          "node_count": 51
         },
         {
           "system_key": "fd2_vd_slow_controls",
@@ -64,8 +72,8 @@
           "dot": "dot/fd2_vd_slow_controls_network.dot",
           "pdf": "pdf/fd2_vd_slow_controls_network.pdf",
           "page": "views/fd2_vd_slow_controls_network.html",
-          "relation_count": 28,
-          "node_count": 39
+          "relation_count": 32,
+          "node_count": 42
         },
         {
           "system_key": "fd2_vd_slow_controls",
@@ -77,8 +85,8 @@
           "dot": "dot/fd2_vd_slow_controls_power.dot",
           "pdf": "pdf/fd2_vd_slow_controls_power.pdf",
           "page": "views/fd2_vd_slow_controls_power.html",
-          "relation_count": 19,
-          "node_count": 18
+          "relation_count": 32,
+          "node_count": 28
         },
         {
           "system_key": "fd2_vd_slow_controls",
@@ -90,8 +98,8 @@
           "dot": "dot/fd2_vd_slow_controls_protection.dot",
           "pdf": "pdf/fd2_vd_slow_controls_protection.pdf",
           "page": "views/fd2_vd_slow_controls_protection.html",
-          "relation_count": 9,
-          "node_count": 11
+          "relation_count": 20,
+          "node_count": 21
         },
         {
           "system_key": "fd2_vd_slow_controls",
@@ -103,14 +111,14 @@
           "dot": "dot/fd2_vd_slow_controls_all.dot",
           "pdf": "pdf/fd2_vd_slow_controls_all.pdf",
           "page": "views/fd2_vd_slow_controls_all.html",
-          "relation_count": 59,
-          "node_count": 50
+          "relation_count": 76,
+          "node_count": 61
         }
       ],
       "stats": {
-        "nodes": 50,
-        "relations": 59,
-        "sources": 16
+        "nodes": 61,
+        "relations": 76,
+        "sources": 24
       }
     }
   ]

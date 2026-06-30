@@ -31,8 +31,8 @@ digraph SlowControlsTopology {
     pl506_supplies [label="PL506 power supplies", tooltip="PL506 power supplies", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
   }
 
-  subgraph cluster_Facilities_and_DPS {
-    label="Facilities and DPS";
+  subgraph cluster_DAQ_and_Timing {
+    label="DAQ and Timing";
     style="rounded,filled";
     color="#456174";
     fillcolor="#102b2e";
@@ -40,9 +40,22 @@ digraph SlowControlsTopology {
     fontname="Arial";
     fontsize=13;
     fontcolor="#e8f7ff";
+    daq_servers_switches [label="DAQ servers and switches", tooltip="DAQ servers and switches", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
+  }
+
+  subgraph cluster_Facilities_and_DPS {
+    label="Facilities and DPS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#221f33";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
     building_bacnet_bridge [label="Building BACnet / PLC bridge", tooltip="Building BACnet / PLC bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
     cryogenics_environment [label="Cryogenics and environment", tooltip="Cryogenics and environment", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
     dps_plc [label="DPS PLC interlocks", tooltip="DPS PLC interlocks", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled", URL="https://edms.cern.ch/document/2401090", target="_top"];
+    facility_safety_dry_contact [label="Facility safety dry contact", tooltip="Fail-safe relay or dry-contact output from rack protection into the facility/DPS safety boundary.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
     supply_inhibit_chain [label="Supply-side inhibit chain", tooltip="Supply-side inhibit chain", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
   }
 
@@ -50,7 +63,7 @@ digraph SlowControlsTopology {
     label="HVS";
     style="rounded,filled";
     color="#456174";
-    fillcolor="#221f33";
+    fillcolor="#302720";
     penwidth=1.1;
     fontname="Arial";
     fontsize=13;
@@ -60,11 +73,29 @@ digraph SlowControlsTopology {
     iseg_hv [label="ISEG HV modules/channels\\nplanning scale: 72 modules / 576 channels", tooltip="ISEG HV modules/channels\\nplanning scale: 72 modules / 576 channels", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
   }
 
+  subgraph cluster_Network_and_Racks {
+    label="Network and Racks";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#2a2430";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    network_switch_outlet_exception [label="Network switch outlet exception", tooltip="Explicit outlet exception used when the approved trip mode keeps the local network path powered for diagnosis and recovery.", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
+    pdu_snmp_bridge [label="PDU SNMP to OPC-UA bridge", tooltip="PDU SNMP to OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    pdu_local_protection_logic [label="PDU local protection logic", tooltip="Local PDU/rack logic that removes power from mapped utilization outlets without depending on Ignition.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
+    protected_utilization_outlets [label="Protected utilization outlets", tooltip="PDU outlets feeding rack loads that can be removed by local smoke, temperature, water, or fail-safe relay actions.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    pdus [label="Rack PDUs and outlets", tooltip="Intelligent rack PDUs with outlet mapping, telemetry, switched outlets, sensor inputs, and local rack-protection logic.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    rack_local_alarm [label="Rack local audible alarm", tooltip="Local audible alarm state, silence/reset state, and recovery-owner indication.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
+    rack_environment_sensors [label="Rack smoke / temperature / water sensors", tooltip="Rack-local smoke, high-temperature, water, disconnected-sensor, and loose-sensor-head inputs.", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
+  }
+
   subgraph cluster_PDS {
     label="PDS";
     style="rounded,filled";
     color="#456174";
-    fillcolor="#302720";
+    fillcolor="#1f2c24";
     penwidth=1.1;
     fontname="Arial";
     fontsize=13;
@@ -76,7 +107,7 @@ digraph SlowControlsTopology {
     label="Slow Controls Core";
     style="rounded,filled";
     color="#456174";
-    fillcolor="#2a2430";
+    fillcolor="#2b2632";
     penwidth=1.1;
     fontname="Arial";
     fontsize=13;
@@ -84,11 +115,23 @@ digraph SlowControlsTopology {
     fd2_vd_slow_controls [label="FD2-VD slow controls", tooltip="FD2-VD slow controls", shape="box", style="rounded,filled", fillcolor="#08243a", color="#58c7e8", fontcolor="#ffffff", URL="https://edms.cern.ch/project/CERN-0000266175", target="_top"];
   }
 
+  subgraph cluster_TDE {
+    label="TDE";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#0f2434";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    utca_crates_mch [label="uTCA crates / MCH / WR-MCH\\nplanning scale: 326 crates/MCH units", tooltip="uTCA crates / MCH / WR-MCH\\nplanning scale: 326 crates/MCH units", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+  }
+
   subgraph cluster_Topology_Source {
     label="Topology Source";
     style="rounded,filled";
     color="#456174";
-    fillcolor="#1f2c24";
+    fillcolor="#102b2e";
     penwidth=1.1;
     fontname="Arial";
     fontsize=13;
@@ -97,6 +140,14 @@ digraph SlowControlsTopology {
   }
 
   fd2_vd_slow_controls -> hwdb [label="inventory source", tooltip="inventory source", style="dashed"];
+  pdus -> rack_environment_sensors [label="sensor ports", tooltip="sensor ports", style="dashed"];
+  rack_environment_sensors -> pdu_local_protection_logic [label="smoke / temperature / water / sensor fault", tooltip="smoke / temperature / water / sensor fault", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> protected_utilization_outlets [label="remove mapped utilization power", tooltip="remove mapped utilization power", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> network_switch_outlet_exception [label="approved recovery exception", tooltip="approved recovery exception", color="#df704e", fontcolor="#ffb39e"];
+  pdu_local_protection_logic -> facility_safety_dry_contact [label="open dry contact", tooltip="open dry contact", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> rack_local_alarm [label="audible alarm", tooltip="audible alarm", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> pdu_snmp_bridge [label="trip/status/readback: SNMP", tooltip="trip/status/readback: SNMP", color="#6ecbe8", fontcolor="#bdefff"];
+  facility_safety_dry_contact -> dps_plc [label="facility/DPS input", tooltip="facility/DPS input", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
   iseg_hv -> hvs_opcua_bridge [label="protocol: OPC-UA/SNMP", tooltip="protocol: OPC-UA/SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
   heinzinger_crio -> hvs_opcua_bridge [label="protocol: cRIO/native", tooltip="protocol: cRIO/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
   cryogenics_environment -> building_bacnet_bridge [label="protocol: BACnet/PLC", tooltip="protocol: BACnet/PLC", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
@@ -105,4 +156,7 @@ digraph SlowControlsTopology {
   supply_inhibit_chain -> pds_mezz_racks [label="permit", tooltip="permit", color="#df704e", fontcolor="#ffb39e"];
   supply_inhibit_chain -> pl506_supplies [label="permit", tooltip="permit", color="#df704e", fontcolor="#ffb39e"];
   supply_inhibit_chain -> iseg_hv [label="permit", tooltip="permit", color="#df704e", fontcolor="#ffb39e"];
+  protected_utilization_outlets -> pds_mezz_racks [label="mapped rack loads", tooltip="mapped rack loads", color="#df704e", fontcolor="#ffb39e", style="dashed"];
+  protected_utilization_outlets -> utca_crates_mch [label="mapped rack loads", tooltip="mapped rack loads", color="#df704e", fontcolor="#ffb39e", style="dashed"];
+  network_switch_outlet_exception -> daq_servers_switches [label="management/network path remains available when approved", tooltip="management/network path remains available when approved", color="#df704e", fontcolor="#ffb39e", style="dashed"];
 }

@@ -77,6 +77,7 @@ digraph SlowControlsTopology {
     building_bacnet_bridge [label="Building BACnet / PLC bridge", tooltip="Building BACnet / PLC bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
     cryogenics_environment [label="Cryogenics and environment", tooltip="Cryogenics and environment", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
     dps_plc [label="DPS PLC interlocks", tooltip="DPS PLC interlocks", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled", URL="https://edms.cern.ch/document/2401090", target="_top"];
+    facility_safety_dry_contact [label="Facility safety dry contact", tooltip="Fail-safe relay or dry-contact output from rack protection into the facility/DPS safety boundary.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
     supply_inhibit_chain [label="Supply-side inhibit chain", tooltip="Supply-side inhibit chain", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
   }
 
@@ -103,10 +104,20 @@ digraph SlowControlsTopology {
     fontname="Arial";
     fontsize=13;
     fontcolor="#e8f7ff";
+    pdu_candidate_profiles [label="Candidate PDU profiles", tooltip="Candidate profiles include detector-electronics, top-plate detector-electronics, and DAQ/server rack PDU classes pending final installation/procurement selection.", shape="note", fillcolor="#fff0bf", color="#d69a2d", fontcolor="#3f2a08", style="filled"];
     control_network [label="Control network", tooltip="Control network", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
+    daq_server_pdu_profile [label="DAQ/server rack PDU", tooltip="Candidate DAQ/server rack PDU profile, including redundant-server-power use cases.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12", URL="https://www.raritan.com/product-selector/pdu-detail/PX3-5701U", target="_top"];
+    detector_electronics_pdu_profile [label="Detector electronics rack PDU", tooltip="Candidate detector-electronics rack PDU profile for switched/metered outlet control and environmental inputs.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12", URL="https://www.raritan.com/product-selector/pdu-detail/PX3-5170V-E2F5", target="_top"];
     server_bmc_bridge [label="IPMI/BMC monitor bridge", tooltip="IPMI/BMC monitor bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    network_switch_outlet_exception [label="Network switch outlet exception", tooltip="Explicit outlet exception used when the approved trip mode keeps the local network path powered for diagnosis and recovery.", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
     pdu_snmp_bridge [label="PDU SNMP to OPC-UA bridge", tooltip="PDU SNMP to OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
-    pdus [label="Rack PDUs and outlets", tooltip="Rack PDUs and outlets", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    pdu_local_protection_logic [label="PDU local protection logic", tooltip="Local PDU/rack logic that removes power from mapped utilization outlets without depending on Ignition.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
+    pdu_outlet_load_map [label="PDU outlet-to-load map", tooltip="Controlled mapping from each PDU outlet to affected rack load, subsystem, detector region, owner, and recovery path.", shape="note", fillcolor="#fff0bf", color="#d69a2d", fontcolor="#3f2a08", style="filled"];
+    protected_utilization_outlets [label="Protected utilization outlets", tooltip="PDU outlets feeding rack loads that can be removed by local smoke, temperature, water, or fail-safe relay actions.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    pdus [label="Rack PDUs and outlets", tooltip="Intelligent rack PDUs with outlet mapping, telemetry, switched outlets, sensor inputs, and local rack-protection logic.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    rack_local_alarm [label="Rack local audible alarm", tooltip="Local audible alarm state, silence/reset state, and recovery-owner indication.", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
+    rack_environment_sensors [label="Rack smoke / temperature / water sensors", tooltip="Rack-local smoke, high-temperature, water, disconnected-sensor, and loose-sensor-head inputs.", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
+    top_plate_pdu_profile [label="Top-plate rack PDU", tooltip="Candidate VD top-plate detector-electronics rack PDU profile.", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12", URL="https://www.raritan.com/product-selector/pdu-detail/px3-5147r", target="_top"];
   }
 
   subgraph cluster_PDS {
@@ -189,6 +200,20 @@ digraph SlowControlsTopology {
   historian_status_db -> daq_status_exports [label="detector status", tooltip="detector status", color="#6ecbe8", fontcolor="#bdefff"];
   control_network -> opcua_namespace [label="hosts", tooltip="hosts", style="dashed"];
   pdus -> pdu_snmp_bridge [label="protocol: SNMP", tooltip="protocol: SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  pdu_candidate_profiles -> detector_electronics_pdu_profile [label="contains", tooltip="contains", style="dashed"];
+  pdu_candidate_profiles -> top_plate_pdu_profile [label="contains", tooltip="contains", style="dashed"];
+  pdu_candidate_profiles -> daq_server_pdu_profile [label="contains", tooltip="contains", style="dashed"];
+  pdu_candidate_profiles -> pdus [label="selected rack profile", tooltip="selected rack profile", style="dashed"];
+  hwdb -> pdu_outlet_load_map [label="rack/outlet/load map", tooltip="rack/outlet/load map", style="dashed"];
+  pdu_outlet_load_map -> pdus [label="configures", tooltip="configures", style="dashed"];
+  pdus -> rack_environment_sensors [label="sensor ports", tooltip="sensor ports", style="dashed"];
+  rack_environment_sensors -> pdu_local_protection_logic [label="smoke / temperature / water / sensor fault", tooltip="smoke / temperature / water / sensor fault", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> protected_utilization_outlets [label="remove mapped utilization power", tooltip="remove mapped utilization power", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> network_switch_outlet_exception [label="approved recovery exception", tooltip="approved recovery exception", color="#df704e", fontcolor="#ffb39e"];
+  pdu_local_protection_logic -> facility_safety_dry_contact [label="open dry contact", tooltip="open dry contact", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> rack_local_alarm [label="audible alarm", tooltip="audible alarm", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  pdu_local_protection_logic -> pdu_snmp_bridge [label="trip/status/readback: SNMP", tooltip="trip/status/readback: SNMP", color="#6ecbe8", fontcolor="#bdefff"];
+  facility_safety_dry_contact -> dps_plc [label="facility/DPS input", tooltip="facility/DPS input", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
   pdu_snmp_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
   server_bmc_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
   daphne_board_services -> pds_daphne_bridge [label="protocol: ZMQ/protobuf", tooltip="protocol: ZMQ/protobuf", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
