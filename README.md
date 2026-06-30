@@ -1,30 +1,53 @@
-# DAPHNE Slow Controls Plan
+# DAPHNE and PDS Slow Controls Plan
 
-This LaTeX project drafts a DAPHNE-specific slow-controls and detector-protection
-plan using:
+This repository contains LaTeX planning notes and JSON-driven topology tooling for
+DUNE slow controls.
 
-- `../../SC Progress June I&I 2026 copy.pdf`
-- `../../SC Infrastructure and Installation June I&I 2026.pdf`
-- `../../daphne-server/srcs/protobuf/daphneV3_high_level_confs.proto`
-- `../../daphne-server/srcs/protobuf/daphneV3_low_level_confs.proto`
-- `../../daphne-server/README.md`
+## Documents
 
-Build with:
+- `main.tex`: DAPHNE slow-controls and detector-protection planning note.
+- `pds_sc_development_plan.tex`: PDS and detector-electronics slow-controls
+  development plan covering PDS, DAPHNE, CRP top/bottom, BDE, TDE, DAQ timing,
+  GIZMO, PDUs, HVS, facilities inputs, and DPS boundaries.
+
+## Remote Source Register
+
+Planning references should be cited by remote source of record, not by local
+downloads or extracted files:
+
+- Common slow-controls interface set: <https://edms.cern.ch/project/CERN-0000266175>
+- HWDB interface export package: <https://edms.cern.ch/project/CERN-0000279681>
+- PDS to HWDB ICD: <https://edms.cern.ch/document/3357086>
+- Top CRP to HWDB ICD: <https://edms.cern.ch/document/3402888>
+- CRP HWDB hierarchy/PID draft: <https://edms.cern.ch/document/3416260>
+- TDE to HWDB ICD: <https://edms.cern.ch/document/3416255>
+- DAQ to HWDB ICD: <https://edms.cern.ch/document/3416252>
+- PDS slow-controls ICD draft: <https://edms.cern.ch/document/3309688>
+- BDE slow-controls interface: <https://edms.cern.ch/document/3362709>
+- HVS slow-controls interface: <https://edms.cern.ch/document/3315615>
+- TDE slow-controls interface: <https://edms.cern.ch/document/3297045>
+- DAQ slow-controls interface: <https://edms.cern.ch/document/3449868>
+- DPS reference: <https://edms.cern.ch/document/2401090>
+- WIEC fans/heaters reference: <https://edms.cern.ch/document/3342150>
+- Hardware-database diagram pipeline: <https://github.com/marroyav/hardware-database>
+- PDS slow-controls interface repository: <https://github.com/marroyav/sc_interface>
+- DAPHNE slow-controls implementation repository: <https://github.com/marroyav/daphne-sc>
+
+## Build
 
 ```sh
 make
+make report
+make topology
+make topology-site
 ```
 
-The document treats `daphne-server` as reference material only. At the time this
-project was created, that repository had unrelated local modifications, so this
-LaTeX project intentionally does not modify server source files.
+`make topology` renders slow-controls topology DOT, SVG, and PDF views from JSON
+records under `topology/systems`.
 
-Open technical decisions called out in the document:
+`make topology-site` publishes an HTML5 diagram atlas under `docs/`, with an
+index page, full-page diagram views, SVG/PDF/DOT downloads, and zoom controls.
 
-- final DAQ vs slow-controls write ownership for each DAPHNE variable;
-- whether SiPM bias/power-line control belongs inside the DAPHNE slow-controls
-  scope or a separate power-system scope;
-- which DAPHNE conditions become hard PLC/DPS interlock inputs rather than
-  Ignition alarms only;
-- whether the OPC-UA bridge is implemented with Quasar or a lighter bridge for
-  early vertical-slice tests.
+The topology generator accepts the local slow-controls JSON schema and the
+published JSON shape produced by the hardware-database diagram pipeline. The
+editable source is JSON; rendered diagrams are generated outputs.

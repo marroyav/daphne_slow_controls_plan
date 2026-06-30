@@ -1,0 +1,108 @@
+digraph SlowControlsTopology {
+  graph [
+    rankdir=LR,
+    splines=true,
+    overlap=false,
+    newrank=true,
+    compound=true,
+    bgcolor="#071421",
+    pad="0.35",
+    nodesep="0.45",
+    ranksep="0.9",
+    label="FD2-VD Slow Controls Topology - Protection View",
+    labelloc="t",
+    labeljust="l",
+    fontname="Arial",
+    fontsize=24,
+    fontcolor="#edf8ff"
+  ];
+  node [fontname="Arial", fontsize=11, margin="0.18,0.12", penwidth=1.3, style="filled"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8, penwidth=1.2, color="#6ecbe8", fontcolor="#bdefff"];
+
+  subgraph cluster_BDE {
+    label="BDE";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#0f2434";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    pl506_supplies [label="PL506 power supplies", tooltip="PL506 power supplies", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+  }
+
+  subgraph cluster_Facilities_and_DPS {
+    label="Facilities and DPS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#102b2e";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    building_bacnet_bridge [label="Building BACnet / PLC bridge", tooltip="Building BACnet / PLC bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    cryogenics_environment [label="Cryogenics and environment", tooltip="Cryogenics and environment", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
+    dps_plc [label="DPS PLC interlocks", tooltip="DPS PLC interlocks", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled", URL="https://edms.cern.ch/document/2401090", target="_top"];
+    supply_inhibit_chain [label="Supply-side inhibit chain", tooltip="Supply-side inhibit chain", shape="hexagon", fillcolor="#ffe0e4", color="#bf5267", fontcolor="#4b1622", style="filled"];
+  }
+
+  subgraph cluster_HVS {
+    label="HVS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#221f33";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    hvs_opcua_bridge [label="HVS OPC-UA bridge", tooltip="HVS OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled", URL="https://edms.cern.ch/document/3315615", target="_top"];
+    heinzinger_crio [label="Heinzinger / cRIO", tooltip="Heinzinger / cRIO", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    iseg_hv [label="ISEG HV modules/channels\\nplanning scale: 72 modules / 576 channels", tooltip="ISEG HV modules/channels\\nplanning scale: 72 modules / 576 channels", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+  }
+
+  subgraph cluster_PDS {
+    label="PDS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#302720";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    pds_mezz_racks [label="PDS mezzanine racks / MPV8060\\n4 racks; MPV8060 8-channel modules", tooltip="PDS mezzanine racks / MPV8060\\n4 racks; MPV8060 8-channel modules", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+  }
+
+  subgraph cluster_Slow_Controls_Core {
+    label="Slow Controls Core";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#2a2430";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    fd2_vd_slow_controls [label="FD2-VD slow controls", tooltip="FD2-VD slow controls", shape="box", style="rounded,filled", fillcolor="#08243a", color="#58c7e8", fontcolor="#ffffff", URL="https://edms.cern.ch/project/CERN-0000266175", target="_top"];
+  }
+
+  subgraph cluster_Topology_Source {
+    label="Topology Source";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#1f2c24";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    hwdb [label="Hardware Database", tooltip="Source of installed identity, hierarchy, cable and fiber maps, geographic names, and channel maps.", shape="cylinder", fillcolor="#dbeafe", color="#4379b2", fontcolor="#0d2b3d", style="filled", URL="https://edms.cern.ch/project/CERN-0000279681", target="_top"];
+  }
+
+  fd2_vd_slow_controls -> hwdb [label="inventory source", tooltip="inventory source", style="dashed"];
+  iseg_hv -> hvs_opcua_bridge [label="protocol: OPC-UA/SNMP", tooltip="protocol: OPC-UA/SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  heinzinger_crio -> hvs_opcua_bridge [label="protocol: cRIO/native", tooltip="protocol: cRIO/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  cryogenics_environment -> building_bacnet_bridge [label="protocol: BACnet/PLC", tooltip="protocol: BACnet/PLC", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  cryogenics_environment -> dps_plc [label="hard inputs", tooltip="hard inputs", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  dps_plc -> supply_inhibit_chain [label="inhibits", tooltip="inhibits", color="#ff6b7f", fontcolor="#ffb8c2", penwidth="1.8"];
+  supply_inhibit_chain -> pds_mezz_racks [label="permit", tooltip="permit", color="#df704e", fontcolor="#ffb39e"];
+  supply_inhibit_chain -> pl506_supplies [label="permit", tooltip="permit", color="#df704e", fontcolor="#ffb39e"];
+  supply_inhibit_chain -> iseg_hv [label="permit", tooltip="permit", color="#df704e", fontcolor="#ffb39e"];
+}

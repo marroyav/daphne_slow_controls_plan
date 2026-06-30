@@ -1,0 +1,624 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{duneBlue}{HTML}{1B4E8A}
+\definecolor{duneGreen}{HTML}{3D7A3D}
+\definecolor{duneRed}{HTML}{A63A3A}
+\definecolor{duneGray}{HTML}{F2F4F7}
+\definecolor{duneInk}{HTML}{222831}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=duneBlue,
+  urlcolor=duneBlue,
+  citecolor=duneBlue,
+  pdftitle={PDS and Detector Electronics Slow Controls Development Plan},
+  pdfauthor={DUNE slow-controls planning draft}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.18em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0.18em,topsep=0.25em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\edms}[1]{\href{https://edms.cern.ch/document/#1}{EDMS #1}}
+\newcommand{\edmsproj}[1]{\href{https://edms.cern.ch/project/#1}{#1}}
+\newcommand{\ghrepo}[2]{\href{https://github.com/#1/#2}{\nolinkurl{github.com/#1/#2}}}
+
+\title{\textbf{PDS and Detector Electronics Slow Controls Development Plan}\\
+\large HWDB-driven topology, OPC-UA integration, Ignition workflows, and detector-protection boundaries}
+\author{Draft for DUNE slow-controls / PDS / CRP / TDE / DAQ coordination}
+\date{30 June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This development plan extends the DAPHNE slow-controls work into a detector-electronics
+slow-controls plan for PDS, top and bottom CRP interfaces, BDE, TDE, DAQ timing and
+network interfaces, GIZMO, PDUs, power supplies, building interfaces, and DPS
+interlocks.  The organizing rule is that Hardware Database records define installed
+identity, hierarchy, cable and fiber connections, geographic names, endpoint ownership,
+and channel maps.  Slow controls consumes those records to generate OPC-UA namespaces,
+Ignition tags, alarm groups, historian policies, and detector-status exports.  It does
+not create a second manually maintained topology.
+\end{abstract}
+
+\section{Source Register}
+
+The report deliberately cites remote document identifiers and repository URLs only.
+No local extraction path is a source of record.
+
+\begin{longtable}{L{0.22\textwidth} L{0.48\textwidth} L{0.22\textwidth}}
+\toprule
+\textbf{Source} & \textbf{Used for} & \textbf{Remote reference} \\
+\midrule
+\endhead
+Common slow-controls interface set &
+Consortium interface documentation status, DCS/DPS integration context, and
+slow-controls sign-off workflow. &
+\edmsproj{CERN-0000266175} \\
+\addlinespace
+HWDB export package &
+Downloaded HWDB-to-consortium interface draft package used for this planning pass. &
+\edmsproj{CERN-0000279681} \\
+\addlinespace
+PDS to HWDB ICD &
+PDS component hierarchy, PDS module/channel structure, DAPHNE count model, PDS
+cable and flange connection procedure, LCM/fiber/diffuser mapping, and open PDS
+HWDB items. &
+\edms{3357086} \\
+\addlinespace
+Top CRP to HWDB ICD &
+Top CRP component hierarchy, signal cables, cable tray installation, chimney and
+cold-flange connection workflow, and CRP geographic naming interface. &
+\edms{3402888}; \edms{3416260} \\
+\addlinespace
+CRP HWDB hierarchy/PID draft &
+Top and bottom CRP PID ranges, top/bottom split, CRU counts, adapter boards,
+edge boards, bias filter boards, signal cables, and cable trays. &
+\edms{3416260} \\
+\addlinespace
+TDE to HWDB ICD &
+TDE chimney, FEB, AMC, uTCA, warm flange, LV, WR timing, and channel-mapping
+requirements. &
+\edms{3416255} \\
+\addlinespace
+DAQ to HWDB ICD &
+Timing-system HWDB structure, GIB/GPS-DO/MIB/FIB/uTCA hierarchy, DAQ servers,
+switches, and DAQ installation interfaces. &
+\edms{3416252} \\
+\addlinespace
+PDS slow-controls ICD draft &
+PDS-to-DCS responsibilities, DAPHNE/PDS power/PoF/LCM protocol boundary, alarms,
+and detector-protection candidates. &
+\edms{3309688} \\
+\addlinespace
+BDE slow-controls interface &
+WIB/PTC/PL506 slow-controls interface status and BDE vertical-slice input. &
+\edms{3362709} \\
+\addlinespace
+HVS slow-controls interface &
+ISEG/Heinzinger/cRIO integration and HV bias/interlock context. &
+\edms{3315615} \\
+\addlinespace
+TDE slow-controls interface &
+TDE uTCA/MCH/MPV/power-distribution slow-controls interface status. &
+\edms{3297045} \\
+\addlinespace
+DAQ slow-controls interface &
+DAQ timing and network device monitoring, GIB/GPS-OS, IPMI/SNMP integration, and
+DAQ-to-SC messaging context. &
+\edms{3449868} \\
+\addlinespace
+DPS and WIEC references &
+PLC/DPS interlock requirements and WIEC fan/heater cabling reference. &
+\edms{2401090}; \edms{3342150} \\
+\addlinespace
+DAPHNE slow-controls planning repository &
+DAPHNE topology, authority hierarchy, OPC-UA bridge proposal, and DAPHNE variable
+registry draft. &
+\ghrepo{marroyav}{daphne_slow_controls_plan} \\
+\addlinespace
+PDS slow-controls ICD repository &
+Draft PDS slow-controls interface source used to align this report with the PDS
+SC boundary. &
+\ghrepo{marroyav}{sc_interface} \\
+\addlinespace
+DAPHNE slow-controls implementation repository &
+Rust DAPHNE SC server, protobuf/ZMQ compatibility, RPU split, and preflight gate
+implementation plan. &
+\ghrepo{marroyav}{daphne-sc} \\
+\addlinespace
+Hardware Database diagram repository &
+Reference pattern for relation-driven HWDB diagrams, published JSON records, DOT,
+SVG, PDF, and static topology views. &
+\ghrepo{marroyav}{hardware-database} \\
+\bottomrule
+\end{longtable}
+
+\section{Executive Conclusions}
+
+\begin{enumerate}
+  \item The development plan should be HWDB-driven.  Component identity, parentage,
+  cable/fiber connections, connector labels, geographic names, board endpoints, and
+  channel maps must come from HWDB exports or controlled HWDB APIs.
+  \item Slow controls should use bridge applications and native OPC-UA where possible.
+  Ignition is the HMI, alarm, historian, SFC, and detector-status layer; it should not
+  become a pile of unmanaged direct device drivers.
+  \item DAPHNE is one PDS device class, not the full plan.  The same development program
+  must cover PDS power, PoF, LCM, GIZMO, PDUs, BDE, top CRP, bottom CRP, TDE, DAQ
+  timing/network devices, HVS, CalCI, building systems, and DPS.
+  \item Detector protection must remain independent of Linux, ZMQ, OPC-UA, and Ignition
+  where loss of those layers is a credible failure mode.  DPS PLCs and supply-side
+  inhibits are the hard-action path.
+  \item Development should proceed through emulators plus vertical slices.  Emulators
+  unblock tag generation, Ignition pages, alarms, SFCs, and database load tests before
+  all detector hardware is available.
+\end{enumerate}
+
+\section{Scale and Inventory Basis}
+
+The slow-controls inventory is large enough that manual GUI/tag work will not scale.
+The current FD-VD planning basis is approximately 1680--1700 control devices, with
+FD-HD expected to be similar.  The exact count for operations must come from HWDB and
+from consortium-maintained device lists, but the present planning numbers are already
+enough to require generated tags, generated alarm groups, generated topology views,
+and generated bridge configuration.
+
+\begin{longtable}{L{0.21\textwidth} L{0.23\textwidth} L{0.39\textwidth}}
+\toprule
+\textbf{Area} & \textbf{Planning count or unit} & \textbf{Development implication} \\
+\midrule
+\endhead
+Full FD-VD slow controls &
+About 1680--1700 control devices. &
+Use generated Ignition tags, generated OPC-UA namespaces, automated alarm import,
+and database sizing tests. \\
+\addlinespace
+BDE &
+480 WIB, 80 PTC, PL506 power supplies, WIEC fans/heaters, PDUs, and DPS PLC paths. &
+ZMQ-to-OPC-UA and PLC/SFC vertical slice must prove startup sequencing, alarm
+response, and DPS override behavior at row scale. \\
+\addlinespace
+PDS readout &
+PDS HWDB draft identifies 75 on-detector racks, each with 2 DAPHNE modules; each
+DAPHNE module has 40 channels. &
+Use 150 DAPHNE endpoint records as the HD planning scale unless later HWDB records
+revise the count.  Generate DAPHNE channel tags and cable maps from HWDB. \\
+\addlinespace
+PDS power &
+Four PDS mezzanine racks; MPV8060 modules with 8 channels each in the PDS draft. &
+SNMP/native OPC-UA/supply bridge must expose channel enable, current, voltage,
+ramp, fault, permit, and inhibit state. \\
+\addlinespace
+PDS cables and flange &
+Per APA doublet: 20 PDS-APA cables, 20 cold cables, 20 warm cables, flange
+connectors, and DAPHNE connector records. &
+Connection workflow must be scan-based and export a DAPHNE-channel to PDS-module
+map without manual recoding in Ignition. \\
+\addlinespace
+LCM / calibration fibers &
+PDS draft identifies 18 LCM modules and cathode diffusers/fiber chains. &
+LCM readiness, diffuser mapping, fiber continuity, and calibration permits should
+be generated from the same HWDB region map as DAPHNE/PDS status. \\
+\addlinespace
+Top CRP &
+80 top CRPs, 160 CRUs, 7680 top CRP signal cables, 184 top CRP cable trays, plus
+adapter boards, edge boards, bias filter boards, level-meter components. &
+CRP connection entry and validation must be integrated with TDE and BDE maps;
+slow controls must not duplicate the CRP channel map. \\
+\addlinespace
+Bottom CRP &
+80 bottom CRPs, 160 CRUs, bottom support/ground-plane/bias components, and bottom
+CRP cable records. &
+Use the same CRP schema/export machinery, with top/bottom-specific components and
+labels. \\
+\addlinespace
+TDE &
+TDE PID draft includes chimneys, warm/cold flanges, 3956 AMCs, 4156 FEBs, 326
+uTCA crates/MCH/WR-MCH/power units, WR fibers, and LV systems. &
+TDE channel mapping depends on HWDB associations among chimney, FEB slot, warm
+flange half, uTCA crate, AMC slot, and cable endpoints. \\
+\addlinespace
+DAQ timing and network &
+DAQ HWDB draft covers GPS-DO, GIB, MIB, FIB, uTCA timing crates, SFPs, fibers,
+servers, NICs, and switches. &
+DAQ/SC status exchange should use OPC-UA/database paths while IPMI/SNMP monitor
+servers expose health, power, BMC, and switch status. \\
+\addlinespace
+GIZMO / impedance monitor &
+Infrastructure diagrams include GIZMO and impedance monitor as OPC-UA-facing
+control devices. &
+Treat as a first-class PDS/control-network endpoint with HWDB identity, owner,
+OPC-UA namespace, alarm thresholds, and historian policy. \\
+\addlinespace
+PDU and rack services &
+PDUs appear across slow-control, BDE, PDS, TDE, DAQ, server, and auxiliary racks. &
+Use SNMP-to-OPC-UA for PDU telemetry and alarm templates; map PDU outlets to
+affected loads through HWDB or a controlled rack-power table. \\
+\bottomrule
+\end{longtable}
+
+\section{Target Architecture}
+
+\subsection{Control and Monitoring Topology}
+
+\begin{center}
+\small
+\code{Native device protocol -> bridge/native OPC-UA -> Ignition -> historian/status DB -> DAQ/DQM/offline}
+\end{center}
+
+The native protocol varies by device class:
+\begin{itemize}
+  \item ZMQ/protobuf: DAPHNE, WIB/PTC where applicable, selected CRP/level-meter endpoints.
+  \item SNMP/MIB: Wiener/ISEG supplies, PDUs, network switches, GPS-OS, rack infrastructure.
+  \item IPMI/BMC: DAQ and SC servers, rackmount hosts, uTCA/MCH where appropriate.
+  \item PLC/EtherCAT/native OPC-UA: DPS, PoF laser box, cameras/LEDs, LAr level transmitters.
+  \item LabVIEW/cRIO to OPC-UA: Heinzinger/cRIO, RTD/cRIO, purity monitor/digitizer, selected
+  calibration and instrumentation devices.
+  \item BACnet: Metasys/building automation.
+\end{itemize}
+
+\subsection{Bridge Rule}
+
+Bridge applications should remain separate from Ignition gateway logic.  Ignition consumes OPC-UA
+nodes, methods, alarms, and quality/timestamp metadata.  It should not directly drive ZMQ,
+SNMP, IPMI, raw registers, or LabVIEW internals.  Co-location on one host is acceptable during
+prototyping, but the service boundary must remain explicit.
+
+\subsection{Authority Rule}
+
+Monitoring may fan out.  Mutating commands must be serialized by the owning device service or a
+state-aware authority gate:
+\begin{itemize}
+  \item DAQ owns run configuration, acquisition state, trigger/readout settings, and run-time
+  DAPHNE configuration within permitted detector states.
+  \item Slow controls owns operator actions, power supplies, permits, alarms, SFC workflows,
+  history, and safe-state requests.
+  \item DPS owns hard interlock actions that must work after loss of Linux, ZMQ, OPC-UA, or
+  Ignition.
+  \item Expert commands are allowed only in maintenance/checkout states and must be audited.
+\end{itemize}
+
+\section{Subsystem Development Workstreams}
+
+\subsection{Workstream 1: HWDB Export and Topology Generator}
+
+Deliver one generator that consumes HWDB exports or APIs and produces:
+\begin{itemize}
+  \item endpoint inventory: hostname/IP, protocol, port, bridge owner, and OPC-UA namespace;
+  \item network and rack placement: VLAN, switch/port, rack/slot, owner, and maintenance contact;
+  \item channel maps: detector region, component PID, cable/fiber chain, connector labels,
+  readout channel, power channel, permit source, and alarm group;
+  \item Ignition import files: tag paths, units, alarm classes, historian policy, stale-data
+  behavior, and display grouping;
+  \item bridge configuration: poll classes, command allowlists, namespace roots, retry/timeout
+  policy, and simulated endpoint definitions.
+\end{itemize}
+
+The implementation should follow the relation-driven pattern used by the Hardware
+Database diagram repository, but with a slow-controls projection: source records are
+JSON, nodes are control endpoints or SC services, relations are typed by protocol,
+power, protection, and publishing path, and views are generated from relation tags.
+The same JSON source should render human topology diagrams and feed machine products:
+OPC-UA namespace stubs, Ignition import files, bridge configuration, alarm groups,
+historian policies, and detector-status summaries.
+
+Acceptance test: regenerate the same topology twice from the same HWDB input and obtain stable
+names, stable tag identifiers, and a diffable output.
+
+\subsection{Workstream 2: Bridge Framework and Device Emulators}
+
+Build a common bridge pattern for ZMQ, SNMP, IPMI, PLC/native OPC-UA, LabVIEW/cRIO, and BACnet
+families.  Every bridge should expose:
+\begin{itemize}
+  \item heartbeat, version, source timestamp, quality, stale state, and last-command status;
+  \item read-only tags separated from commands;
+  \item command validation, range checks, authority class, and audit fields;
+  \item emulator mode with realistic status, warnings, faults, delays, and timeout injection.
+\end{itemize}
+
+Acceptance test: Ignition pages, alarms, SFCs, historian storage, and detector-status exports run
+against emulators before hardware arrives.
+
+\subsection{Workstream 3: PDS and DAPHNE}
+
+PDS development must cover DAPHNE, PDS LV supplies, SiPM bias/power-line ownership, LCM,
+PoF laser box, GIZMO/impedance monitor, PDU/rack context, and detector-region permits.
+
+\begin{longtable}{L{0.22\textwidth} L{0.34\textwidth} L{0.34\textwidth}}
+\toprule
+\textbf{Task} & \textbf{Development action} & \textbf{Acceptance} \\
+\midrule
+\endhead
+DAPHNE endpoint model &
+Represent each DAPHNE module as one ZMQ/protobuf endpoint with board identity, 5 AFE
+blocks, 40 channels, firmware identity, clock/endpoint status, rails, bias monitor,
+and trigger counters. &
+150-board HD planning scale can be generated from HWDB; one live board and one
+emulator produce identical OPC-UA namespace shape. \\
+\addlinespace
+DAPHNE bridge &
+Implement the allowlisted ZMQ-to-OPC-UA bridge.  Expose read-only health broadly;
+gate writes by DAQ/SC/expert/DPS authority class. &
+Ignition does not talk to the board service directly; command rejection records explain
+authority, state, and range failures. \\
+\addlinespace
+PDS power and SiPM bias &
+Map MPV/MPOD channels, DAPHNE rails, SiPM bias, permit source, affected detector
+region, and inhibit/reset authority. &
+Power/bias enable is blocked when region permits fail; historian captures ramp and
+readback; DAQ sees reduced readiness. \\
+\addlinespace
+PoF laser box &
+Choose production PLC/micro-PLC path and expose optical power status, enable, fault,
+permit, and affected cold-electronics region. &
+Loss of PoF permit triggers the mapped DCS/DPS response without relying on DAPHNE
+ZMQ reachability. \\
+\addlinespace
+LCM and fibers &
+Represent LCM module, fibers, diffusers, region map, calibration readiness, and
+safe command coordination. &
+Calibration commands are blocked when the target region is unsafe or mismapped; DAQ
+receives a reduced readiness/status value. \\
+\addlinespace
+GIZMO / impedance monitor &
+Define owner, native protocol, OPC-UA namespace, status tags, alarms, and historian
+policy. &
+GIZMO appears in the same PDS operational page and region/status summary as DAPHNE
+and PDS power. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Workstream 4: CRP Top, CRP Bottom, BDE, and TDE}
+
+CRP, BDE, and TDE are one mapping problem from the slow-controls point of view.
+CRP establishes detector channel and cable identities; TDE establishes electronics readout
+associations; BDE establishes power, crate, and startup dependencies.
+
+\begin{longtable}{L{0.20\textwidth} L{0.36\textwidth} L{0.34\textwidth}}
+\toprule
+\textbf{Area} & \textbf{Development action} & \textbf{Acceptance} \\
+\midrule
+\endhead
+Top CRP &
+Ingest CRP hierarchy, cable tray, signal cable, cold flange, chimney, adapter board,
+and geographic naming records. &
+Operator can scan/enter cable-tray and cold-flange connections and produce a CRP
+channel-to-chimney connection export. \\
+\addlinespace
+Bottom CRP &
+Ingest bottom CRP hierarchy, support, ground-plane, bias, cable, and CRU records. &
+Top and bottom CRP exports share one schema while preserving top/bottom-specific
+components, labels, and bias paths. \\
+\addlinespace
+BDE &
+Integrate WIEC/PTC/WIB/PL506, fans/heaters, BDE PDUs, PLC/DPS I/O, and row-based
+startup SFCs. &
+SFC can power a selected CRP row through emulator or hardware, checking tags at each
+transition and producing a run-status summary. \\
+\addlinespace
+TDE &
+Ingest TDE chimney, FEB slot, warm flange half, uTCA crate, AMC slot, WR timing,
+LV power, VHDCI, and data/WR/control cable records. &
+Given a CRP connection record and a TDE installation record, software can resolve
+CRP channel to FEB slot to AMC/uTCA endpoint without a manually maintained map. \\
+\addlinespace
+CRP/TDE replacement workflow &
+Implement scan-driven swap workflows for FEB, AMC, uTCA crate, cables, and affected
+connection records. &
+Replacing a card or crate updates HWDB-derived topology and marks affected Ignition
+tags stale until validation passes. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Workstream 5: DAQ, Timing, Network, and Server Monitoring}
+
+DAQ/SC integration should cover GIB/GPS-DO, MIB/FIB/uTCA timing, GPS-OS, DAQ servers,
+readout switches, timing network devices, IPMI/BMC, SNMP, and detector-status exchange.
+
+Acceptance tests:
+\begin{itemize}
+  \item DAQ and slow controls exchange detector status and DAQ CCM information through the
+  agreed OPC-UA/database path.
+  \item IPMI-to-OPC-UA exposes server health, BMC status, power state, temperatures, fans,
+  and last poll time.
+  \item SNMP-to-OPC-UA exposes network switch and GPS-OS status with alarm and historian policy.
+  \item Timing readiness tags distinguish device fault, network fault, stale data, and DAQ state.
+\end{itemize}
+
+\subsection{Workstream 6: PDU, Rack, Building, Cryogenics, and Environmental Inputs}
+
+PDUs, rack cooling, UPS, FIRUS, ODH, LAr level, cryogenic permits, Metasys/building
+automation, FBG, RTDs, and other environmental sensors provide context and, in some cases,
+hard vetoes.  The development plan must treat them as first-class sources, not as afterthought
+screen widgets.
+
+Acceptance tests:
+\begin{itemize}
+  \item PDU alarms include affected rack, outlet/load mapping, response owner, and alarm class.
+  \item Rack/environment faults map to affected subsystem pages and detector-status summaries.
+  \item Building/BACnet and cryogenic imported tags carry timestamp, quality, stale state, and
+  operational owner.
+  \item DPS hard interlock candidates are clearly separated from Ignition-only alarms.
+\end{itemize}
+
+\section{Cross-System Data Products}
+
+\subsection{Variable Registry}
+
+Each device class needs a variable registry with:
+\begin{itemize}
+  \item name, description, units, type, source protocol, source command or register;
+  \item source endpoint and HWDB PID or controlled external source;
+  \item tag class: monitor, command, setpoint, readback, alarm, interlock input, summary;
+  \item normal authority, allowed detector states, overtake condition, reset authority;
+  \item polling class, historian policy, alarm class, stale-data behavior;
+  \item affected detector region and DAQ/DQM export policy.
+\end{itemize}
+
+\subsection{Detector-Status Summary}
+
+The detector-status database should not mirror every Ignition tag.  It should export reduced,
+time-bounded status values needed by DAQ, DQM, and offline correlation:
+\begin{itemize}
+  \item subsystem readiness: PDS, BDE, top CRP, bottom CRP, TDE, DAQ timing, HVS, CalCI;
+  \item active inhibits and permit failures by detector region;
+  \item power/bias state and ramp state for major loads;
+  \item timing/readout endpoint readiness and stale-data flags;
+  \item alarm/interlock summary with severity, owner, acknowledgement, and active duration.
+\end{itemize}
+
+\subsection{Generated Topology Views}
+
+Topology views should be generated automatically from the same JSON records used for SC
+configuration.  Required first views are:
+\begin{itemize}
+  \item overview: HWDB source, generator, OPC-UA namespace, Ignition, historian, DAQ status,
+  and every subsystem bridge;
+  \item control: bridge-to-OPC-UA publication paths and command/monitor authority surfaces;
+  \item network: ZMQ, SNMP, IPMI/BMC, BACnet, native OPC-UA, and PLC/native paths;
+  \item power: PDUs, MPV/MPOD/PL506/ISEG/Heinzinger supplies, affected loads, and permits;
+  \item protection: DPS PLC inputs, supply-side inhibits, hard trips, and Ignition-only alarms
+  kept outside the hard-action path.
+\end{itemize}
+
+Generated diagrams are not a separate source of record.  If a diagram is wrong, the
+JSON/HWDB record is wrong or incomplete; the fix belongs in the record, not in hand-edited
+graphics.
+
+\section{Development Phases}
+
+\begin{longtable}{L{0.16\textwidth} L{0.34\textwidth} L{0.40\textwidth}}
+\toprule
+\textbf{Phase} & \textbf{Deliverables} & \textbf{Exit criteria} \\
+\midrule
+\endhead
+0. Source and scope lock &
+Remote source register, EDMS version pinning, subsystem list, device-class table,
+and owner matrix. &
+Each source has an EDMS/project/repository URL; local files are not cited as source
+of record. \\
+\addlinespace
+1. HWDB topology generator &
+Prototype HWDB export parser, JSON topology schema, stable naming policy,
+tag-generation schema, bridge config schema, and generated DOT/SVG/PDF topology views. &
+PDS, CRP, TDE, DAQ timing, BDE, PDU, and GIZMO sample records generate diffable
+outputs. \\
+\addlinespace
+2. Bridge/emulator framework &
+ZMQ, SNMP, IPMI, PLC/native OPC-UA, LabVIEW/cRIO, and BACnet bridge skeletons with
+emulator hooks. &
+Ignition can browse generated namespaces and alarm on emulator faults without real
+hardware. \\
+\addlinespace
+3. Vertical slices &
+PDU/GIZMO, PDS/DAPHNE, BDE WIEC/PTC/WIB/PL506, CRP-to-TDE mapping, DAQ timing,
+and DPS hard-action slices. &
+Each slice demonstrates monitoring, command authority, alarm, historian, SFC or
+operator workflow, and detector-status export. \\
+\addlinespace
+4. Integration scale test &
+Generated tags for full FD-VD planning scale, load tests for bridge polling and
+historian, alarm flood tests, stale-data tests, and network-fault tests. &
+Ignition gateway load, bridge host load, database load, alarm usability, and recovery
+procedures are measured at realistic scale. \\
+\addlinespace
+5. Installation readiness &
+SURF installation procedures, scan workflows, swap workflows, endpoint inventory,
+network ACLs, rack/PDU maps, and DPS proof-test plan. &
+Each installation action has an HWDB update action, a slow-controls validation action,
+and a recovery owner. \\
+\bottomrule
+\end{longtable}
+
+\section{Immediate Actions}
+
+\begin{enumerate}
+  \item Confirm the EDMS source list and versions for PDS, top CRP, bottom CRP, TDE, DAQ,
+  BDE, HVS, PDS-SC, DAQ-SC, and DPS.
+  \item Create one controlled HWDB export for PDS, CRP, TDE, and DAQ timing that contains
+  enough rows to exercise parentage, cables, fibers, ports, racks, slots, and geographic names.
+  \item Define the canonical topology schema and variable-registry schema before writing more
+  Ignition pages.
+  \item Build the bridge framework with emulators first: ZMQ, SNMP, IPMI, PLC/native OPC-UA,
+  LabVIEW/cRIO, and BACnet.
+  \item Implement the first six vertical slices: PDU alarm, GIZMO monitor, DAPHNE/PDS board,
+  BDE row startup, CRP-to-TDE mapping, and DPS hard inhibit.
+  \item Decide which PDS power-line measurements are exposed by DAPHNE, by a separate PDS
+  power-control device, or by both.
+  \item Decide the production control device for PoF laser boxes and lock its OPC-UA path.
+  \item Define detector-status database records and a minimum DAQ/DQM subscription contract.
+\end{enumerate}
+
+\section{Open Decisions}
+
+\begin{longtable}{L{0.28\textwidth} L{0.42\textwidth} L{0.20\textwidth}}
+\toprule
+\textbf{Decision} & \textbf{Why it matters} & \textbf{Suggested owner} \\
+\midrule
+\endhead
+HWDB API/export format for slow controls &
+All generated tags, bridge configs, alarm groups, and channel maps depend on stable
+machine-readable topology. &
+HWDB + SC + consortia \\
+\addlinespace
+PDS power-line ownership &
+Determines whether DAPHNE, MPV/MPOD, a PDS power device, or a combined model owns
+SiPM power-line readbacks and permits. &
+PDS + SC + DPS \\
+\addlinespace
+PoF production controller &
+Arduino Opta vs. Beckhoff or another PLC path changes software, interlocks, and
+maintenance procedures. &
+PDS + SC + DPS \\
+\addlinespace
+GIZMO protocol and owner &
+GIZMO must be in the endpoint inventory with a protocol, owner, alarm class, and
+history policy. &
+PDS + SC \\
+\addlinespace
+Top/bottom CRP common schema &
+Top and bottom CRP should share tooling without erasing real differences in support,
+bias, cable, and ground-plane components. &
+CRP + HWDB + SC \\
+\addlinespace
+TDE/CRP map boundary &
+CRP owns detector-side connection records; TDE owns electronics-side readout records.
+The composed channel map must be generated, not copied manually. &
+CRP + TDE + HWDB \\
+\addlinespace
+DPS hard-action boundary &
+Ignition alarms are not enough for actions that must survive Linux, network, ZMQ,
+OPC-UA, or Ignition failure. &
+DPS + consortia + SC \\
+\bottomrule
+\end{longtable}
+
+\section{Acceptance Definition}
+
+This development plan is successful when an operator can select a detector region or rack in
+Ignition and see a coherent, generated view of:
+\begin{itemize}
+  \item installed HWDB identity and geographic name;
+  \item relevant PDS, CRP, BDE, TDE, DAQ timing, HVS, CalCI, PDU, GIZMO, building, and
+  environmental endpoints;
+  \item live status, command authority, alarms, histories, and stale-data quality;
+  \item power, permit, and DPS inhibit state;
+  \item readout/channel map back to detector components and forward to DAQ/DQM summaries.
+\end{itemize}
+
+\end{document}

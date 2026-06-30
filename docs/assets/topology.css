@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+  --bg: #071421;
+  --panel: #0d1d2b;
+  --panel-2: #10283a;
+  --line: #26485f;
+  --text: #eef7fb;
+  --muted: #a9bdc9;
+  --accent: #68c7df;
+  --accent-2: #f0c766;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.site-header {
+  min-height: 280px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+  padding: 52px clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+  background: #091827;
+}
+.brand-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  min-height: 64px;
+}
+.brand-logo { display: block; object-fit: contain; }
+.dune-logo { width: min(180px, 28vw); height: 68px; object-position: left center; }
+.daphne-logo { width: min(230px, 34vw); height: 70px; }
+.fnal-logo { width: min(210px, 30vw); height: 44px; object-position: right center; }
+.header-main { max-width: 900px; }
+.eyebrow { margin: 0 0 8px; color: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+h1 { margin: 0; font-size: clamp(36px, 6vw, 72px); line-height: 0.96; letter-spacing: 0; }
+h2 { margin: 0; font-size: 30px; letter-spacing: 0; }
+h3 { margin: 0; font-size: 18px; letter-spacing: 0; }
+.lede { max-width: 760px; color: var(--muted); font-size: 18px; line-height: 1.45; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(96px, 1fr)); border: 1px solid var(--line); background: var(--panel); }
+.stats div { padding: 18px; border-left: 1px solid var(--line); }
+.stats div:first-child { border-left: 0; }
+.stats span { display: block; font-size: 30px; font-weight: 700; }
+.stats small { color: var(--muted); }
+main { padding: 28px clamp(20px, 5vw, 72px) 60px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 14px 0 28px; color: var(--muted); }
+.system-section { margin: 0 0 54px; }
+.section-head { max-width: 900px; margin: 0 0 20px; }
+.section-head p:not(.eyebrow) { color: var(--muted); line-height: 1.5; }
+.diagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.diagram-card { border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+.preview-link { display: block; height: 260px; background: #071421; border-bottom: 1px solid var(--line); }
+.preview-link img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.diagram-meta { padding: 16px; }
+.diagram-meta p { color: var(--muted); line-height: 1.45; }
+.downloads { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 0; }
+.downloads a, .viewer-actions a, .toolbar a, .viewer-toolbar button {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 8px 10px;
+  font: inherit;
+}
+.sources { border: 1px solid var(--line); background: rgba(255,255,255,0.02); padding: 12px 14px; margin-top: 18px; }
+.sources summary { cursor: pointer; color: var(--accent-2); font-weight: 700; }
+.source-grid { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 12px; }
+.source-grid a { border: 1px solid var(--line); padding: 7px 9px; background: var(--panel); }
+.viewer-page { height: 100vh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.viewer-header { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #091827; }
+.viewer-brand-block { display: flex; gap: 16px; align-items: center; min-width: 0; }
+.viewer-logos { display: flex; gap: 10px; align-items: center; flex: 0 0 auto; }
+.viewer-logos img { display: block; object-fit: contain; width: 66px; height: 30px; }
+.viewer-logos img:nth-child(2) { width: 78px; }
+.viewer-logos img:nth-child(3) { width: 92px; }
+.viewer-header h1 { font-size: 20px; line-height: 1.2; }
+.viewer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.viewer-shell { min-height: 0; padding: 0; display: grid; grid-template-rows: auto 1fr; }
+.viewer-toolbar { display: flex; gap: 8px; padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.viewer-toolbar button { cursor: pointer; }
+.viewer-toolbar button.active { border-color: var(--accent); color: var(--accent); }
+.viewer-canvas { min-height: 0; overflow: auto; padding: 16px; background: #071421; }
+.viewer-diagram { display: block; margin: 0 auto; background: #071421; }
+
+@media (max-width: 760px) {
+  .site-header { grid-template-columns: 1fr; align-items: start; }
+  .brand-strip { justify-content: flex-start; flex-wrap: wrap; }
+  .dune-logo { width: 126px; height: 52px; }
+  .daphne-logo { width: 160px; height: 52px; }
+  .fnal-logo { width: 148px; height: 36px; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .viewer-header { align-items: flex-start; flex-direction: column; }
+  .viewer-brand-block { align-items: flex-start; flex-direction: column; }
+  .viewer-toolbar { overflow-x: auto; }
+}

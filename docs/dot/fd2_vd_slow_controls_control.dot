@@ -1,0 +1,228 @@
+digraph SlowControlsTopology {
+  graph [
+    rankdir=LR,
+    splines=true,
+    overlap=false,
+    newrank=true,
+    compound=true,
+    bgcolor="#071421",
+    pad="0.35",
+    nodesep="0.45",
+    ranksep="0.9",
+    label="FD2-VD Slow Controls Topology - Control View",
+    labelloc="t",
+    labeljust="l",
+    fontname="Arial",
+    fontsize=24,
+    fontcolor="#edf8ff"
+  ];
+  node [fontname="Arial", fontsize=11, margin="0.18,0.12", penwidth=1.3, style="filled"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8, penwidth=1.2, color="#6ecbe8", fontcolor="#bdefff"];
+
+  subgraph cluster_BDE {
+    label="BDE";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#0f2434";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    bde_zmq_bridge [label="BDE ZMQ to OPC-UA bridge", tooltip="BDE ZMQ to OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled", URL="https://edms.cern.ch/document/3362709", target="_top"];
+    bde_power_bridge [label="BDE power bridge", tooltip="BDE power bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    pl506_supplies [label="PL506 power supplies", tooltip="PL506 power supplies", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    ptc_endpoints [label="PTC endpoints\\nplanning scale: 80", tooltip="PTC endpoints\\nplanning scale: 80", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+    wib_endpoints [label="WIB endpoints\\nplanning scale: 480", tooltip="WIB endpoints\\nplanning scale: 480", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+    wiec_fans_heaters [label="WIEC fans and heaters", tooltip="WIEC fans and heaters", shape="box", style="rounded,filled", fillcolor="#f4e5c4", color="#b48225", fontcolor="#4b3307", URL="https://edms.cern.ch/document/3342150", target="_top"];
+  }
+
+  subgraph cluster_CRP {
+    label="CRP";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#102b2e";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    bottom_crp_topology [label="Bottom CRP topology map\\n80 bottom CRPs; 160 CRUs", tooltip="Bottom CRP topology map\\n80 bottom CRPs; 160 CRUs", shape="box3d", fillcolor="#e9edf2", color="#5b6675", fontcolor="#17202a", style="filled", URL="https://edms.cern.ch/document/3416260", target="_top"];
+    crp_level_meter_bridge [label="CRP level-meter bridge", tooltip="CRP level-meter bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    crp_level_meters [label="CRP level-meter devices", tooltip="CRP level-meter devices", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
+    top_crp_topology [label="Top CRP topology map\\n80 top CRPs; 160 CRUs; 7680 signal cables", tooltip="Top CRP topology map\\n80 top CRPs; 160 CRUs; 7680 signal cables", shape="box3d", fillcolor="#e9edf2", color="#5b6675", fontcolor="#17202a", style="filled", URL="https://edms.cern.ch/document/3416260", target="_top"];
+  }
+
+  subgraph cluster_DAQ_and_Timing {
+    label="DAQ and Timing";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#221f33";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    daq_network_bridge [label="DAQ network SNMP bridge", tooltip="DAQ network SNMP bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    daq_servers_switches [label="DAQ servers and switches", tooltip="DAQ servers and switches", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
+    daq_timing_bridge [label="DAQ timing monitor bridge", tooltip="DAQ timing monitor bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled", URL="https://edms.cern.ch/document/3449868", target="_top"];
+    gpsdo_gib_mib_fib [label="GPS-DO / GIB / MIB / FIB", tooltip="GPS-DO / GIB / MIB / FIB", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled", URL="https://edms.cern.ch/document/3416252", target="_top"];
+  }
+
+  subgraph cluster_Facilities_and_DPS {
+    label="Facilities and DPS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#302720";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    building_bacnet_bridge [label="Building BACnet / PLC bridge", tooltip="Building BACnet / PLC bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    cryogenics_environment [label="Cryogenics and environment", tooltip="Cryogenics and environment", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
+  }
+
+  subgraph cluster_HVS {
+    label="HVS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#2a2430";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    hvs_opcua_bridge [label="HVS OPC-UA bridge", tooltip="HVS OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled", URL="https://edms.cern.ch/document/3315615", target="_top"];
+    heinzinger_crio [label="Heinzinger / cRIO", tooltip="Heinzinger / cRIO", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    iseg_hv [label="ISEG HV modules/channels\\nplanning scale: 72 modules / 576 channels", tooltip="ISEG HV modules/channels\\nplanning scale: 72 modules / 576 channels", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+  }
+
+  subgraph cluster_Network_and_Racks {
+    label="Network and Racks";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#1f2c24";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    server_bmc_bridge [label="IPMI/BMC monitor bridge", tooltip="IPMI/BMC monitor bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    pdu_snmp_bridge [label="PDU SNMP to OPC-UA bridge", tooltip="PDU SNMP to OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    pdus [label="Rack PDUs and outlets", tooltip="Rack PDUs and outlets", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+  }
+
+  subgraph cluster_PDS {
+    label="PDS";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#2b2632";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    pds_daphne_bridge [label="DAPHNE ZMQ/protobuf bridge", tooltip="DAPHNE ZMQ/protobuf bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled", URL="https://github.com/marroyav/daphne-sc", target="_top"];
+    daphne_board_services [label="DAPHNE board services\\nplanning scale: 150 endpoints", tooltip="DAPHNE board services\\nplanning scale: 150 endpoints", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+    gizmo_bridge [label="GIZMO / impedance bridge", tooltip="GIZMO / impedance bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    gizmo_impedance_monitor [label="GIZMO / impedance monitor", tooltip="GIZMO / impedance monitor", shape="ellipse", fillcolor="#fff2cc", color="#c99700", fontcolor="#3f3000", style="filled"];
+    lcm_bridge [label="LCM OPC-UA bridge", tooltip="LCM OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    lcm_modules [label="LCM modules and fiber chains\\nplanning scale: 18 LCM modules", tooltip="LCM modules and fiber chains\\nplanning scale: 18 LCM modules", shape="box", style="rounded,filled", fillcolor="#efe2ff", color="#7b5bb4", fontcolor="#2b2445"];
+    pds_power_bridge [label="PDS MPV/PoF power bridge", tooltip="PDS MPV/PoF power bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    pds_mezz_racks [label="PDS mezzanine racks / MPV8060\\n4 racks; MPV8060 8-channel modules", tooltip="PDS mezzanine racks / MPV8060\\n4 racks; MPV8060 8-channel modules", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+    pds_modules_channels [label="PDS modules and channel map", tooltip="PDS modules and channel map", shape="box3d", fillcolor="#e9edf2", color="#5b6675", fontcolor="#17202a", style="filled", URL="https://edms.cern.ch/document/3357086", target="_top"];
+    pof_laser_box [label="PoF / laser box", tooltip="PoF / laser box", shape="box", style="rounded,filled", fillcolor="#ffe0d2", color="#df704e", fontcolor="#4a1f12"];
+  }
+
+  subgraph cluster_Slow_Controls_Core {
+    label="Slow Controls Core";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#0f2434";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    daq_status_exports [label="DAQ/DQM/offline status exports", tooltip="DAQ/DQM/offline status exports", shape="box", style="rounded,filled", fillcolor="#e7f4ff", color="#3f87b5", fontcolor="#0d2b3d"];
+    fd2_vd_slow_controls [label="FD2-VD slow controls", tooltip="FD2-VD slow controls", shape="box", style="rounded,filled", fillcolor="#08243a", color="#58c7e8", fontcolor="#ffffff", URL="https://edms.cern.ch/project/CERN-0000266175", target="_top"];
+    historian_status_db [label="Historian / status DB", tooltip="Historian / status DB", shape="cylinder", fillcolor="#dbeafe", color="#4379b2", fontcolor="#0d2b3d", style="filled"];
+    ignition_gateway [label="Ignition gateway", tooltip="Ignition gateway", shape="tab", fillcolor="#e2f6f3", color="#2a9d8f", fontcolor="#0c3934", style="filled"];
+    opcua_namespace [label="OPC-UA namespaces", tooltip="OPC-UA namespaces", shape="box", style="rounded,filled", fillcolor="#e7f4ff", color="#3f87b5", fontcolor="#0d2b3d"];
+    operator_hmi [label="Operator HMIs and alarms", tooltip="Operator HMIs and alarms", shape="tab", fillcolor="#e2f6f3", color="#2a9d8f", fontcolor="#0c3934", style="filled"];
+  }
+
+  subgraph cluster_TDE {
+    label="TDE";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#102b2e";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    amc_modules [label="AMC modules\\nplanning scale: 3956", tooltip="AMC modules\\nplanning scale: 3956", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+    febs [label="FEBs\\nplanning scale: 4156", tooltip="FEBs\\nplanning scale: 4156", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+    tde_opcua_bridge [label="TDE OPC-UA bridge", tooltip="TDE OPC-UA bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled", URL="https://edms.cern.ch/document/3297045", target="_top"];
+    wr_timing_devices [label="WR switches and fibers\\n24 switches; 320 fibers", tooltip="WR switches and fibers\\n24 switches; 320 fibers", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#2d2540", style="filled"];
+    wr_timing_bridge [label="WR timing monitor bridge", tooltip="WR timing monitor bridge", shape="component", fillcolor="#d9f0e5", color="#3a8a68", fontcolor="#0b2f25", style="filled"];
+    utca_crates_mch [label="uTCA crates / MCH / WR-MCH\\nplanning scale: 326 crates/MCH units", tooltip="uTCA crates / MCH / WR-MCH\\nplanning scale: 326 crates/MCH units", shape="box", style="rounded,filled", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#0d2b3d"];
+  }
+
+  subgraph cluster_Topology_Source {
+    label="Topology Source";
+    style="rounded,filled";
+    color="#456174";
+    fillcolor="#221f33";
+    penwidth=1.1;
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#e8f7ff";
+    hwdb [label="Hardware Database", tooltip="Source of installed identity, hierarchy, cable and fiber maps, geographic names, and channel maps.", shape="cylinder", fillcolor="#dbeafe", color="#4379b2", fontcolor="#0d2b3d", style="filled", URL="https://edms.cern.ch/project/CERN-0000279681", target="_top"];
+    hwdb_sc_json [label="SC topology JSON export", tooltip="Slow-controls JSON records derived from HWDB exports or APIs.", shape="note", fillcolor="#fff0bf", color="#d69a2d", fontcolor="#3f2a08", style="filled"];
+    sc_topology_generator [label="SC topology generator", tooltip="SC topology generator", shape="box", style="rounded,filled", fillcolor="#e7f4ff", color="#3f87b5", fontcolor="#0d2b3d", URL="https://github.com/marroyav/daphne_slow_controls_plan", target="_top"];
+  }
+
+  fd2_vd_slow_controls -> hwdb [label="inventory source", tooltip="inventory source", style="dashed"];
+  hwdb -> hwdb_sc_json [label="exports: HWDB JSON/API", tooltip="exports: HWDB JSON/API", color="#f4c86f", fontcolor="#ffe6a3", style="dashed"];
+  hwdb_sc_json -> sc_topology_generator [label="feeds", tooltip="feeds", color="#f4c86f", fontcolor="#ffe6a3", style="dashed"];
+  sc_topology_generator -> opcua_namespace [label="namespaces/tags", tooltip="namespaces/tags", color="#f4c86f", fontcolor="#ffe6a3", style="dashed"];
+  sc_topology_generator -> ignition_gateway [label="tag import", tooltip="tag import", color="#f4c86f", fontcolor="#ffe6a3", style="dashed"];
+  sc_topology_generator -> historian_status_db [label="historian policy", tooltip="historian policy", color="#f4c86f", fontcolor="#ffe6a3", style="dashed"];
+  opcua_namespace -> ignition_gateway [label="publishes: OPC-UA", tooltip="publishes: OPC-UA", color="#6ecbe8", fontcolor="#bdefff"];
+  ignition_gateway -> operator_hmi [label="HMI/alarm/SFC", tooltip="HMI/alarm/SFC", color="#6ecbe8", fontcolor="#bdefff"];
+  ignition_gateway -> historian_status_db [label="history", tooltip="history", color="#6ecbe8", fontcolor="#bdefff"];
+  historian_status_db -> daq_status_exports [label="detector status", tooltip="detector status", color="#6ecbe8", fontcolor="#bdefff"];
+  pdus -> pdu_snmp_bridge [label="protocol: SNMP", tooltip="protocol: SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  pdu_snmp_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  server_bmc_bridge -> daq_servers_switches [label="monitors: IPMI/BMC", tooltip="monitors: IPMI/BMC", style="dashed"];
+  server_bmc_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  daphne_board_services -> pds_daphne_bridge [label="protocol: ZMQ/protobuf", tooltip="protocol: ZMQ/protobuf", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  pds_daphne_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  hwdb -> pds_modules_channels [label="cable/channel map", tooltip="cable/channel map", style="dashed"];
+  pds_mezz_racks -> pds_power_bridge [label="protocol: SNMP/native", tooltip="protocol: SNMP/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  pds_power_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  pof_laser_box -> pds_power_bridge [label="controls", tooltip="controls", style="dashed"];
+  lcm_modules -> lcm_bridge [label="protocol: native/OPC-UA", tooltip="protocol: native/OPC-UA", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  lcm_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  gizmo_impedance_monitor -> gizmo_bridge [label="protocol: native/OPC-UA", tooltip="protocol: native/OPC-UA", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  gizmo_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  wib_endpoints -> bde_zmq_bridge [label="protocol: ZMQ/protobuf", tooltip="protocol: ZMQ/protobuf", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  ptc_endpoints -> bde_zmq_bridge [label="protocol: ZMQ/protobuf", tooltip="protocol: ZMQ/protobuf", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  bde_zmq_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  pl506_supplies -> bde_power_bridge [label="protocol: SNMP/native", tooltip="protocol: SNMP/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  bde_power_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  wiec_fans_heaters -> bde_power_bridge [label="monitors", tooltip="monitors", style="dashed"];
+  hwdb -> top_crp_topology [label="maps", tooltip="maps", style="dashed"];
+  hwdb -> bottom_crp_topology [label="maps", tooltip="maps", style="dashed"];
+  crp_level_meters -> crp_level_meter_bridge [label="protocol: ZMQ/native", tooltip="protocol: ZMQ/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  crp_level_meter_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  utca_crates_mch -> tde_opcua_bridge [label="protocol: native/SNMP/IPMI", tooltip="protocol: native/SNMP/IPMI", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  amc_modules -> tde_opcua_bridge [label="monitors", tooltip="monitors", style="dashed"];
+  febs -> tde_opcua_bridge [label="monitors", tooltip="monitors", style="dashed"];
+  tde_opcua_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  wr_timing_devices -> wr_timing_bridge [label="protocol: WR/SNMP", tooltip="protocol: WR/SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  wr_timing_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  gpsdo_gib_mib_fib -> daq_timing_bridge [label="protocol: SNMP/native", tooltip="protocol: SNMP/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  daq_timing_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  daq_servers_switches -> daq_network_bridge [label="protocol: SNMP/IPMI", tooltip="protocol: SNMP/IPMI", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  daq_network_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  iseg_hv -> hvs_opcua_bridge [label="protocol: OPC-UA/SNMP", tooltip="protocol: OPC-UA/SNMP", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  heinzinger_crio -> hvs_opcua_bridge [label="protocol: cRIO/native", tooltip="protocol: cRIO/native", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  hvs_opcua_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+  cryogenics_environment -> building_bacnet_bridge [label="protocol: BACnet/PLC", tooltip="protocol: BACnet/PLC", color="#40c7f0", fontcolor="#9ee8ff", style="dotted"];
+  building_bacnet_bridge -> opcua_namespace [label="bridge: OPC-UA", tooltip="bridge: OPC-UA", color="#5eb98c", fontcolor="#a7e3c3", style="dashed"];
+}

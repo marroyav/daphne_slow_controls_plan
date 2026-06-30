@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "system": {
+    "key": "fd2_vd_slow_controls",
+    "name": "FD2-VD Slow Controls Topology",
+    "detector": "FD2-VD",
+    "description": "Slow-controls topology seed generated from HWDB interface drafts, consortium slow-controls ICDs, and DAPHNE implementation planning.",
+    "url": "https://github.com/marroyav/daphne_slow_controls_plan"
+  },
+  "sources": {
+    "hwdb_export_project": "https://edms.cern.ch/project/CERN-0000279681",
+    "common_sc_project": "https://edms.cern.ch/project/CERN-0000266175",
+    "pds_hwdb": "https://edms.cern.ch/document/3357086",
+    "top_crp_hwdb": "https://edms.cern.ch/document/3402888",
+    "top_crp_hierarchy": "https://edms.cern.ch/document/3416260",
+    "tde_hwdb": "https://edms.cern.ch/document/3416255",
+    "daq_hwdb": "https://edms.cern.ch/document/3416252",
+    "pds_sc": "https://edms.cern.ch/document/3309688",
+    "bde_sc": "https://edms.cern.ch/document/3362709",
+    "hvs_sc": "https://edms.cern.ch/document/3315615",
+    "tde_sc": "https://edms.cern.ch/document/3297045",
+    "daq_sc": "https://edms.cern.ch/document/3449868",
+    "dps": "https://edms.cern.ch/document/2401090",
+    "hardware_database_repo": "https://github.com/marroyav/hardware-database",
+    "daphne_sc_repo": "https://github.com/marroyav/daphne-sc",
+    "pds_sc_interface_repo": "https://github.com/marroyav/sc_interface"
+  },
+  "nodes": [
+    {
+      "key": "hwdb",
+      "label": "Hardware Database",
+      "category": "database",
+      "scope": "Topology Source",
+      "url": "https://edms.cern.ch/project/CERN-0000279681",
+      "description": "Source of installed identity, hierarchy, cable and fiber maps, geographic names, and channel maps."
+    },
+    {
+      "key": "hwdb_sc_json",
+      "label": "SC topology JSON export",
+      "category": "data",
+      "scope": "Topology Source",
+      "description": "Slow-controls JSON records derived from HWDB exports or APIs."
+    },
+    {
+      "key": "sc_topology_generator",
+      "label": "SC topology generator",
+      "category": "software",
+      "scope": "Topology Source",
+      "url": "https://github.com/marroyav/daphne_slow_controls_plan"
+    },
+    {
+      "key": "fd2_vd_slow_controls",
+      "label": "FD2-VD slow controls",
+      "category": "system",
+      "scope": "Slow Controls Core",
+      "url": "https://edms.cern.ch/project/CERN-0000266175"
+    },
+    {
+      "key": "opcua_namespace",
+      "label": "OPC-UA namespaces",
+      "category": "software",
+      "scope": "Slow Controls Core"
+    },
+    {
+      "key": "ignition_gateway",
+      "label": "Ignition gateway",
+      "category": "hmi",
+      "scope": "Slow Controls Core"
+    },
+    {
+      "key": "operator_hmi",
+      "label": "Operator HMIs and alarms",
+      "category": "hmi",
+      "scope": "Slow Controls Core"
+    },
+    {
+      "key": "historian_status_db",
+      "label": "Historian / status DB",
+      "category": "database",
+      "scope": "Slow Controls Core"
+    },
+    {
+      "key": "daq_status_exports",
+      "label": "DAQ/DQM/offline status exports",
+      "category": "software",
+      "scope": "Slow Controls Core"
+    },
+    {
+      "key": "control_network",
+      "label": "Control network",
+      "category": "network",
+      "scope": "Network and Racks"
+    },
+    {
+      "key": "pdu_snmp_bridge",
+      "label": "PDU SNMP to OPC-UA bridge",
+      "category": "bridge",
+      "scope": "Network and Racks"
+    },
+    {
+      "key": "pdus",
+      "label": "Rack PDUs and outlets",
+      "category": "power",
+      "scope": "Network and Racks"
+    },
+    {
+      "key": "server_bmc_bridge",
+      "label": "IPMI/BMC monitor bridge",
+      "category": "bridge",
+      "scope": "Network and Racks"
+    },
+    {
+      "key": "daq_servers_switches",
+      "label": "DAQ servers and switches",
+      "category": "network",
+      "scope": "DAQ and Timing"
+    },
+    {
+      "key": "pds_daphne_bridge",
+      "label": "DAPHNE ZMQ/protobuf bridge",
+      "category": "bridge",
+      "scope": "PDS",
+      "url": "https://github.com/marroyav/daphne-sc"
+    },
+    {
+      "key": "daphne_board_services",
+      "label": "DAPHNE board services",
+      "category": "electronics",
+      "scope": "PDS",
+      "count": "planning scale: 150 endpoints"
+    },
+    {
+      "key": "pds_modules_channels",
+      "label": "PDS modules and channel map",
+      "category": "detector",
+      "scope": "PDS",
+      "url": "https://edms.cern.ch/document/3357086"
+    },
+    {
+      "key": "pds_power_bridge",
+      "label": "PDS MPV/PoF power bridge",
+      "category": "bridge",
+      "scope": "PDS"
+    },
+    {
+      "key": "pds_mezz_racks",
+      "label": "PDS mezzanine racks / MPV8060",
+      "category": "power",
+      "scope": "PDS",
+      "count": "4 racks; MPV8060 8-channel modules"
+    },
+    {
+      "key": "pof_laser_box",
+      "label": "PoF / laser box",
+      "category": "power",
+      "scope": "PDS"
+    },
+    {
+      "key": "lcm_bridge",
+      "label": "LCM OPC-UA bridge",
+      "category": "bridge",
+      "scope": "PDS"
+    },
+    {
+      "key": "lcm_modules",
+      "label": "LCM modules and fiber chains",
+      "category": "calibration",
+      "scope": "PDS",
+      "count": "planning scale: 18 LCM modules"
+    },
+    {
+      "key": "gizmo_bridge",
+      "label": "GIZMO / impedance bridge",
+      "category": "bridge",
+      "scope": "PDS"
+    },
+    {
+      "key": "gizmo_impedance_monitor",
+      "label": "GIZMO / impedance monitor",
+      "category": "sensor",
+      "scope": "PDS"
+    },
+    {
+      "key": "bde_zmq_bridge",
+      "label": "BDE ZMQ to OPC-UA bridge",
+      "category": "bridge",
+      "scope": "BDE",
+      "url": "https://edms.cern.ch/document/3362709"
+    },
+    {
+      "key": "wib_endpoints",
+      "label": "WIB endpoints",
+      "category": "electronics",
+      "scope": "BDE",
+      "count": "planning scale: 480"
+    },
+    {
+      "key": "ptc_endpoints",
+      "label": "PTC endpoints",
+      "category": "electronics",
+      "scope": "BDE",
+      "count": "planning scale: 80"
+    },
+    {
+      "key": "bde_power_bridge",
+      "label": "BDE power bridge",
+      "category": "bridge",
+      "scope": "BDE"
+    },
+    {
+      "key": "pl506_supplies",
+      "label": "PL506 power supplies",
+      "category": "power",
+      "scope": "BDE"
+    },
+    {
+      "key": "wiec_fans_heaters",
+      "label": "WIEC fans and heaters",
+      "category": "rack",
+      "scope": "BDE",
+      "url": "https://edms.cern.ch/document/3342150"
+    },
+    {
+      "key": "top_crp_topology",
+      "label": "Top CRP topology map",
+      "category": "detector",
+      "scope": "CRP",
+      "count": "80 top CRPs; 160 CRUs; 7680 signal cables",
+      "url": "https://edms.cern.ch/document/3416260"
+    },
+    {
+      "key": "bottom_crp_topology",
+      "label": "Bottom CRP topology map",
+      "category": "detector",
+      "scope": "CRP",
+      "count": "80 bottom CRPs; 160 CRUs",
+      "url": "https://edms.cern.ch/document/3416260"
+    },
+    {
+      "key": "crp_level_meter_bridge",
+      "label": "CRP level-meter bridge",
+      "category": "bridge",
+      "scope": "CRP"
+    },
+    {
+      "key": "crp_level_meters",
+      "label": "CRP level-meter devices",
+      "category": "sensor",
+      "scope": "CRP"
+    },
+    {
+      "key": "tde_opcua_bridge",
+      "label": "TDE OPC-UA bridge",
+      "category": "bridge",
+      "scope": "TDE",
+      "url": "https://edms.cern.ch/document/3297045"
+    },
+    {
+      "key": "utca_crates_mch",
+      "label": "uTCA crates / MCH / WR-MCH",
+      "category": "electronics",
+      "scope": "TDE",
+      "count": "planning scale: 326 crates/MCH units"
+    },
+    {
+      "key": "amc_modules",
+      "label": "AMC modules",
+      "category": "electronics",
+      "scope": "TDE",
+      "count": "planning scale: 3956"
+    },
+    {
+      "key": "febs",
+      "label": "FEBs",
+      "category": "electronics",
+      "scope": "TDE",
+      "count": "planning scale: 4156"
+    },
+    {
+      "key": "wr_timing_bridge",
+      "label": "WR timing monitor bridge",
+      "category": "bridge",
+      "scope": "TDE"
+    },
+    {
+      "key": "wr_timing_devices",
+      "label": "WR switches and fibers",
+      "category": "network",
+      "scope": "TDE",
+      "count": "24 switches; 320 fibers"
+    },
+    {
+      "key": "daq_timing_bridge",
+      "label": "DAQ timing monitor bridge",
+      "category": "bridge",
+      "scope": "DAQ and Timing",
+      "url": "https://edms.cern.ch/document/3449868"
+    },
+    {
+      "key": "gpsdo_gib_mib_fib",
+      "label": "GPS-DO / GIB / MIB / FIB",
+      "category": "network",
+      "scope": "DAQ and Timing",
+      "url": "https://edms.cern.ch/document/3416252"
+    },
+    {
+      "key": "daq_network_bridge",
+      "label": "DAQ network SNMP bridge",
+      "category": "bridge",
+      "scope": "DAQ and Timing"
+    },
+    {
+      "key": "hvs_opcua_bridge",
+      "label": "HVS OPC-UA bridge",
+      "category": "bridge",
+      "scope": "HVS",
+      "url": "https://edms.cern.ch/document/3315615"
+    },
+    {
+      "key": "iseg_hv",
+      "label": "ISEG HV modules/channels",
+      "category": "power",
+      "scope": "HVS",
+      "count": "planning scale: 72 modules / 576 channels"
+    },
+    {
+      "key": "heinzinger_crio",
+      "label": "Heinzinger / cRIO",
+      "category": "power",
+      "scope": "HVS"
+    },
+    {
+      "key": "building_bacnet_bridge",
+      "label": "Building BACnet / PLC bridge",
+      "category": "bridge",
+      "scope": "Facilities and DPS"
+    },
+    {
+      "key": "cryogenics_environment",
+      "label": "Cryogenics and environment",
+      "category": "sensor",
+      "scope": "Facilities and DPS"
+    },
+    {
+      "key": "dps_plc",
+      "label": "DPS PLC interlocks",
+      "category": "safety",
+      "scope": "Facilities and DPS",
+      "url": "https://edms.cern.ch/document/2401090"
+    },
+    {
+      "key": "supply_inhibit_chain",
+      "label": "Supply-side inhibit chain",
+      "category": "safety",
+      "scope": "Facilities and DPS"
+    }
+  ],
+  "relations": [
+    {
+      "source": "fd2_vd_slow_controls",
+      "target": "hwdb",
+      "type": "depends_on",
+      "label": "inventory source",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "hwdb",
+      "target": "hwdb_sc_json",
+      "type": "exports_to",
+      "protocol": "HWDB JSON/API",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "hwdb_sc_json",
+      "target": "sc_topology_generator",
+      "type": "feeds",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "sc_topology_generator",
+      "target": "opcua_namespace",
+      "type": "generates",
+      "label": "namespaces/tags",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "sc_topology_generator",
+      "target": "ignition_gateway",
+      "type": "generates",
+      "label": "tag import",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "sc_topology_generator",
+      "target": "historian_status_db",
+      "type": "generates",
+      "label": "historian policy",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "opcua_namespace",
+      "target": "ignition_gateway",
+      "type": "publishes_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "ignition_gateway",
+      "target": "operator_hmi",
+      "type": "publishes_to",
+      "label": "HMI/alarm/SFC",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "ignition_gateway",
+      "target": "historian_status_db",
+      "type": "publishes_to",
+      "label": "history",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "historian_status_db",
+      "target": "daq_status_exports",
+      "type": "publishes_to",
+      "label": "detector status",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "control_network",
+      "target": "opcua_namespace",
+      "type": "hosts",
+      "tags": ["overview", "network"]
+    },
+    {
+      "source": "pdus",
+      "target": "pdu_snmp_bridge",
+      "type": "uses_protocol",
+      "protocol": "SNMP",
+      "tags": ["overview", "network", "power"]
+    },
+    {
+      "source": "pdu_snmp_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "network", "power"]
+    },
+    {
+      "source": "server_bmc_bridge",
+      "target": "daq_servers_switches",
+      "type": "monitors",
+      "protocol": "IPMI/BMC",
+      "tags": ["network", "control"]
+    },
+    {
+      "source": "server_bmc_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "network", "control"]
+    },
+    {
+      "source": "daphne_board_services",
+      "target": "pds_daphne_bridge",
+      "type": "uses_protocol",
+      "protocol": "ZMQ/protobuf",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "pds_daphne_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "hwdb",
+      "target": "pds_modules_channels",
+      "type": "maps_to",
+      "label": "cable/channel map",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "pds_modules_channels",
+      "target": "daphne_board_services",
+      "type": "connects_to",
+      "label": "warm cable to channel",
+      "tags": ["overview", "network"]
+    },
+    {
+      "source": "pds_mezz_racks",
+      "target": "pds_power_bridge",
+      "type": "uses_protocol",
+      "protocol": "SNMP/native",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "pds_power_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "pof_laser_box",
+      "target": "pds_power_bridge",
+      "type": "controls",
+      "tags": ["control", "power"]
+    },
+    {
+      "source": "lcm_modules",
+      "target": "lcm_bridge",
+      "type": "uses_protocol",
+      "protocol": "native/OPC-UA",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "lcm_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "gizmo_impedance_monitor",
+      "target": "gizmo_bridge",
+      "type": "uses_protocol",
+      "protocol": "native/OPC-UA",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "gizmo_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "wib_endpoints",
+      "target": "bde_zmq_bridge",
+      "type": "uses_protocol",
+      "protocol": "ZMQ/protobuf",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "ptc_endpoints",
+      "target": "bde_zmq_bridge",
+      "type": "uses_protocol",
+      "protocol": "ZMQ/protobuf",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "bde_zmq_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "pl506_supplies",
+      "target": "bde_power_bridge",
+      "type": "uses_protocol",
+      "protocol": "SNMP/native",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "bde_power_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "wiec_fans_heaters",
+      "target": "bde_power_bridge",
+      "type": "monitors",
+      "tags": ["control", "power"]
+    },
+    {
+      "source": "hwdb",
+      "target": "top_crp_topology",
+      "type": "maps_to",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "hwdb",
+      "target": "bottom_crp_topology",
+      "type": "maps_to",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "crp_level_meters",
+      "target": "crp_level_meter_bridge",
+      "type": "uses_protocol",
+      "protocol": "ZMQ/native",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "crp_level_meter_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "utca_crates_mch",
+      "target": "tde_opcua_bridge",
+      "type": "uses_protocol",
+      "protocol": "native/SNMP/IPMI",
+      "tags": ["overview", "control", "network", "power"]
+    },
+    {
+      "source": "amc_modules",
+      "target": "tde_opcua_bridge",
+      "type": "monitors",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "febs",
+      "target": "tde_opcua_bridge",
+      "type": "monitors",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "tde_opcua_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "wr_timing_devices",
+      "target": "wr_timing_bridge",
+      "type": "uses_protocol",
+      "protocol": "WR/SNMP",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "wr_timing_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "gpsdo_gib_mib_fib",
+      "target": "daq_timing_bridge",
+      "type": "uses_protocol",
+      "protocol": "SNMP/native",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "daq_timing_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "daq_servers_switches",
+      "target": "daq_network_bridge",
+      "type": "uses_protocol",
+      "protocol": "SNMP/IPMI",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "daq_network_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "network"]
+    },
+    {
+      "source": "iseg_hv",
+      "target": "hvs_opcua_bridge",
+      "type": "uses_protocol",
+      "protocol": "OPC-UA/SNMP",
+      "tags": ["overview", "control", "power", "protection"]
+    },
+    {
+      "source": "heinzinger_crio",
+      "target": "hvs_opcua_bridge",
+      "type": "uses_protocol",
+      "protocol": "cRIO/native",
+      "tags": ["overview", "control", "power", "protection"]
+    },
+    {
+      "source": "hvs_opcua_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control", "power"]
+    },
+    {
+      "source": "cryogenics_environment",
+      "target": "building_bacnet_bridge",
+      "type": "uses_protocol",
+      "protocol": "BACnet/PLC",
+      "tags": ["overview", "control", "network", "protection"]
+    },
+    {
+      "source": "building_bacnet_bridge",
+      "target": "opcua_namespace",
+      "type": "bridges_to",
+      "protocol": "OPC-UA",
+      "tags": ["overview", "control"]
+    },
+    {
+      "source": "cryogenics_environment",
+      "target": "dps_plc",
+      "type": "protects",
+      "label": "hard inputs",
+      "tags": ["overview", "protection"]
+    },
+    {
+      "source": "dps_plc",
+      "target": "supply_inhibit_chain",
+      "type": "inhibits",
+      "tags": ["overview", "protection", "power"]
+    },
+    {
+      "source": "supply_inhibit_chain",
+      "target": "pds_mezz_racks",
+      "type": "permits",
+      "tags": ["overview", "protection", "power"]
+    },
+    {
+      "source": "supply_inhibit_chain",
+      "target": "pl506_supplies",
+      "type": "permits",
+      "tags": ["overview", "protection", "power"]
+    },
+    {
+      "source": "supply_inhibit_chain",
+      "target": "iseg_hv",
+      "type": "permits",
+      "tags": ["overview", "protection", "power"]
+    },
+    {
+      "source": "pdus",
+      "target": "pds_mezz_racks",
+      "type": "powers",
+      "tags": ["power"]
+    },
+    {
+      "source": "pdus",
+      "target": "utca_crates_mch",
+      "type": "powers",
+      "tags": ["power"]
+    },
+    {
+      "source": "pdus",
+      "target": "daq_servers_switches",
+      "type": "powers",
+      "tags": ["power", "network"]
+    }
+  ]
+}

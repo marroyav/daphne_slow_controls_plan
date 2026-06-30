@@ -1,0 +1,117 @@
+{
+  "generated": "2026-06-30 12:02",
+  "systems": [
+    {
+      "system": {
+        "key": "fd2_vd_slow_controls",
+        "name": "FD2-VD Slow Controls Topology",
+        "detector": "FD2-VD",
+        "description": "Slow-controls topology seed generated from HWDB interface drafts, consortium slow-controls ICDs, and DAPHNE implementation planning.",
+        "url": "https://github.com/marroyav/daphne_slow_controls_plan"
+      },
+      "sources": {
+        "hwdb_export_project": "https://edms.cern.ch/project/CERN-0000279681",
+        "common_sc_project": "https://edms.cern.ch/project/CERN-0000266175",
+        "pds_hwdb": "https://edms.cern.ch/document/3357086",
+        "top_crp_hwdb": "https://edms.cern.ch/document/3402888",
+        "top_crp_hierarchy": "https://edms.cern.ch/document/3416260",
+        "tde_hwdb": "https://edms.cern.ch/document/3416255",
+        "daq_hwdb": "https://edms.cern.ch/document/3416252",
+        "pds_sc": "https://edms.cern.ch/document/3309688",
+        "bde_sc": "https://edms.cern.ch/document/3362709",
+        "hvs_sc": "https://edms.cern.ch/document/3315615",
+        "tde_sc": "https://edms.cern.ch/document/3297045",
+        "daq_sc": "https://edms.cern.ch/document/3449868",
+        "dps": "https://edms.cern.ch/document/2401090",
+        "hardware_database_repo": "https://github.com/marroyav/hardware-database",
+        "daphne_sc_repo": "https://github.com/marroyav/daphne-sc",
+        "pds_sc_interface_repo": "https://github.com/marroyav/sc_interface"
+      },
+      "views": [
+        {
+          "system_key": "fd2_vd_slow_controls",
+          "system_name": "FD2-VD Slow Controls Topology",
+          "view": "overview",
+          "title": "FD2-VD Slow Controls Topology - Overview",
+          "description": "High-level topology view across the HWDB source, SC generator, bridges, Ignition, historian, DAQ, and protection layers.",
+          "svg": "diagrams/fd2_vd_slow_controls_overview.svg",
+          "dot": "dot/fd2_vd_slow_controls_overview.dot",
+          "pdf": "pdf/fd2_vd_slow_controls_overview.pdf",
+          "page": "views/fd2_vd_slow_controls_overview.html",
+          "relation_count": 53,
+          "node_count": 48
+        },
+        {
+          "system_key": "fd2_vd_slow_controls",
+          "system_name": "FD2-VD Slow Controls Topology",
+          "view": "control",
+          "title": "FD2-VD Slow Controls Topology - Control",
+          "description": "Bridge paths, OPC-UA publication, Ignition integration, and command or monitoring surfaces.",
+          "svg": "diagrams/fd2_vd_slow_controls_control.svg",
+          "dot": "dot/fd2_vd_slow_controls_control.dot",
+          "pdf": "pdf/fd2_vd_slow_controls_control.pdf",
+          "page": "views/fd2_vd_slow_controls_control.html",
+          "relation_count": 49,
+          "node_count": 47
+        },
+        {
+          "system_key": "fd2_vd_slow_controls",
+          "system_name": "FD2-VD Slow Controls Topology",
+          "view": "network",
+          "title": "FD2-VD Slow Controls Topology - Network",
+          "description": "ZMQ, SNMP, IPMI/BMC, BACnet, native OPC-UA, PLC, and control-network endpoints.",
+          "svg": "diagrams/fd2_vd_slow_controls_network.svg",
+          "dot": "dot/fd2_vd_slow_controls_network.dot",
+          "pdf": "pdf/fd2_vd_slow_controls_network.pdf",
+          "page": "views/fd2_vd_slow_controls_network.html",
+          "relation_count": 28,
+          "node_count": 39
+        },
+        {
+          "system_key": "fd2_vd_slow_controls",
+          "system_name": "FD2-VD Slow Controls Topology",
+          "view": "power",
+          "title": "FD2-VD Slow Controls Topology - Power",
+          "description": "PDU, supply, permit, and affected-load relationships.",
+          "svg": "diagrams/fd2_vd_slow_controls_power.svg",
+          "dot": "dot/fd2_vd_slow_controls_power.dot",
+          "pdf": "pdf/fd2_vd_slow_controls_power.pdf",
+          "page": "views/fd2_vd_slow_controls_power.html",
+          "relation_count": 19,
+          "node_count": 18
+        },
+        {
+          "system_key": "fd2_vd_slow_controls",
+          "system_name": "FD2-VD Slow Controls Topology",
+          "view": "protection",
+          "title": "FD2-VD Slow Controls Topology - Protection",
+          "description": "DPS PLC inputs, hard inhibits, supply-side permits, and hard-action paths.",
+          "svg": "diagrams/fd2_vd_slow_controls_protection.svg",
+          "dot": "dot/fd2_vd_slow_controls_protection.dot",
+          "pdf": "pdf/fd2_vd_slow_controls_protection.pdf",
+          "page": "views/fd2_vd_slow_controls_protection.html",
+          "relation_count": 9,
+          "node_count": 11
+        },
+        {
+          "system_key": "fd2_vd_slow_controls",
+          "system_name": "FD2-VD Slow Controls Topology",
+          "view": "all",
+          "title": "FD2-VD Slow Controls Topology - All Relations",
+          "description": "Complete rendered graph for every relation in the JSON topology record.",
+          "svg": "diagrams/fd2_vd_slow_controls_all.svg",
+          "dot": "dot/fd2_vd_slow_controls_all.dot",
+          "pdf": "pdf/fd2_vd_slow_controls_all.pdf",
+          "page": "views/fd2_vd_slow_controls_all.html",
+          "relation_count": 59,
+          "node_count": 50
+        }
+      ],
+      "stats": {
+        "nodes": 50,
+        "relations": 59,
+        "sources": 16
+      }
+    }
+  ]
+}

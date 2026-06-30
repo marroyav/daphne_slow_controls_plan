@@ -1,4 +1,6 @@
 .DS_Store
+build/
+__pycache__/
 
 # LaTeX build artifacts
 *.aux
