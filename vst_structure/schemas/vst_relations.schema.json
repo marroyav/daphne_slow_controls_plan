@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dune:fd2-vd:slow-controls:vst:relations",
+  "title": "FD2-VD Slow Controls VST Relations",
+  "type": "object",
+  "required": ["schema_version", "package", "relations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "package": {
+      "$ref": "#/$defs/package"
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "required": ["key", "name", "detector", "official_hwdb_change"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "detector": { "type": "string" },
+        "official_hwdb_change": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "required": ["key", "source", "target", "type", "view_tags", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "contains",
+            "installed_in",
+            "connects_to",
+            "uses_protocol",
+            "bridges_to",
+            "publishes_to",
+            "generates",
+            "maps_to",
+            "configures",
+            "monitors",
+            "controls",
+            "powers",
+            "permits",
+            "inhibits",
+            "trips",
+            "protects",
+            "depends_on",
+            "owned_by"
+          ]
+        },
+        "protocol": { "type": "string" },
+        "cardinality": { "type": "string" },
+        "view_tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["overview", "hierarchy", "network", "control", "power", "protection", "mapping", "publishing"]
+          }
+        },
+        "description": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["proposal", "prototype", "review_needed", "approved_for_vst"]
+        }
+      }
+    }
+  }
+}

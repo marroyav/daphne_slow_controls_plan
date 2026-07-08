@@ -1,0 +1,1198 @@
+{
+  "schema_version": 1,
+  "package": {
+    "key": "fd2_vd_slow_controls_vst",
+    "name": "FD2-VD Slow Controls VST HWDB Request Structures",
+    "detector": "FD2-VD",
+    "official_hwdb_change": false,
+    "notes": "These are requested HWDB-facing structures for review. HWDB developers should map them to official object classes, field names, relation names, and datasheet-derived rules."
+  },
+  "requested_record_classes": [
+    {
+      "key": "vst_test_stand",
+      "name": "VST Test Stand",
+      "category": "system",
+      "purpose": "Top-level container for the vertical slice test structure.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "slice_id",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "proposal",
+          "description": "Stable identifier for the VST package."
+        },
+        {
+          "name": "site",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Lab or integration site."
+        },
+        {
+          "name": "configuration_revision",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "proposal",
+          "description": "Revision of the VST structure package."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_rack",
+          "required_for_vst": true,
+          "description": "The test stand contains one or more racks."
+        },
+        {
+          "type": "maps_to",
+          "target_class": "vst_detector_region",
+          "required_for_vst": true,
+          "description": "The test stand maps status and alarms to detector-region context."
+        }
+      ],
+      "notes": "This class can be represented as a system, project, installation package, or official HWDB grouping object depending on HWDB conventions."
+    },
+    {
+      "key": "vst_detector_region",
+      "name": "VST Detector Region",
+      "category": "location",
+      "purpose": "Common context for PDS/DAPHNE channel mapping, PDU affected loads, GIZMO status, permits, alarms, and readiness summaries.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "region_label",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "Human-readable detector region label."
+        },
+        {
+          "name": "official_region_key",
+          "data_type": "string",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "Official HWDB detector-region key, once assigned."
+        }
+      ],
+      "relations": [
+        {
+          "type": "maps_to",
+          "target_class": "vst_daphne_channel",
+          "required_for_vst": true,
+          "description": "Detector region maps to one or more DAPHNE channel records."
+        },
+        {
+          "type": "maps_to",
+          "target_class": "vst_pdu_outlet",
+          "required_for_vst": true,
+          "description": "Detector region maps to affected power loads through outlet records."
+        },
+        {
+          "type": "permits",
+          "target_class": "vst_permit_source",
+          "required_for_vst": true,
+          "description": "Detector region is constrained by one or more permit sources."
+        }
+      ],
+      "notes": "For production, this should align with the detector-region naming already used by HWDB and DAQ/DQM."
+    },
+    {
+      "key": "vst_rack",
+      "name": "VST Rack",
+      "category": "location",
+      "purpose": "Rack-level location and installation container for server, switch, PDU, sensors, DAPHNE, and GIZMO.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "rack_label",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Rack label used by installation and operations."
+        },
+        {
+          "name": "site_location",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Room, lab, or integration area."
+        },
+        {
+          "name": "recovery_owner",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Owner responsible for rack recovery workflow."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_control_server",
+          "required_for_vst": true,
+          "description": "Rack contains the VST control server."
+        },
+        {
+          "type": "contains",
+          "target_class": "vst_pdu",
+          "required_for_vst": true,
+          "description": "Rack contains the intelligent PDU."
+        },
+        {
+          "type": "contains",
+          "target_class": "vst_network_switch",
+          "required_for_vst": true,
+          "description": "Rack contains the control-network switch."
+        }
+      ],
+      "notes": "The rack record is the natural join point for power, network, and protection views."
+    },
+    {
+      "key": "vst_control_server",
+      "name": "VST Control Server",
+      "category": "component",
+      "purpose": "Server commissioned for bridge services, VST validation tools, and optional local historian/status export.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "hostname",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Server hostname."
+        },
+        {
+          "name": "management_ip",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Control-network IP address."
+        },
+        {
+          "name": "bmc_endpoint",
+          "data_type": "string",
+          "required_for_vst": false,
+          "source": "installation",
+          "description": "BMC/IPMI endpoint if available."
+        },
+        {
+          "name": "os_image",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "OS image or deployment baseline."
+        }
+      ],
+      "relations": [
+        {
+          "type": "installed_in",
+          "target_class": "vst_rack",
+          "required_for_vst": true,
+          "description": "Server rack placement."
+        },
+        {
+          "type": "connects_to",
+          "target_class": "vst_network_port",
+          "required_for_vst": true,
+          "description": "Server network switch port."
+        },
+        {
+          "type": "hosts",
+          "target_class": "vst_opcua_bridge",
+          "required_for_vst": true,
+          "description": "Server hosts one or more bridge services."
+        }
+      ],
+      "notes": "If this is a temporary lab server, HWDB may represent it as a VST-only installed asset rather than detector production hardware."
+    },
+    {
+      "key": "vst_network_switch",
+      "name": "VST Network Switch",
+      "category": "component",
+      "purpose": "Control-network switch for server, DAPHNE, GIZMO, and PDU management paths.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "hostname",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Switch hostname."
+        },
+        {
+          "name": "management_ip",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Switch management IP."
+        },
+        {
+          "name": "vlan_or_network_zone",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Control VLAN or named network zone."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_network_port",
+          "required_for_vst": true,
+          "description": "Switch contains individual port records."
+        },
+        {
+          "type": "installed_in",
+          "target_class": "vst_rack",
+          "required_for_vst": true,
+          "description": "Switch rack placement."
+        }
+      ],
+      "notes": "Port-level records are required so stale data and link faults can be attributed."
+    },
+    {
+      "key": "vst_network_port",
+      "name": "VST Network Port",
+      "category": "connection",
+      "purpose": "Switch-port mapping for server, DAPHNE, GIZMO, PDU, and bridge endpoints.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "port_label",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Physical port label."
+        },
+        {
+          "name": "connected_endpoint_key",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Endpoint connected to the port."
+        },
+        {
+          "name": "acl_profile",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Named ACL/firewall policy profile."
+        }
+      ],
+      "relations": [
+        {
+          "type": "connects_to",
+          "target_class": "vst_control_server",
+          "required_for_vst": false,
+          "description": "Port connects to a server endpoint."
+        },
+        {
+          "type": "connects_to",
+          "target_class": "vst_daphne_endpoint",
+          "required_for_vst": false,
+          "description": "Port connects to a DAPHNE endpoint."
+        },
+        {
+          "type": "connects_to",
+          "target_class": "vst_gizmo_impedance_monitor",
+          "required_for_vst": false,
+          "description": "Port connects to a GIZMO endpoint."
+        },
+        {
+          "type": "connects_to",
+          "target_class": "vst_pdu",
+          "required_for_vst": false,
+          "description": "Port connects to a PDU management endpoint."
+        }
+      ],
+      "notes": "This supports the network view and recovery diagnosis."
+    },
+    {
+      "key": "vst_opcua_bridge",
+      "name": "VST OPC-UA Bridge",
+      "category": "software",
+      "purpose": "Bridge service projecting native device protocols into OPC-UA nodes.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "bridge_name",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Stable bridge service name."
+        },
+        {
+          "name": "native_protocol",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Native protocol consumed by the bridge.",
+          "allowed_values": ["ZMQ/protobuf", "SNMP", "native/OPC-UA", "native/TBD"]
+        },
+        {
+          "name": "namespace_uri",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "OPC-UA namespace URI."
+        },
+        {
+          "name": "command_allowlist_revision",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Revision of command allowlist and authority gate."
+        }
+      ],
+      "relations": [
+        {
+          "type": "hosted_by",
+          "target_class": "vst_control_server",
+          "required_for_vst": true,
+          "description": "Bridge runs on the control server."
+        },
+        {
+          "type": "publishes_to",
+          "target_class": "vst_variable_registry_entry",
+          "required_for_vst": true,
+          "description": "Bridge publishes variables in the registry."
+        }
+      ],
+      "notes": "HWDB may decide that bridge metadata belongs in a deployment inventory rather than component HWDB."
+    },
+    {
+      "key": "vst_pdu",
+      "name": "VST Intelligent PDU",
+      "category": "component",
+      "purpose": "Prototype metered/switched PDU with outlet mapping, sensor inputs, telemetry, and local rack-protection behavior.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "manufacturer",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "PDU manufacturer."
+        },
+        {
+          "name": "model",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "PDU model."
+        },
+        {
+          "name": "electrical_input_profile",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet input category: input plug, nominal input voltage, maximum input current, rated input current, power capacity, phase, and cord length."
+        },
+        {
+          "name": "electrical_output_profile",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet output category: nominal output voltage, output receptacle families, outlet count, outlet ratings, and overload protection."
+        },
+        {
+          "name": "physical_installation_profile",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet physical category: form factor, dimensions, weights, mounting orientation, and rack mounting notes."
+        },
+        {
+          "name": "metering_capabilities",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet metering category: supported scopes and variables such as inlet, branch-breaker, and outlet voltage, current, active power, apparent power, energy, and power factor."
+        },
+        {
+          "name": "power_quality_capabilities",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet power-quality category: supported scopes and variables such as harmonic distortion, distortion power factor, voltage dip/swell, neutral current, current inrush, and crest factor."
+        },
+        {
+          "name": "outlet_switching_capabilities",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet outlet-control category: remote switching, power sequencing, outlet grouping, load shedding, last-known-state behavior, LED indication, and latching-relay behavior."
+        },
+        {
+          "name": "environmental_sensor_capabilities",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet sensor category: supported environmental, dry-contact, and contact-closure sensor families and sensor-port limits."
+        },
+        {
+          "name": "network_management_capabilities",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Datasheet management category: Ethernet interfaces, optional wireless, supported protocols, APIs, logging, and authentication capability categories."
+        },
+        {
+          "name": "local_display_capabilities",
+          "data_type": "json",
+          "required_for_vst": false,
+          "source": "datasheet",
+          "description": "Datasheet local-display category: locally visible electrical readings, alarm fields, and configuration fields."
+        },
+        {
+          "name": "environmental_operating_profile",
+          "data_type": "json",
+          "required_for_vst": false,
+          "source": "datasheet",
+          "description": "Datasheet environmental operating category: operating temperature, humidity, and elevation ranges."
+        },
+        {
+          "name": "conformance_profile",
+          "data_type": "json",
+          "required_for_vst": false,
+          "source": "datasheet",
+          "description": "Datasheet conformance category: regulatory approvals, warranty, and safety certifications."
+        },
+        {
+          "name": "credential_class",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Credential class, not a stored secret."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_pdu_outlet",
+          "required_for_vst": true,
+          "description": "PDU contains outlet records."
+        },
+        {
+          "type": "monitors",
+          "target_class": "vst_pdu_sensor_interface",
+          "required_for_vst": true,
+          "description": "PDU monitors rack-protection sensor inputs."
+        },
+        {
+          "type": "connects_to",
+          "target_class": "vst_network_port",
+          "required_for_vst": true,
+          "description": "PDU management interface connects to a switch port."
+        }
+      ],
+      "notes": "Prototype model in the VST records is Raritan PX4-54A7CR-A0, but the official class should be generic enough for reviewed PDU models."
+    },
+    {
+      "key": "vst_pdu_outlet",
+      "name": "VST PDU Outlet",
+      "category": "connection",
+      "purpose": "Outlet-to-load mapping with protection class and affected detector-region consequence.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "outlet_number",
+          "data_type": "integer",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "PDU outlet number."
+        },
+        {
+          "name": "outlet_class",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Protection behavior class.",
+          "allowed_values": ["protected_utilization", "network_exception", "always_on", "spare"]
+        },
+        {
+          "name": "load_key",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Record key of the load powered by the outlet."
+        },
+        {
+          "name": "recovery_owner",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Owner responsible for recovery after trip or commanded-off state."
+        }
+      ],
+      "relations": [
+        {
+          "type": "powers",
+          "target_class": "vst_control_server",
+          "required_for_vst": false,
+          "description": "Outlet powers a server."
+        },
+        {
+          "type": "powers",
+          "target_class": "vst_network_switch",
+          "required_for_vst": false,
+          "description": "Outlet powers a network switch."
+        },
+        {
+          "type": "powers",
+          "target_class": "vst_daphne_endpoint",
+          "required_for_vst": false,
+          "description": "Outlet powers a DAPHNE endpoint or supply path."
+        },
+        {
+          "type": "powers",
+          "target_class": "vst_gizmo_impedance_monitor",
+          "required_for_vst": false,
+          "description": "Outlet powers a GIZMO endpoint or supply path."
+        },
+        {
+          "type": "maps_to",
+          "target_class": "vst_detector_region",
+          "required_for_vst": true,
+          "description": "Outlet maps to affected detector-region context when applicable."
+        }
+      ],
+      "notes": "The network-switch exception must be explicit if the approved trip mode keeps network recovery powered."
+    },
+    {
+      "key": "vst_pdu_sensor_interface",
+      "name": "VST PDU Sensor Interface",
+      "category": "component",
+      "purpose": "Contact-closure or sensor-input adapter connecting rack sensors to the PDU/protection logic.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "manufacturer",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Sensor interface manufacturer."
+        },
+        {
+          "name": "model",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Sensor interface model."
+        },
+        {
+          "name": "input_count",
+          "data_type": "integer",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Number of sensor/contact inputs."
+        },
+        {
+          "name": "normal_state",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Normal input state convention.",
+          "allowed_values": ["normally_open", "normally_closed", "supervised"]
+        }
+      ],
+      "relations": [
+        {
+          "type": "connects_to",
+          "target_class": "vst_smoke_sensor",
+          "required_for_vst": true,
+          "description": "Sensor interface connects to smoke sensor."
+        },
+        {
+          "type": "protects",
+          "target_class": "vst_eol_device",
+          "required_for_vst": true,
+          "description": "Sensor interface loop is supervised by an EOL device when approved."
+        },
+        {
+          "type": "trips",
+          "target_class": "vst_pdu",
+          "required_for_vst": true,
+          "description": "Sensor input can trigger PDU-local protection logic."
+        }
+      ],
+      "notes": "Prototype model in the VST records is Raritan DX2-PD2C5."
+    },
+    {
+      "key": "vst_smoke_sensor",
+      "name": "VST Smoke Sensor",
+      "category": "component",
+      "purpose": "Rack smoke sensor used in the protection proof test.",
+      "datasheet_rule_status": "pending_safety_review",
+      "fields": [
+        {
+          "name": "manufacturer",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Sensor manufacturer."
+        },
+        {
+          "name": "model",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Sensor model."
+        },
+        {
+          "name": "alarm_contact_type",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "Contact output type used by protection loop.",
+          "allowed_values": ["normally_open", "normally_closed", "supervised", "other"]
+        },
+        {
+          "name": "proof_test_method",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Approved proof-test method."
+        }
+      ],
+      "relations": [
+        {
+          "type": "connects_to",
+          "target_class": "vst_pdu_sensor_interface",
+          "required_for_vst": true,
+          "description": "Smoke sensor connects to the PDU sensor interface."
+        },
+        {
+          "type": "trips",
+          "target_class": "vst_pdu_outlet",
+          "required_for_vst": true,
+          "description": "Smoke alarm trips mapped utilization outlets through local logic."
+        }
+      ],
+      "notes": "Prototype model in the VST records is System Sensor 4WTAR-B. Safety/DPS owners must define approved wiring and action."
+    },
+    {
+      "key": "vst_eol_device",
+      "name": "VST End-Of-Line Device",
+      "category": "component",
+      "purpose": "End-of-line or supervision device for the rack sensor loop.",
+      "datasheet_rule_status": "pending_safety_review",
+      "fields": [
+        {
+          "name": "manufacturer",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "EOL device manufacturer."
+        },
+        {
+          "name": "model",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "datasheet",
+          "description": "EOL device model."
+        },
+        {
+          "name": "supervision_rule",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Approved interpretation of normal, alarm, open, and short states."
+        }
+      ],
+      "relations": [
+        {
+          "type": "protects",
+          "target_class": "vst_pdu_sensor_interface",
+          "required_for_vst": true,
+          "description": "EOL device supervises the sensor input loop."
+        }
+      ],
+      "notes": "Prototype model in the VST records is System Sensor EOLR1."
+    },
+    {
+      "key": "vst_dry_contact_output",
+      "name": "VST Dry Contact Output",
+      "category": "safety",
+      "purpose": "Facility or DPS-facing dry-contact path from rack protection logic.",
+      "datasheet_rule_status": "pending_safety_review",
+      "fields": [
+        {
+          "name": "normal_state",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Normal state convention.",
+          "allowed_values": ["normally_open", "normally_closed"]
+        },
+        {
+          "name": "facility_endpoint",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Facility or DPS input endpoint."
+        },
+        {
+          "name": "proof_test_method",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Approved proof-test method."
+        }
+      ],
+      "relations": [
+        {
+          "type": "protects",
+          "target_class": "vst_permit_source",
+          "required_for_vst": true,
+          "description": "Dry contact feeds a permit, interlock, or facility safety input."
+        }
+      ],
+      "notes": "This record keeps facility/DPS hard-action paths distinct from Ignition-only alarms."
+    },
+    {
+      "key": "vst_daphne_endpoint",
+      "name": "VST DAPHNE Endpoint",
+      "category": "component",
+      "purpose": "DAPHNE board/service endpoint used by the VST.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "board_id",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "DAPHNE board identifier or serial."
+        },
+        {
+          "name": "hostname",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Target hostname."
+        },
+        {
+          "name": "management_ip",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "Target management/control IP."
+        },
+        {
+          "name": "zmq_endpoint",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "ZMQ/protobuf service endpoint."
+        },
+        {
+          "name": "protobuf_schema_version",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "DAPHNE protobuf schema version."
+        },
+        {
+          "name": "opcua_node_prefix",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "OPC-UA node prefix generated for this endpoint."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_daphne_mezzanine",
+          "required_for_vst": true,
+          "description": "DAPHNE endpoint contains or is associated with a DAPHNE mezzanine."
+        },
+        {
+          "type": "connects_to",
+          "target_class": "vst_network_port",
+          "required_for_vst": true,
+          "description": "DAPHNE endpoint connects to a control-network switch port."
+        },
+        {
+          "type": "bridges_to",
+          "target_class": "vst_opcua_bridge",
+          "required_for_vst": true,
+          "description": "DAPHNE endpoint is projected through the DAPHNE OPC-UA bridge."
+        },
+        {
+          "type": "maps_to",
+          "target_class": "vst_detector_region",
+          "required_for_vst": true,
+          "description": "DAPHNE endpoint maps to detector-region context."
+        }
+      ],
+      "notes": "The DAPHNE endpoint is the key record for the shared DAQ/slow-controls authority test."
+    },
+    {
+      "key": "vst_daphne_mezzanine",
+      "name": "VST DAPHNE Mezzanine",
+      "category": "component",
+      "purpose": "DAPHNE mezzanine associated with AFE blocks, rails, and channel mapping.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "mezzanine_id",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "Mezzanine identifier or serial."
+        },
+        {
+          "name": "hardware_revision",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "Hardware revision."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_daphne_afe_block",
+          "required_for_vst": true,
+          "description": "Mezzanine contains AFE block records."
+        }
+      ],
+      "notes": "The VST also uses GIZMO with a similar architecture pattern; HWDB should decide whether to share common Kria/mezzanine structures."
+    },
+    {
+      "key": "vst_daphne_afe_block",
+      "name": "VST DAPHNE AFE Block",
+      "category": "component",
+      "purpose": "Indexable AFE block for bias, rail, status, and channel-group variables.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "afe_index",
+          "data_type": "integer",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "AFE block index, expected 0..4 for the VST DAPHNE endpoint."
+        },
+        {
+          "name": "channel_range",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "DAPHNE channel range associated with this AFE block."
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target_class": "vst_daphne_channel",
+          "required_for_vst": true,
+          "description": "AFE block contains or maps to DAPHNE channel records."
+        }
+      ],
+      "notes": "This class supports indexed variable generation without hand-maintained tag lists."
+    },
+    {
+      "key": "vst_daphne_channel",
+      "name": "VST DAPHNE Channel",
+      "category": "component",
+      "purpose": "DAPHNE channel mapping for trigger counters, PDS module association, and detector-region context.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "channel_index",
+          "data_type": "integer",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "DAPHNE channel index, expected 0..39 for the VST endpoint."
+        },
+        {
+          "name": "connector_label",
+          "data_type": "string",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "Connector label if applicable."
+        },
+        {
+          "name": "pds_module_key",
+          "data_type": "string",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "PDS module or channel map key if available."
+        }
+      ],
+      "relations": [
+        {
+          "type": "maps_to",
+          "target_class": "vst_detector_region",
+          "required_for_vst": true,
+          "description": "Channel maps to detector-region context."
+        }
+      ],
+      "notes": "The VST should use the same channel-mapping rules expected for the production PDS/HWDB interface."
+    },
+    {
+      "key": "vst_gizmo_impedance_monitor",
+      "name": "VST GIZMO Impedance Monitor",
+      "category": "component",
+      "purpose": "GIZMO monitor endpoint using a Kria 260 based architecture. VST channel quantities are limited to current, impedance response, and temperature.",
+      "datasheet_rule_status": "pending_hwdb_review",
+      "fields": [
+        {
+          "name": "device_id",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "hwdb",
+          "description": "GIZMO device identifier or serial."
+        },
+        {
+          "name": "hostname",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "GIZMO target hostname."
+        },
+        {
+          "name": "management_ip",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "installation",
+          "description": "GIZMO management/control IP."
+        },
+        {
+          "name": "native_protocol",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Native protocol selected for the GIZMO bridge."
+        },
+        {
+          "name": "monitored_quantities",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "proposal",
+          "description": "Requested monitored quantity categories: current, impedance response, and temperature."
+        },
+        {
+          "name": "current_channel_count",
+          "data_type": "integer",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "Number of current monitor channels after the GIZMO interface is finalized."
+        },
+        {
+          "name": "impedance_response_channel_count",
+          "data_type": "integer",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "Number of impedance-response monitor channels after the GIZMO interface is finalized."
+        },
+        {
+          "name": "temperature_sensor_count",
+          "data_type": "integer",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "Number of temperature sensors exposed by the GIZMO interface."
+        },
+        {
+          "name": "impedance_response_representation",
+          "data_type": "json",
+          "required_for_vst": false,
+          "source": "hwdb",
+          "description": "Official representation for impedance response, for example scalar impedance or structured magnitude, phase, and frequency."
+        }
+      ],
+      "relations": [
+        {
+          "type": "connects_to",
+          "target_class": "vst_network_port",
+          "required_for_vst": true,
+          "description": "GIZMO endpoint connects to a control-network switch port."
+        },
+        {
+          "type": "bridges_to",
+          "target_class": "vst_opcua_bridge",
+          "required_for_vst": true,
+          "description": "GIZMO endpoint is projected through a bridge or native OPC-UA namespace."
+        },
+        {
+          "type": "maps_to",
+          "target_class": "vst_detector_region",
+          "required_for_vst": true,
+          "description": "GIZMO status maps to detector-region context."
+        }
+      ],
+      "notes": "Open decisions: final owner, exact protocol, channel/sensor counts, impedance-response representation, physical mapping, and alarm thresholds. No GIZMO command surface is requested for the VST."
+    },
+    {
+      "key": "vst_permit_source",
+      "name": "VST Permit Source",
+      "category": "safety",
+      "purpose": "Permit, inhibit, or interlock source used by command gates and protection tests.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "permit_name",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Permit or inhibit name."
+        },
+        {
+          "name": "source_endpoint",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "DPS, facility, emulator, or external endpoint."
+        },
+        {
+          "name": "reset_authority",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Authority allowed to reset or clear the permit/inhibit."
+        },
+        {
+          "name": "proof_test_method",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "dps",
+          "description": "Approved proof-test method."
+        }
+      ],
+      "relations": [
+        {
+          "type": "permits",
+          "target_class": "vst_daphne_endpoint",
+          "required_for_vst": true,
+          "description": "Permit source gates DAPHNE commands or power."
+        },
+        {
+          "type": "permits",
+          "target_class": "vst_gizmo_impedance_monitor",
+          "required_for_vst": false,
+          "description": "Permit source gates GIZMO power or monitor availability where approved."
+        },
+        {
+          "type": "inhibits",
+          "target_class": "vst_pdu_outlet",
+          "required_for_vst": false,
+          "description": "Permit source can inhibit mapped PDU loads where approved."
+        }
+      ],
+      "notes": "This is where the VST separates hard-action candidates from Ignition-only alarms."
+    },
+    {
+      "key": "vst_variable_registry_entry",
+      "name": "VST Variable Registry Entry",
+      "category": "variable",
+      "purpose": "Slow-controls variable metadata used to generate OPC-UA nodes, Ignition tags, alarm classes, historian policy, and detector-status summaries.",
+      "datasheet_rule_status": "not_required",
+      "fields": [
+        {
+          "name": "tag_path",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Generated tag path."
+        },
+        {
+          "name": "units",
+          "data_type": "string",
+          "required_for_vst": false,
+          "source": "slow_controls",
+          "description": "Engineering units."
+        },
+        {
+          "name": "data_type",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Variable data type.",
+          "allowed_values": ["boolean", "integer", "number", "string", "enum", "object"]
+        },
+        {
+          "name": "tag_class",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Variable class.",
+          "allowed_values": ["monitor", "readback", "setpoint", "command", "permit", "interlock_input", "alarm", "summary", "configuration"]
+        },
+        {
+          "name": "source_protocol",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Native source protocol."
+        },
+        {
+          "name": "source_endpoint_key",
+          "data_type": "string",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Source endpoint record key."
+        },
+        {
+          "name": "normal_authority",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Normal command authority.",
+          "allowed_values": ["read_only", "slow_controls", "daq", "dps", "expert", "shared_with_gate"]
+        },
+        {
+          "name": "allowed_states",
+          "data_type": "json",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Detector or VST states in which the variable may be read or written."
+        },
+        {
+          "name": "alarm_class",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Alarm class.",
+          "allowed_values": ["none", "status", "warning", "fault", "interlock", "stale_data"]
+        },
+        {
+          "name": "historian_policy",
+          "data_type": "enum",
+          "required_for_vst": true,
+          "source": "slow_controls",
+          "description": "Historian policy.",
+          "allowed_values": ["none", "state_changes", "periodic", "on_change", "alarm_context"]
+        }
+      ],
+      "relations": [
+        {
+          "type": "describes",
+          "target_class": "vst_daphne_endpoint",
+          "required_for_vst": false,
+          "description": "Variable describes a DAPHNE endpoint or one of its indexed subrecords."
+        },
+        {
+          "type": "describes",
+          "target_class": "vst_pdu",
+          "required_for_vst": false,
+          "description": "Variable describes a PDU, outlet, or protection path."
+        },
+        {
+          "type": "describes",
+          "target_class": "vst_gizmo_impedance_monitor",
+          "required_for_vst": false,
+          "description": "Variable describes a GIZMO endpoint or current, impedance-response, or temperature channel."
+        },
+        {
+          "type": "maps_to",
+          "target_class": "vst_detector_region",
+          "required_for_vst": true,
+          "description": "Variable maps to affected detector-region context when applicable."
+        }
+      ],
+      "notes": "HWDB developers may choose to keep variable semantics outside HWDB and store only links needed for tag generation. This structure shows what slow controls needs."
+    }
+  ]
+}

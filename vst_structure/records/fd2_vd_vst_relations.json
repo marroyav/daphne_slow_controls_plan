@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "package": {
+    "key": "fd2_vd_slow_controls_vst",
+    "name": "FD2-VD Slow Controls Vertical Slice Test Relations",
+    "detector": "FD2-VD",
+    "official_hwdb_change": false,
+    "notes": "Relations are proposed VST review records only. The official HWDB relation names may differ."
+  },
+  "relations": [
+    {
+      "key": "rel_vst_contains_region",
+      "source": "vst_fd2_vd_slice",
+      "target": "vst_detector_region_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["overview", "hierarchy", "mapping"],
+      "description": "The VST contains the detector-region context used for mapping status, power, permits, and alarms.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_vst_contains_rack",
+      "source": "vst_fd2_vd_slice",
+      "target": "vst_rack_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["overview", "hierarchy"],
+      "description": "The VST contains the rack used for the prototype slice.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_rack_contains_server",
+      "source": "vst_rack_01",
+      "target": "vst_control_server_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["overview", "hierarchy"],
+      "description": "The rack contains the VST control server.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_rack_contains_switch",
+      "source": "vst_rack_01",
+      "target": "vst_control_switch_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["overview", "hierarchy", "network"],
+      "description": "The rack contains the control-network switch.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_rack_contains_pdu",
+      "source": "vst_rack_01",
+      "target": "vst_pdu_px4_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["overview", "hierarchy", "power"],
+      "description": "The rack contains the prototype PDU.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_contains_outlets",
+      "source": "vst_pdu_px4_01",
+      "target": "vst_pdu_outlets_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["hierarchy", "power", "protection"],
+      "description": "The PDU contains outlet records used for load and protection mapping.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_uses_contact_closure",
+      "source": "vst_pdu_px4_01",
+      "target": "vst_contact_closure_interface_01",
+      "type": "monitors",
+      "protocol": "contact-closure",
+      "cardinality": "1..n",
+      "view_tags": ["overview", "power", "protection"],
+      "description": "The PDU monitors rack protection inputs through the contact-closure interface.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_smoke_to_contact_closure",
+      "source": "vst_smoke_sensor_01",
+      "target": "vst_contact_closure_interface_01",
+      "type": "connects_to",
+      "protocol": "dry-contact",
+      "cardinality": "1..1",
+      "view_tags": ["protection", "power"],
+      "description": "The smoke sensor connects to the contact-closure input path.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_eol_supervises_smoke_loop",
+      "source": "vst_eol_device_01",
+      "target": "vst_contact_closure_interface_01",
+      "type": "protects",
+      "protocol": "supervised-loop",
+      "cardinality": "1..1",
+      "view_tags": ["protection"],
+      "description": "The end-of-line device supervises the sensor/contact-closure loop, subject to safety review.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_contact_closure_trips_pdu_logic",
+      "source": "vst_contact_closure_interface_01",
+      "target": "vst_pdu_px4_01",
+      "type": "trips",
+      "protocol": "pdu-local-logic",
+      "cardinality": "n..1",
+      "view_tags": ["protection", "power"],
+      "description": "A rack protection input causes the PDU local logic to trip mapped utilization outlets.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_trips_dry_contact",
+      "source": "vst_pdu_px4_01",
+      "target": "vst_facility_dry_contact_01",
+      "type": "trips",
+      "protocol": "dry-contact",
+      "cardinality": "1..1",
+      "view_tags": ["protection"],
+      "description": "The PDU or rack protection path drives a facility/DPS dry contact when the reviewed design requires it.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_pdu_drives_local_alarm",
+      "source": "vst_pdu_px4_01",
+      "target": "vst_rack_local_alarm_01",
+      "type": "trips",
+      "protocol": "local-alarm",
+      "cardinality": "1..1",
+      "view_tags": ["protection"],
+      "description": "The rack protection path drives a local alarm state.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_pdu_powers_server",
+      "source": "vst_pdu_outlets_01",
+      "target": "vst_control_server_01",
+      "type": "powers",
+      "cardinality": "1..1",
+      "view_tags": ["overview", "power"],
+      "description": "A PDU outlet powers the VST control server.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_powers_switch_exception",
+      "source": "vst_pdu_outlets_01",
+      "target": "vst_control_switch_01",
+      "type": "powers",
+      "cardinality": "1..1",
+      "view_tags": ["network", "power", "protection"],
+      "description": "A PDU outlet powers the local network switch and may be marked as the reviewed network-recovery exception.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_pdu_powers_daphne",
+      "source": "vst_pdu_outlets_01",
+      "target": "vst_daphne_01",
+      "type": "powers",
+      "cardinality": "1..1",
+      "view_tags": ["overview", "power", "protection"],
+      "description": "A protected PDU outlet powers the DAPHNE endpoint or its local supply path.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_powers_gizmo",
+      "source": "vst_pdu_outlets_01",
+      "target": "vst_gizmo_01",
+      "type": "powers",
+      "cardinality": "1..1",
+      "view_tags": ["overview", "power", "protection"],
+      "description": "A protected PDU outlet powers the GIZMO endpoint or its local supply path.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_server_connects_to_switch",
+      "source": "vst_control_server_01",
+      "target": "vst_control_switch_01",
+      "type": "connects_to",
+      "protocol": "Ethernet",
+      "cardinality": "1..1",
+      "view_tags": ["network"],
+      "description": "The server connects to the VST control switch.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_daphne_connects_to_switch",
+      "source": "vst_daphne_01",
+      "target": "vst_control_switch_01",
+      "type": "connects_to",
+      "protocol": "Ethernet",
+      "cardinality": "1..1",
+      "view_tags": ["network", "control"],
+      "description": "The DAPHNE target connects to the control switch.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_gizmo_connects_to_switch",
+      "source": "vst_gizmo_01",
+      "target": "vst_control_switch_01",
+      "type": "connects_to",
+      "protocol": "Ethernet",
+      "cardinality": "1..1",
+      "view_tags": ["network", "control"],
+      "description": "The GIZMO target connects to the control switch.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_connects_to_switch",
+      "source": "vst_pdu_px4_01",
+      "target": "vst_control_switch_01",
+      "type": "connects_to",
+      "protocol": "Ethernet",
+      "cardinality": "1..1",
+      "view_tags": ["network", "power"],
+      "description": "The PDU management interface connects to the control switch.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_daphne_contains_kria",
+      "source": "vst_daphne_01",
+      "target": "vst_kria_k26_01",
+      "type": "contains",
+      "cardinality": "1..1",
+      "view_tags": ["hierarchy", "control"],
+      "description": "The DAPHNE endpoint includes the Kria/K26 target.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_daphne_contains_mezz",
+      "source": "vst_daphne_01",
+      "target": "vst_daphne_mezz_01",
+      "type": "contains",
+      "cardinality": "1..1",
+      "view_tags": ["hierarchy", "mapping"],
+      "description": "The DAPHNE endpoint includes the DAPHNE mezzanine.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_mezz_contains_afe_blocks",
+      "source": "vst_daphne_mezz_01",
+      "target": "vst_daphne_afe_blocks_01",
+      "type": "contains",
+      "cardinality": "1..5",
+      "view_tags": ["hierarchy", "mapping"],
+      "description": "The DAPHNE mezzanine contains AFE block records indexed 0..4.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_daphne_contains_channels",
+      "source": "vst_daphne_01",
+      "target": "vst_daphne_channels_01",
+      "type": "contains",
+      "cardinality": "1..40",
+      "view_tags": ["hierarchy", "mapping"],
+      "description": "The DAPHNE endpoint contains channel records indexed 0..39.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_daphne_uses_zmq_endpoint",
+      "source": "vst_daphne_01",
+      "target": "vst_daphne_zmq_endpoint_01",
+      "type": "uses_protocol",
+      "protocol": "ZMQ/protobuf",
+      "cardinality": "1..1",
+      "view_tags": ["control", "network"],
+      "description": "The DAPHNE endpoint exposes a ZMQ/protobuf service used by the bridge and DAQ clients.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_daphne_endpoint_to_bridge",
+      "source": "vst_daphne_zmq_endpoint_01",
+      "target": "vst_daphne_opcua_bridge_01",
+      "type": "bridges_to",
+      "protocol": "ZMQ/protobuf to OPC-UA",
+      "cardinality": "1..1",
+      "view_tags": ["control", "publishing"],
+      "description": "The DAPHNE bridge projects allowlisted DAPHNE status and commands to OPC-UA.",
+      "status": "prototype"
+    },
+    {
+      "key": "rel_gizmo_contains_kria",
+      "source": "vst_gizmo_01",
+      "target": "vst_gizmo_kria_kv260_01",
+      "type": "contains",
+      "cardinality": "1..1",
+      "view_tags": ["hierarchy", "control"],
+      "description": "The GIZMO endpoint includes a Kria 260 target.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_gizmo_contains_impedance_channels",
+      "source": "vst_gizmo_01",
+      "target": "vst_gizmo_impedance_channels_01",
+      "type": "contains",
+      "cardinality": "1..n",
+      "view_tags": ["hierarchy", "mapping"],
+      "description": "The GIZMO endpoint contains current, impedance-response, and temperature monitor channel records; final cardinality is TBD.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_gizmo_to_bridge",
+      "source": "vst_gizmo_01",
+      "target": "vst_gizmo_bridge_01",
+      "type": "bridges_to",
+      "protocol": "native to OPC-UA",
+      "cardinality": "1..1",
+      "view_tags": ["control", "publishing"],
+      "description": "The GIZMO bridge projects current, impedance-response, and temperature monitor status to OPC-UA.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_pdu_to_snmp_bridge",
+      "source": "vst_pdu_px4_01",
+      "target": "vst_pdu_snmp_bridge_01",
+      "type": "bridges_to",
+      "protocol": "SNMP to OPC-UA",
+      "cardinality": "1..1",
+      "view_tags": ["control", "power", "publishing"],
+      "description": "The PDU bridge projects PDU telemetry, outlet state, and sensor status to OPC-UA.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_bridges_publish_to_ignition",
+      "source": "vst_daphne_opcua_bridge_01",
+      "target": "vst_ignition_gateway_stub_01",
+      "type": "publishes_to",
+      "protocol": "OPC-UA",
+      "cardinality": "n..1",
+      "view_tags": ["control", "publishing"],
+      "description": "The DAPHNE bridge publishes OPC-UA nodes consumed by Ignition.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_pdu_bridge_publish_to_ignition",
+      "source": "vst_pdu_snmp_bridge_01",
+      "target": "vst_ignition_gateway_stub_01",
+      "type": "publishes_to",
+      "protocol": "OPC-UA",
+      "cardinality": "n..1",
+      "view_tags": ["control", "power", "publishing"],
+      "description": "The PDU bridge publishes OPC-UA nodes consumed by Ignition.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_gizmo_bridge_publish_to_ignition",
+      "source": "vst_gizmo_bridge_01",
+      "target": "vst_ignition_gateway_stub_01",
+      "type": "publishes_to",
+      "protocol": "OPC-UA",
+      "cardinality": "n..1",
+      "view_tags": ["control", "publishing"],
+      "description": "The GIZMO bridge publishes OPC-UA nodes consumed by Ignition.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_ignition_to_historian",
+      "source": "vst_ignition_gateway_stub_01",
+      "target": "vst_historian_status_stub_01",
+      "type": "publishes_to",
+      "protocol": "historian/status-export",
+      "cardinality": "1..1",
+      "view_tags": ["publishing", "control"],
+      "description": "Ignition or a test exporter writes history and reduced status summaries.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_hwdb_export_generates_bridge_config",
+      "source": "vst_hwdb_staging_export",
+      "target": "vst_daphne_opcua_bridge_01",
+      "type": "configures",
+      "protocol": "json",
+      "cardinality": "1..n",
+      "view_tags": ["mapping", "control"],
+      "description": "The HWDB staging export configures bridge endpoint membership, namespace roots, and tag metadata.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_hwdb_export_maps_region",
+      "source": "vst_hwdb_staging_export",
+      "target": "vst_detector_region_01",
+      "type": "maps_to",
+      "cardinality": "1..n",
+      "view_tags": ["mapping"],
+      "description": "The HWDB staging export maps DAPHNE, GIZMO, PDU loads, permits, and alarms to detector-region context.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_region_maps_to_daphne_channels",
+      "source": "vst_detector_region_01",
+      "target": "vst_daphne_channels_01",
+      "type": "maps_to",
+      "cardinality": "1..n",
+      "view_tags": ["mapping"],
+      "description": "The detector-region context maps to DAPHNE channel records.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_dps_permit_permits_daphne",
+      "source": "vst_dps_permit_emulator_01",
+      "target": "vst_daphne_01",
+      "type": "permits",
+      "cardinality": "1..n",
+      "view_tags": ["control", "protection"],
+      "description": "The permit source controls whether DAPHNE power/configuration commands are allowed.",
+      "status": "proposal"
+    },
+    {
+      "key": "rel_supply_inhibit_inhibits_pdu_loads",
+      "source": "vst_supply_inhibit_emulator_01",
+      "target": "vst_pdu_outlets_01",
+      "type": "inhibits",
+      "cardinality": "1..n",
+      "view_tags": ["protection", "power"],
+      "description": "The hard-action emulator inhibits mapped power loads without relying on Ignition as the actor.",
+      "status": "review_needed"
+    },
+    {
+      "key": "rel_daq_status_controls_authority",
+      "source": "vst_daq_status_emulator_01",
+      "target": "vst_daphne_opcua_bridge_01",
+      "type": "permits",
+      "protocol": "state-authority",
+      "cardinality": "1..n",
+      "view_tags": ["control"],
+      "description": "DAQ state is an input to DAPHNE command authority and write rejection behavior.",
+      "status": "proposal"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+digraph VSTStructure {
+  graph [
+    rankdir=LR,
+    splines=true,
+    overlap=false,
+    bgcolor="white",
+    pad="0.25",
+    nodesep="0.45",
+    ranksep="0.75",
+    label="FD2-VD Slow Controls VST - Hierarchy",
+    labelloc="t",
+    labeljust="l",
+    fontname="Arial",
+    fontsize=22,
+    fontcolor="#111827"
+  ];
+  node [fontname="Arial", fontsize=10, margin="0.12,0.08", style="filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.75, penwidth=1.2, color="#4b5563", fontcolor="#374151"];
+
+  subgraph cluster_VST_Context {
+    label="VST Context";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_fd2_vd_slice" [label="FD2-VD Slow Controls VST", tooltip="Single vertical slice test stand tying rack power/protection, server, network, DAPHNE, DAPHNE mezzanine, GIZMO, and DCS projection together.", shape="box", fillcolor="#e8f1ff", color="#3b6ea8", fontcolor="#111827"];
+    "vst_detector_region_01" [label="VST Detector Region 01", tooltip="Placeholder detector-region context used to connect DAPHNE channels, GIZMO status, PDU loads, permits, alarms, and detector-status summaries.", shape="box", fillcolor="#e8f1ff", color="#3b6ea8", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Control_Network {
+    label="VST Control Network";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_control_switch_01" [label="VST Control Switch 01", tooltip="Control-network switch for VST endpoints.", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_DAPHNE_Endpoint {
+    label="VST DAPHNE Endpoint";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_daphne_01" [label="VST DAPHNE 01", tooltip="DAPHNE board used for the VST.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+    "vst_daphne_afe_blocks_01" [label="VST DAPHNE AFE Blocks", tooltip="DAPHNE AFE block records for variable indexing and channel ownership.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+    "vst_daphne_channels_01" [label="VST DAPHNE Channels", tooltip="DAPHNE channel records for channel mapping, trigger counters, and detector-region context.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+    "vst_kria_k26_01" [label="VST DAPHNE Kria/K26 01", tooltip="Kria/K26 target running the DAPHNE board service and firmware image.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+    "vst_daphne_mezz_01" [label="VST DAPHNE Mezzanine 01", tooltip="DAPHNE mezzanine used by the VST endpoint.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_GIZMO_Impedance_Monitor {
+    label="VST GIZMO Impedance Monitor";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_gizmo_01" [label="VST GIZMO 01", tooltip="GIZMO endpoint for VST current, impedance-response, and temperature monitoring.", shape="ellipse", fillcolor="#fff5cc", color="#c99700", fontcolor="#111827"];
+    "vst_gizmo_kria_kv260_01" [label="VST GIZMO Kria 260 01", tooltip="Kria 260 target used by the GIZMO impedance monitor.", shape="ellipse", fillcolor="#fff5cc", color="#c99700", fontcolor="#111827"];
+    "vst_gizmo_impedance_channels_01" [label="VST GIZMO Monitor Channels", tooltip="Current, impedance-response, and temperature monitor channel records. Final cardinality is pending the GIZMO interface definition.", shape="ellipse", fillcolor="#fff5cc", color="#c99700", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Rack_Power_And_Protection {
+    label="VST Rack Power And Protection";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_pdu_outlets_01" [label="VST PDU Outlets", tooltip="Outlet records mapping PDU outputs to affected VST loads.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_pdu_px4_01" [label="VST PDU PX4 01", tooltip="Prototype 1U metered/switched PDU for VST rack power and sensor inputs. Official HWDB fields must be checked against the approved datasheet.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_rack_01" [label="VST Rack 01", tooltip="Rack containing the VST server, switch, PDU, DAPHNE, GIZMO, and protection sensors.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Server_And_DCS_Services {
+    label="VST Server And DCS Services";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_control_server_01" [label="VST Control Server 01", tooltip="Server commissioned for the VST bridge services and local validation tools.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+  }
+
+  "vst_fd2_vd_slice" -> "vst_detector_region_01" [label="contains", tooltip="The VST contains the detector-region context used for mapping status, power, permits, and alarms.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_fd2_vd_slice" -> "vst_rack_01" [label="contains", tooltip="The VST contains the rack used for the prototype slice.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_rack_01" -> "vst_control_server_01" [label="contains", tooltip="The rack contains the VST control server.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_rack_01" -> "vst_control_switch_01" [label="contains", tooltip="The rack contains the control-network switch.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_rack_01" -> "vst_pdu_px4_01" [label="contains", tooltip="The rack contains the prototype PDU.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_pdu_px4_01" -> "vst_pdu_outlets_01" [label="contains", tooltip="The PDU contains outlet records used for load and protection mapping.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_daphne_01" -> "vst_kria_k26_01" [label="contains", tooltip="The DAPHNE endpoint includes the Kria/K26 target.", color="#555555", fontcolor="#374151", xlabel="1..1"];
+  "vst_daphne_01" -> "vst_daphne_mezz_01" [label="contains", tooltip="The DAPHNE endpoint includes the DAPHNE mezzanine.", color="#555555", fontcolor="#374151", xlabel="1..1"];
+  "vst_daphne_mezz_01" -> "vst_daphne_afe_blocks_01" [label="contains", tooltip="The DAPHNE mezzanine contains AFE block records indexed 0..4.", color="#555555", fontcolor="#374151", xlabel="1..5"];
+  "vst_daphne_01" -> "vst_daphne_channels_01" [label="contains", tooltip="The DAPHNE endpoint contains channel records indexed 0..39.", color="#555555", fontcolor="#374151", xlabel="1..40"];
+  "vst_gizmo_01" -> "vst_gizmo_kria_kv260_01" [label="contains", tooltip="The GIZMO endpoint includes a Kria 260 target.", color="#555555", fontcolor="#374151", xlabel="1..1"];
+  "vst_gizmo_01" -> "vst_gizmo_impedance_channels_01" [label="contains", tooltip="The GIZMO endpoint contains current, impedance-response, and temperature monitor channel records; final cardinality is TBD.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dune:fd2-vd:slow-controls:vst:hwdb-requests",
+  "title": "FD2-VD Slow Controls VST HWDB Request Structures",
+  "type": "object",
+  "required": ["schema_version", "package", "requested_record_classes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "package": {
+      "$ref": "#/$defs/package"
+    },
+    "requested_record_classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/record_class"
+      }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "required": ["key", "name", "detector", "official_hwdb_change"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "detector": { "type": "string" },
+        "official_hwdb_change": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "record_class": {
+      "type": "object",
+      "required": ["key", "name", "category", "purpose", "fields", "relations"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["system", "component", "endpoint", "connection", "variable", "location", "safety", "software"]
+        },
+        "purpose": { "type": "string" },
+        "datasheet_rule_status": {
+          "type": "string",
+          "enum": ["not_required", "pending_hwdb_review", "pending_safety_review"]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation_rule"
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name", "data_type", "required_for_vst", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "data_type": {
+          "type": "string",
+          "enum": ["string", "integer", "number", "boolean", "enum", "uri", "json"]
+        },
+        "required_for_vst": { "type": "boolean" },
+        "source": {
+          "type": "string",
+          "enum": ["hwdb", "datasheet", "installation", "slow_controls", "dps", "daq", "proposal"]
+        },
+        "description": { "type": "string" },
+        "allowed_values": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "relation_rule": {
+      "type": "object",
+      "required": ["type", "target_class", "required_for_vst", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" },
+        "target_class": { "type": "string" },
+        "required_for_vst": { "type": "boolean" },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

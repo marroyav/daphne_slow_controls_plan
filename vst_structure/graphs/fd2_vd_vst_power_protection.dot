@@ -1,0 +1,113 @@
+digraph VSTStructure {
+  graph [
+    rankdir=LR,
+    splines=true,
+    overlap=false,
+    bgcolor="white",
+    pad="0.25",
+    nodesep="0.45",
+    ranksep="0.75",
+    label="FD2-VD Slow Controls VST - Power And Protection",
+    labelloc="t",
+    labeljust="l",
+    fontname="Arial",
+    fontsize=22,
+    fontcolor="#111827"
+  ];
+  node [fontname="Arial", fontsize=10, margin="0.12,0.08", style="filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.75, penwidth=1.2, color="#4b5563", fontcolor="#374151"];
+
+  subgraph cluster_VST_Control_Network {
+    label="VST Control Network";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_control_switch_01" [label="VST Control Switch 01", tooltip="Control-network switch for VST endpoints.", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_DAPHNE_Endpoint {
+    label="VST DAPHNE Endpoint";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_daphne_01" [label="VST DAPHNE 01", tooltip="DAPHNE board used for the VST.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_DAQ_And_DPS_Context {
+    label="VST DAQ And DPS Context";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_dps_permit_emulator_01" [label="VST DPS Permit Emulator 01", tooltip="Emulated DPS permit source for VST interlock and command-blocking tests.", shape="box", fillcolor="#e9edf2", color="#5b6675", fontcolor="#111827"];
+    "vst_supply_inhibit_emulator_01" [label="VST Supply Inhibit Emulator 01", tooltip="Emulated supply-side inhibit path used to test separation between Ignition alarms and hard-action paths.", shape="box", fillcolor="#e9edf2", color="#5b6675", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_GIZMO_Impedance_Monitor {
+    label="VST GIZMO Impedance Monitor";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_gizmo_01" [label="VST GIZMO 01", tooltip="GIZMO endpoint for VST current, impedance-response, and temperature monitoring.", shape="ellipse", fillcolor="#fff5cc", color="#c99700", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Rack_Power_And_Protection {
+    label="VST Rack Power And Protection";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_contact_closure_interface_01" [label="VST Contact Closure Interface 01", tooltip="Prototype contact-closure interface between rack sensors and the PDU sensor path.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_eol_device_01" [label="VST EOL Device 01", tooltip="Prototype end-of-line device for supervision of the smoke/contact-closure path.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_facility_dry_contact_01" [label="VST Facility Dry Contact 01", tooltip="Dry-contact output from rack protection to a facility or DPS input.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_pdu_outlets_01" [label="VST PDU Outlets", tooltip="Outlet records mapping PDU outputs to affected VST loads.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_pdu_px4_01" [label="VST PDU PX4 01", tooltip="Prototype 1U metered/switched PDU for VST rack power and sensor inputs. Official HWDB fields must be checked against the approved datasheet.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_rack_01" [label="VST Rack 01", tooltip="Rack containing the VST server, switch, PDU, DAPHNE, GIZMO, and protection sensors.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_rack_local_alarm_01" [label="VST Rack Local Alarm 01", tooltip="Local audible/visible rack alarm state for rack protection tests.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+    "vst_smoke_sensor_01" [label="VST Smoke Sensor 01", tooltip="Prototype smoke sensor for the rack protection slice.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Server_And_DCS_Services {
+    label="VST Server And DCS Services";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_control_server_01" [label="VST Control Server 01", tooltip="Server commissioned for the VST bridge services and local validation tools.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+    "vst_ignition_gateway_stub_01" [label="VST Ignition Gateway Stub", tooltip="Ignition gateway or emulator used to validate tag import, alarms, trends, and operator workflow.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+    "vst_pdu_snmp_bridge_01" [label="VST PDU SNMP Bridge", tooltip="SNMP to OPC-UA bridge for PDU telemetry, outlet state, sensor state, and local protection status.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+  }
+
+  "vst_rack_01" -> "vst_pdu_px4_01" [label="contains", tooltip="The rack contains the prototype PDU.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_pdu_px4_01" -> "vst_pdu_outlets_01" [label="contains", tooltip="The PDU contains outlet records used for load and protection mapping.", color="#555555", fontcolor="#374151", xlabel="1..n"];
+  "vst_pdu_px4_01" -> "vst_contact_closure_interface_01" [label="monitors\\ncontact-closure", tooltip="The PDU monitors rack protection inputs through the contact-closure interface.", color="#2f80a8", fontcolor="#374151", xlabel="1..n"];
+  "vst_smoke_sensor_01" -> "vst_contact_closure_interface_01" [label="connects to\\ndry-contact", tooltip="The smoke sensor connects to the contact-closure input path.", color="#7b61ff", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_eol_device_01" -> "vst_contact_closure_interface_01" [label="protects\\nsupervised-loop", tooltip="The end-of-line device supervises the sensor/contact-closure loop, subject to safety review.", color="#b34b60", fontcolor="#374151", xlabel="1..1", penwidth="1.8"];
+  "vst_contact_closure_interface_01" -> "vst_pdu_px4_01" [label="trips\\npdu-local-logic", tooltip="A rack protection input causes the PDU local logic to trip mapped utilization outlets.", color="#b34b60", fontcolor="#374151", xlabel="n..1", penwidth="1.8"];
+  "vst_pdu_px4_01" -> "vst_facility_dry_contact_01" [label="trips\\ndry-contact", tooltip="The PDU or rack protection path drives a facility/DPS dry contact when the reviewed design requires it.", color="#b34b60", fontcolor="#374151", xlabel="1..1", penwidth="1.8"];
+  "vst_pdu_px4_01" -> "vst_rack_local_alarm_01" [label="trips\\nlocal-alarm", tooltip="The rack protection path drives a local alarm state.", color="#b34b60", fontcolor="#374151", xlabel="1..1", penwidth="1.8"];
+  "vst_pdu_outlets_01" -> "vst_control_server_01" [label="powers", tooltip="A PDU outlet powers the VST control server.", color="#cf6747", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_outlets_01" -> "vst_control_switch_01" [label="powers", tooltip="A PDU outlet powers the local network switch and may be marked as the reviewed network-recovery exception.", color="#cf6747", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_outlets_01" -> "vst_daphne_01" [label="powers", tooltip="A protected PDU outlet powers the DAPHNE endpoint or its local supply path.", color="#cf6747", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_outlets_01" -> "vst_gizmo_01" [label="powers", tooltip="A protected PDU outlet powers the GIZMO endpoint or its local supply path.", color="#cf6747", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_px4_01" -> "vst_control_switch_01" [label="connects to\\nEthernet", tooltip="The PDU management interface connects to the control switch.", color="#7b61ff", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_px4_01" -> "vst_pdu_snmp_bridge_01" [label="bridges to\\nSNMP to OPC-UA", tooltip="The PDU bridge projects PDU telemetry, outlet state, and sensor status to OPC-UA.", color="#11875d", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_snmp_bridge_01" -> "vst_ignition_gateway_stub_01" [label="publishes to\\nOPC-UA", tooltip="The PDU bridge publishes OPC-UA nodes consumed by Ignition.", color="#11875d", fontcolor="#374151", xlabel="n..1", style="dashed"];
+  "vst_dps_permit_emulator_01" -> "vst_daphne_01" [label="permits", tooltip="The permit source controls whether DAPHNE power/configuration commands are allowed.", color="#b34b60", fontcolor="#374151", xlabel="1..n"];
+  "vst_supply_inhibit_emulator_01" -> "vst_pdu_outlets_01" [label="inhibits", tooltip="The hard-action emulator inhibits mapped power loads without relying on Ignition as the actor.", color="#b34b60", fontcolor="#374151", xlabel="1..n", penwidth="1.8"];
+}

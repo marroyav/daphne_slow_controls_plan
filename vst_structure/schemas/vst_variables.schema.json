@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dune:fd2-vd:slow-controls:vst:variables",
+  "title": "FD2-VD Slow Controls VST Variable Registry",
+  "type": "object",
+  "required": ["schema_version", "package", "variable_groups"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "package": {
+      "$ref": "#/$defs/package"
+    },
+    "variable_groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/variable_group"
+      }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "required": ["key", "name", "detector", "official_hwdb_change"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "detector": { "type": "string" },
+        "official_hwdb_change": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "variable_group": {
+      "type": "object",
+      "required": ["key", "system_key", "name", "description", "variables"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "system_key": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variable"
+          }
+        }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "required": [
+        "key",
+        "name",
+        "tag_path",
+        "description",
+        "data_type",
+        "tag_class",
+        "source",
+        "authority",
+        "polling",
+        "history",
+        "alarm",
+        "hwdb_links"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "tag_path": { "type": "string" },
+        "description": { "type": "string" },
+        "units": { "type": "string" },
+        "data_type": {
+          "type": "string",
+          "enum": ["boolean", "integer", "number", "string", "enum", "object"]
+        },
+        "index_set": { "type": "string" },
+        "tag_class": {
+          "type": "string",
+          "enum": ["monitor", "readback", "setpoint", "command", "permit", "interlock_input", "alarm", "summary", "configuration"]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "polling": {
+          "$ref": "#/$defs/polling"
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "alarm": {
+          "$ref": "#/$defs/alarm"
+        },
+        "hwdb_links": {
+          "$ref": "#/$defs/hwdb_links"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["protocol", "endpoint_key"],
+      "additionalProperties": false,
+      "properties": {
+        "protocol": { "type": "string" },
+        "endpoint_key": { "type": "string" },
+        "command_or_register": { "type": "string" },
+        "native_path": { "type": "string" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": ["normal_authority", "allowed_states", "reset_authority"],
+      "additionalProperties": false,
+      "properties": {
+        "normal_authority": {
+          "type": "string",
+          "enum": ["read_only", "slow_controls", "daq", "dps", "expert", "shared_with_gate"]
+        },
+        "allowed_states": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "overtake_condition": { "type": "string" },
+        "return_condition": { "type": "string" },
+        "reset_authority": { "type": "string" },
+        "audit_required": { "type": "boolean" }
+      }
+    },
+    "polling": {
+      "type": "object",
+      "required": ["class", "stale_after_s", "quality_required"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "type": "string",
+          "enum": ["fast", "normal", "slow", "on_change", "command_response", "manual"]
+        },
+        "period_s": { "type": "number" },
+        "stale_after_s": { "type": "number" },
+        "quality_required": { "type": "boolean" }
+      }
+    },
+    "history": {
+      "type": "object",
+      "required": ["policy", "deadband"],
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "type": "string",
+          "enum": ["none", "state_changes", "periodic", "on_change", "alarm_context"]
+        },
+        "deadband": { "type": "string" }
+      }
+    },
+    "alarm": {
+      "type": "object",
+      "required": ["class", "severity", "owner"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "type": "string",
+          "enum": ["none", "status", "warning", "fault", "interlock", "stale_data"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["none", "info", "warning", "major", "critical"]
+        },
+        "owner": { "type": "string" },
+        "threshold_source": { "type": "string" },
+        "response": { "type": "string" }
+      }
+    },
+    "hwdb_links": {
+      "type": "object",
+      "required": ["required", "candidate_record_keys"],
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "boolean" },
+        "candidate_record_keys": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "detector_region_key": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

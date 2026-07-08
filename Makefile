@@ -8,7 +8,7 @@ TOPOLOGY_INPUT_DIR := topology/systems
 TOPOLOGY_OUTPUT_DIR := build/slow_controls_topology
 TOPOLOGY_SITE_DIR := docs
 
-.PHONY: all clean report topology topology-site
+.PHONY: all clean report topology topology-site vst-structure-graphs
 
 all: $(PDF)
 
@@ -19,6 +19,9 @@ topology:
 
 topology-site:
 	python3 tools/sc_topology.py publish --input-dir $(TOPOLOGY_INPUT_DIR) --output-dir $(TOPOLOGY_SITE_DIR)
+
+vst-structure-graphs:
+	python3 tools/vst_structure_graphs.py
 
 $(PDF): $(TEX)
 	$(LATEXMK) $(LATEXMK_FLAGS) $(TEX)

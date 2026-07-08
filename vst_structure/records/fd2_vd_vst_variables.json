@@ -1,0 +1,1678 @@
+{
+  "schema_version": 1,
+  "package": {
+    "key": "fd2_vd_slow_controls_vst",
+    "name": "FD2-VD Slow Controls Vertical Slice Test Variable Registry",
+    "detector": "FD2-VD",
+    "official_hwdb_change": false,
+    "notes": "Variables are proposed VST registry entries only. HWDB developers should decide which fields belong in official HWDB records and which remain slow-controls configuration."
+  },
+  "variable_groups": [
+    {
+      "key": "vst_bridge_health_variables",
+      "system_key": "vst_server_and_services",
+      "name": "VST Bridge And Namespace Health",
+      "description": "Common service variables needed by every bridge in the VST.",
+      "variables": [
+        {
+          "key": "vst_daphne_bridge_heartbeat",
+          "name": "DAPHNE bridge heartbeat",
+          "tag_path": "FD2VD/VST/Bridge/DAPHNE/Heartbeat",
+          "description": "Heartbeat for the DAPHNE ZMQ/protobuf to OPC-UA bridge.",
+          "data_type": "boolean",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "OPC-UA",
+            "endpoint_key": "vst_daphne_opcua_bridge_01",
+            "native_path": "Bridge/Heartbeat"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "stale_data",
+            "severity": "major",
+            "owner": "Slow Controls",
+            "threshold_source": "VST variable registry",
+            "response": "Mark DAPHNE tags stale and block readiness summary if heartbeat is stale."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_opcua_bridge_01"],
+            "notes": "Bridge identity and ownership should come from HWDB or official deployment inventory."
+          }
+        },
+        {
+          "key": "vst_namespace_version",
+          "name": "OPC-UA namespace version",
+          "tag_path": "FD2VD/VST/Namespace/Version",
+          "description": "Published namespace/schema version used by Ignition and node-dump tests.",
+          "data_type": "string",
+          "tag_class": "configuration",
+          "source": {
+            "protocol": "OPC-UA",
+            "endpoint_key": "vst_daphne_opcua_bridge_01",
+            "native_path": "Namespace/Version"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "slow",
+            "period_s": 60,
+            "stale_after_s": 300,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "status",
+            "severity": "info",
+            "owner": "Slow Controls",
+            "threshold_source": "VST release manifest",
+            "response": "Compare against expected release during commissioning."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_opcua_bridge_01", "vst_hwdb_staging_export"],
+            "notes": "Used to catch mismatches between generated records and running bridge."
+          }
+        },
+        {
+          "key": "vst_hwdb_export_checksum",
+          "name": "HWDB staging export checksum",
+          "tag_path": "FD2VD/VST/HWDB/ExportChecksum",
+          "description": "Checksum of the VST structure export consumed by the bridge generator.",
+          "data_type": "string",
+          "tag_class": "configuration",
+          "source": {
+            "protocol": "generated-config",
+            "endpoint_key": "vst_hwdb_staging_export",
+            "native_path": "export.checksum"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY"],
+            "reset_authority": "HWDB",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "slow",
+            "period_s": 300,
+            "stale_after_s": 900,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "HWDB + Slow Controls",
+            "threshold_source": "Expected VST release manifest",
+            "response": "Investigate generated tag/config mismatch before running VST acceptance tests."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_hwdb_staging_export"],
+            "notes": "This is a review-package checksum until official HWDB export tooling exists."
+          }
+        },
+        {
+          "key": "vst_ignition_active_alarm_count",
+          "name": "Ignition active alarm count",
+          "tag_path": "FD2VD/VST/Ignition/ActiveAlarmCount",
+          "description": "Total active VST alarm count as seen by Ignition or the Ignition emulator.",
+          "data_type": "integer",
+          "tag_class": "summary",
+          "source": {
+            "protocol": "Ignition",
+            "endpoint_key": "vst_ignition_gateway_stub_01",
+            "native_path": "Alarms/ActiveCount"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "Slow Controls",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "integer-change"
+          },
+          "alarm": {
+            "class": "none",
+            "severity": "none",
+            "owner": "Slow Controls",
+            "threshold_source": "none",
+            "response": "Summary only."
+          },
+          "hwdb_links": {
+            "required": false,
+            "candidate_record_keys": ["vst_ignition_gateway_stub_01"],
+            "notes": "This is an operations summary, not hardware identity."
+          }
+        }
+      ]
+    },
+    {
+      "key": "vst_server_network_variables",
+      "system_key": "vst_network",
+      "name": "VST Server And Network Variables",
+      "description": "Server, switch, and network reachability variables used to distinguish hardware, bridge, and network faults.",
+      "variables": [
+        {
+          "key": "vst_control_server_reachable",
+          "name": "Control server reachable",
+          "tag_path": "FD2VD/VST/Server/001/Reachable",
+          "description": "Reachability check for the VST control server.",
+          "data_type": "boolean",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "IPMI/BMC or host-agent",
+            "endpoint_key": "vst_control_server_01",
+            "native_path": "Host/Reachable"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "Slow Controls",
+            "threshold_source": "VST variable registry",
+            "response": "Mark bridge services suspect and stop VST acceptance run."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_control_server_01"],
+            "notes": "Server identity should be official if the VST hardware remains installed."
+          }
+        },
+        {
+          "key": "vst_control_switch_port_link",
+          "name": "Control switch port link",
+          "tag_path": "FD2VD/VST/Network/Switch001/Port/{port}/LinkUp",
+          "description": "Link state for each VST switch port connected to server, DAPHNE, GIZMO, or PDU.",
+          "data_type": "boolean",
+          "index_set": "server,daphne,gizmo,pdu",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_control_switch_01",
+            "native_path": "ifOperStatus"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "Slow Controls + Network",
+            "threshold_source": "VST port map",
+            "response": "Identify whether DAPHNE, GIZMO, PDU, or server loss is a network fault."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_control_network_ports", "vst_control_switch_01"],
+            "notes": "Port mapping should be first-class because it drives fault diagnosis."
+          }
+        },
+        {
+          "key": "vst_pdu_network_reachable",
+          "name": "PDU network reachable",
+          "tag_path": "FD2VD/VST/PDU/001/NetworkReachable",
+          "description": "Reachability of the PDU management interface.",
+          "data_type": "boolean",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "agent.reachable"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "stale_data",
+            "severity": "major",
+            "owner": "Slow Controls",
+            "threshold_source": "VST variable registry",
+            "response": "Keep local protection active; distinguish network loss from rack trip."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01", "vst_control_network_ports"],
+            "notes": "Needed for rack-protection acceptance tests."
+          }
+        }
+      ]
+    },
+    {
+      "key": "vst_pdu_protection_variables",
+      "system_key": "vst_rack_power_protection",
+      "name": "VST PDU And Rack Protection Variables",
+      "description": "PDU telemetry, outlet state, rack sensor state, local trip state, dry contact, and local alarm variables.",
+      "variables": [
+        {
+          "key": "vst_pdu_inlet_voltage_v",
+          "name": "PDU inlet voltage",
+          "tag_path": "FD2VD/VST/PDU/001/Inlet/Voltage",
+          "description": "PDU inlet voltage readback.",
+          "units": "V",
+          "data_type": "number",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.inlet.voltage"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "datasheet-or-ops-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "Reviewed PDU datasheet and operations limits",
+            "response": "Alarm voltage outside approved operating range."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01"],
+            "notes": "Electrical limits must come from approved datasheet review."
+          }
+        },
+        {
+          "key": "vst_pdu_inlet_current_a",
+          "name": "PDU inlet current",
+          "tag_path": "FD2VD/VST/PDU/001/Inlet/Current",
+          "description": "PDU inlet current readback.",
+          "units": "A",
+          "data_type": "number",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.inlet.current"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "datasheet-or-ops-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "Reviewed PDU datasheet and operations limits",
+            "response": "Alarm current outside approved operating range."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01"],
+            "notes": "Electrical limits must come from approved datasheet review."
+          }
+        },
+        {
+          "key": "vst_pdu_inlet_metering_metrics",
+          "name": "PDU inlet metering metrics",
+          "tag_path": "FD2VD/VST/PDU/001/Inlet/{metric}",
+          "description": "Datasheet-supported inlet metering category. Final metric values and units are filled after HWDB datasheet review.",
+          "data_type": "number",
+          "index_set": "metric=voltage_v,current_a,active_power_kw,apparent_power_kva,energy_kwh,power_factor",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.inlet.{metric}"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "datasheet-or-ops-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "Reviewed PDU datasheet and operations limits",
+            "response": "Alarm inlet metric outside approved operating range."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01"],
+            "notes": "Requested as a category; final metric availability and units come from the HWDB datasheet mapping."
+          }
+        },
+        {
+          "key": "vst_pdu_branch_breaker_metering_metrics",
+          "name": "PDU branch breaker metering metrics",
+          "tag_path": "FD2VD/VST/PDU/001/Branch/{branch}/{metric}",
+          "description": "Datasheet-supported branch-breaker metering category. Final branch count, metric values, and units are filled after HWDB datasheet review.",
+          "data_type": "number",
+          "index_set": "branch=TBD; metric=voltage_v,current_a,active_power_kw,apparent_power_kva,energy_kwh,power_factor",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.branch[{branch}].{metric}"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "datasheet-or-ops-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "Reviewed PDU datasheet and operations limits",
+            "response": "Alarm branch metric outside approved operating range."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01"],
+            "notes": "Requested as a category; final branch cardinality comes from the HWDB datasheet mapping."
+          }
+        },
+        {
+          "key": "vst_pdu_outlet_metering_metrics",
+          "name": "PDU outlet metering metrics",
+          "tag_path": "FD2VD/VST/PDU/001/Outlet/{outlet}/{metric}",
+          "description": "Datasheet-supported per-outlet metering category. Final outlet count, metric values, and units are filled after HWDB datasheet review.",
+          "data_type": "number",
+          "index_set": "outlet=TBD; metric=voltage_v,current_a,active_power_kw,apparent_power_kva,energy_kwh,power_factor",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.outlet[{outlet}].{metric}"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "datasheet-or-ops-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "Reviewed PDU datasheet and operations limits",
+            "response": "Alarm outlet metric outside approved operating range and resolve affected load."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01", "vst_pdu_outlets_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Requested as a category; final outlet cardinality and load mapping come from HWDB review."
+          }
+        },
+        {
+          "key": "vst_pdu_power_quality_metrics",
+          "name": "PDU power quality metrics",
+          "tag_path": "FD2VD/VST/PDU/001/PowerQuality/{scope}/{metric}",
+          "description": "Datasheet-supported power-quality category. Final scope availability, metric values, and units are filled after HWDB datasheet review.",
+          "data_type": "number",
+          "index_set": "scope=inlet,branch,outlet; metric=voltage_thd,current_thd,distortion_power_factor,voltage_dip,voltage_swell,neutral_current,current_inrush,crest_factor",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.power_quality[{scope}].{metric}"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "slow",
+            "period_s": 10,
+            "stale_after_s": 60,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "datasheet-or-ops-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "Reviewed PDU datasheet and operations limits",
+            "response": "Alarm power-quality metric outside approved range and include PDU state in readiness summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01"],
+            "notes": "Requested as a category; HWDB should normalize metric names to the official PDU datasheet rules."
+          }
+        },
+        {
+          "key": "vst_pdu_outlet_state",
+          "name": "PDU outlet state",
+          "tag_path": "FD2VD/VST/PDU/001/Outlet/{outlet}/State",
+          "description": "Per-outlet on/off state.",
+          "data_type": "enum",
+          "index_set": "outlet=TBD",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "pdu.outlet.state"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 2,
+            "stale_after_s": 15,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "status",
+            "severity": "warning",
+            "owner": "Slow Controls",
+            "threshold_source": "VST outlet map",
+            "response": "Resolve outlet state to affected load and detector-region summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_outlets_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Outlet-to-load map is required for meaningful alarms."
+          }
+        },
+        {
+          "key": "vst_pdu_outlet_switch_command",
+          "name": "PDU outlet switch command",
+          "tag_path": "FD2VD/VST/PDU/001/Outlet/{outlet}/Command",
+          "description": "Audited command to switch a PDU outlet, where allowed.",
+          "data_type": "enum",
+          "index_set": "outlet=TBD",
+          "tag_class": "command",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_snmp_bridge_01",
+            "native_path": "pdu.outlet.command"
+          },
+          "authority": {
+            "normal_authority": "slow_controls",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE"],
+            "overtake_condition": "DPS or local protection may force power removal independent of this command.",
+            "return_condition": "Local trip reset and permit restored.",
+            "reset_authority": "Slow Controls + DPS/Safety as applicable",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "command_response",
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "none",
+            "severity": "none",
+            "owner": "Slow Controls",
+            "threshold_source": "none",
+            "response": "Command result is audited and reflected by outlet state."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_outlets_01", "vst_dps_permit_emulator_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Command exposure must honor outlet class, affected load, and permit state."
+          }
+        },
+        {
+          "key": "vst_rack_smoke_alarm",
+          "name": "Rack smoke alarm",
+          "tag_path": "FD2VD/VST/Rack/001/Protection/SmokeAlarm",
+          "description": "Smoke alarm state from the rack sensor path.",
+          "data_type": "boolean",
+          "tag_class": "interlock_input",
+          "source": {
+            "protocol": "PDU contact closure via SNMP",
+            "endpoint_key": "vst_contact_closure_interface_01",
+            "native_path": "sensor.smoke.alarm"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DPS/Safety procedure",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "fast",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "interlock",
+            "severity": "critical",
+            "owner": "DPS/Safety + Slow Controls",
+            "threshold_source": "Reviewed rack-protection procedure",
+            "response": "Trip mapped utilization outlets and record facility/DPS dry-contact behavior."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_smoke_sensor_01", "vst_contact_closure_interface_01", "vst_pdu_outlets_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Safety review decides final action and reset path."
+          }
+        },
+        {
+          "key": "vst_rack_sensor_loop_health",
+          "name": "Rack sensor loop health",
+          "tag_path": "FD2VD/VST/Rack/001/Protection/SensorLoopHealth",
+          "description": "Health/supervision state for the smoke/contact-closure path.",
+          "data_type": "enum",
+          "tag_class": "interlock_input",
+          "source": {
+            "protocol": "PDU contact closure via SNMP",
+            "endpoint_key": "vst_contact_closure_interface_01",
+            "native_path": "sensor.loop.health"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DPS/Safety procedure",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "fast",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "interlock",
+            "severity": "critical",
+            "owner": "DPS/Safety + Slow Controls",
+            "threshold_source": "Reviewed sensor-loop wiring and EOL rule",
+            "response": "Treat disconnected or failed sensor loop according to approved fail-safe behavior."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_smoke_sensor_01", "vst_eol_device_01", "vst_contact_closure_interface_01"],
+            "notes": "EOL and normal-open/normal-closed semantics must be set by datasheet and safety review."
+          }
+        },
+        {
+          "key": "vst_pdu_local_trip_latched",
+          "name": "PDU local trip latched",
+          "tag_path": "FD2VD/VST/PDU/001/Protection/TripLatched",
+          "description": "Latched local protection trip state.",
+          "data_type": "boolean",
+          "tag_class": "interlock_input",
+          "source": {
+            "protocol": "SNMP",
+            "endpoint_key": "vst_pdu_px4_01",
+            "native_path": "protection.trip.latched"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DPS/Safety + Slow Controls",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "fast",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "interlock",
+            "severity": "critical",
+            "owner": "DPS/Safety + Slow Controls",
+            "threshold_source": "Reviewed rack-protection procedure",
+            "response": "Expose trip reason, affected outlets, dry-contact state, and recovery owner."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_pdu_px4_01", "vst_pdu_outlets_01", "vst_facility_dry_contact_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Trip state must resolve to affected loads."
+          }
+        },
+        {
+          "key": "vst_facility_dry_contact_state",
+          "name": "Facility dry contact state",
+          "tag_path": "FD2VD/VST/Rack/001/Protection/DryContactState",
+          "description": "State of the rack protection dry-contact output to facility or DPS input.",
+          "data_type": "enum",
+          "tag_class": "interlock_input",
+          "source": {
+            "protocol": "PDU local logic or DPS input",
+            "endpoint_key": "vst_facility_dry_contact_01",
+            "native_path": "dry_contact.state"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DPS/Safety procedure",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "fast",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "interlock",
+            "severity": "critical",
+            "owner": "DPS/Safety",
+            "threshold_source": "Reviewed rack-protection procedure",
+            "response": "Confirm facility or DPS input receives the expected state during proof test."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_facility_dry_contact_01", "vst_dps_permit_emulator_01"],
+            "notes": "Normal-open/normal-closed convention must be explicitly recorded."
+          }
+        }
+      ]
+    },
+    {
+      "key": "vst_daphne_variables",
+      "system_key": "vst_daphne",
+      "name": "VST DAPHNE Variables",
+      "description": "DAPHNE service, firmware, rail, bias, AFE, channel, trigger, and command-authority variables.",
+      "variables": [
+        {
+          "key": "vst_daphne_service_heartbeat",
+          "name": "DAPHNE service heartbeat",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Service/Heartbeat",
+          "description": "Heartbeat from the DAPHNE board service as seen by the bridge.",
+          "data_type": "boolean",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "MT2_READ_TEST_REG_REQ or equivalent status request",
+            "native_path": "service.heartbeat"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "stale_data",
+            "severity": "major",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "VST variable registry",
+            "response": "Mark DAPHNE status stale and block readiness if the service is unavailable."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_daphne_zmq_endpoint_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "DAPHNE endpoint identity, route, and detector region must come from HWDB."
+          }
+        },
+        {
+          "key": "vst_daphne_firmware_loaded",
+          "name": "DAPHNE firmware loaded",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Firmware/Loaded",
+          "description": "Whether the expected firmware image is loaded and operating.",
+          "data_type": "boolean",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "SlowControlStatusResponse.FirmwareStatus.loaded",
+            "native_path": "firmware.loaded"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "PDS expert",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "PDS",
+            "threshold_source": "Expected firmware release in VST manifest",
+            "response": "Block run-ready summary when firmware identity is missing or unexpected."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_kria_k26_01"],
+            "notes": "HWDB should store expected firmware or link to release/configuration record if official rules allow."
+          }
+        },
+        {
+          "key": "vst_daphne_endpoint_status",
+          "name": "DAPHNE endpoint status",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Timing/EndpointStatus",
+          "description": "Timing endpoint status from the DAPHNE status snapshot.",
+          "data_type": "enum",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "SystemStatusSnapshot.EndpointStatus",
+            "native_path": "timing.endpoint_status"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "PDS + DAQ/timing",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "PDS + DAQ/timing",
+            "threshold_source": "DAPHNE/timing status rules",
+            "response": "Report timing readiness fault in detector-status summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_daphne_zmq_endpoint_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Timing/readout route should be traceable to the DAPHNE endpoint."
+          }
+        },
+        {
+          "key": "vst_daphne_temperature_c",
+          "name": "DAPHNE temperature",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Temperature/{sensor}",
+          "description": "DAPHNE temperature readback from status snapshot.",
+          "units": "C",
+          "data_type": "number",
+          "index_set": "temperature sensor names from endpoint",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "TemperatureReading.celsius",
+            "native_path": "temperatures[*].celsius"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "temperature-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "PDS reviewed temperature limits",
+            "response": "Alarm and include in DAPHNE readiness summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_kria_k26_01"],
+            "notes": "Sensor names should be stable or mapped by endpoint firmware."
+          }
+        },
+        {
+          "key": "vst_daphne_rail_voltage_v",
+          "name": "DAPHNE rail voltage",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Rail/{rail}/Voltage",
+          "description": "DAPHNE rail voltage readback.",
+          "units": "V",
+          "data_type": "number",
+          "index_set": "rail names from endpoint, including HD mezz rails where available",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "RailReading.voltage_v or GeneralInfo power fields",
+            "native_path": "rails[*].voltage_v"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "rail-threshold"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "PDS reviewed rail limits",
+            "response": "Alarm, update readiness summary, and evaluate safe-state request."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_daphne_mezz_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Rail ownership and power-source mapping remain an open decision."
+          }
+        },
+        {
+          "key": "vst_daphne_rail_current_a",
+          "name": "DAPHNE rail current",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Rail/{rail}/Current",
+          "description": "DAPHNE rail current readback.",
+          "units": "A",
+          "data_type": "number",
+          "index_set": "rail names from endpoint, including HD mezz rails where available",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "RailReading.current_a",
+            "native_path": "rails[*].current_a"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "rail-threshold"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "PDS reviewed rail limits",
+            "response": "Alarm, update readiness summary, and evaluate safe-state request."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_daphne_mezz_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Rail ownership and power-source mapping remain an open decision."
+          }
+        },
+        {
+          "key": "vst_daphne_vbias_readback_v",
+          "name": "DAPHNE VBIAS readback",
+          "tag_path": "FD2VD/VST/DAPHNE/001/AFE/{afe}/VBiasReadback",
+          "description": "Per-AFE VBIAS readback.",
+          "units": "V",
+          "data_type": "number",
+          "index_set": "afe=0..4",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "GeneralInfo.v_bias_0..4 or bias voltage monitor",
+            "native_path": "afe[{afe}].vbias_readback"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "bias-threshold"
+          },
+          "alarm": {
+            "class": "fault",
+            "severity": "major",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "PDS reviewed bias limits",
+            "response": "Alarm, update region readiness, and block unsafe bias enable."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_afe_blocks_01", "vst_detector_region_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Bias mapping must link AFE block, channel group, power source, and detector region."
+          }
+        },
+        {
+          "key": "vst_daphne_vbias_enable_command",
+          "name": "DAPHNE VBIAS enable command",
+          "tag_path": "FD2VD/VST/DAPHNE/001/AFE/{afe}/VBiasEnableCommand",
+          "description": "Command to enable or disable VBIAS where allowed by permit and authority gate.",
+          "data_type": "boolean",
+          "index_set": "afe=0..4",
+          "tag_class": "command",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_opcua_bridge_01",
+            "command_or_register": "VbiasControl.enable",
+            "native_path": "afe[{afe}].vbias_enable_command"
+          },
+          "authority": {
+            "normal_authority": "shared_with_gate",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY"],
+            "overtake_condition": "Slow controls or DPS may force disable for safe-state, stale DAQ authority, out-of-window bias, or inhibit.",
+            "return_condition": "Permit restored and command owner acknowledges recovery.",
+            "reset_authority": "PDS + Slow Controls + DPS as applicable",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "command_response",
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "none",
+            "severity": "none",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "none",
+            "response": "Command result is audited; alarms come from readback and permit variables."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_afe_blocks_01", "vst_dps_permit_emulator_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Official mapping must define whether DAPHNE, supply hardware, or both own this enable path."
+          }
+        },
+        {
+          "key": "vst_daphne_afe_power_state_command",
+          "name": "DAPHNE AFE power state command",
+          "tag_path": "FD2VD/VST/DAPHNE/001/AFE/{afe}/PowerStateCommand",
+          "description": "Command to set AFE power state where allowed.",
+          "data_type": "boolean",
+          "index_set": "afe=0..4",
+          "tag_class": "command",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_opcua_bridge_01",
+            "command_or_register": "AfePowerState.enabled",
+            "native_path": "afe[{afe}].power_state_command"
+          },
+          "authority": {
+            "normal_authority": "daq",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY"],
+            "overtake_condition": "Slow controls/DPS may force off for safe-state or inhibit.",
+            "return_condition": "DAQ authority restored after permit recovery.",
+            "reset_authority": "PDS + DAQ + Slow Controls",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "command_response",
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "none",
+            "severity": "none",
+            "owner": "PDS + DAQ",
+            "threshold_source": "none",
+            "response": "Command result is audited."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_afe_blocks_01", "vst_daq_status_emulator_01", "vst_dps_permit_emulator_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Write authority must be state-gated; network access is not authority."
+          }
+        },
+        {
+          "key": "vst_daphne_trigger_record_count",
+          "name": "DAPHNE trigger record count",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Channel/{channel}/TriggerRecordCount",
+          "description": "Per-channel trigger record count used as slow-controls context.",
+          "data_type": "integer",
+          "index_set": "channel=0..39",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_zmq_endpoint_01",
+            "command_or_register": "ReadTriggerCountersResponse.TriggerChannelSnapshot.record_count",
+            "native_path": "trigger.channel[{channel}].record_count"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "slow",
+            "period_s": 30,
+            "stale_after_s": 120,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "counter-delta"
+          },
+          "alarm": {
+            "class": "none",
+            "severity": "none",
+            "owner": "PDS + DAQ",
+            "threshold_source": "none",
+            "response": "Context only; data quality stays in the DAQ data path."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_channels_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Channel records are needed to correlate slow-controls status with detector region."
+          }
+        },
+        {
+          "key": "vst_daphne_safe_state_request",
+          "name": "DAPHNE safe-state request",
+          "tag_path": "FD2VD/VST/DAPHNE/001/Commands/SafeStateRequest",
+          "description": "Slow-controls safe-state request into the DAPHNE authority gate.",
+          "data_type": "boolean",
+          "tag_class": "command",
+          "source": {
+            "protocol": "OPC-UA to ZMQ/protobuf",
+            "endpoint_key": "vst_daphne_opcua_bridge_01",
+            "native_path": "commands.safe_state_request"
+          },
+          "authority": {
+            "normal_authority": "slow_controls",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "overtake_condition": "Permit failure, rack trip, stale DAQ authority, or operator safe-state action.",
+            "return_condition": "Safe-state cleared by authorized recovery workflow.",
+            "reset_authority": "Slow Controls + PDS + DPS as applicable",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "command_response",
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "status",
+            "severity": "warning",
+            "owner": "Slow Controls + PDS",
+            "threshold_source": "VST authority rules",
+            "response": "Record command source, affected loads, and return condition."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daphne_01", "vst_dps_permit_emulator_01", "vst_detector_region_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Safe-state action must be traceable to affected detector region and permit source."
+          }
+        }
+      ]
+    },
+    {
+      "key": "vst_gizmo_variables",
+      "system_key": "vst_gizmo",
+      "name": "VST GIZMO Variables",
+      "description": "GIZMO endpoint-health plus current, impedance-response, and temperature monitor variables. Protocol and exact channel count remain review items.",
+      "variables": [
+        {
+          "key": "vst_gizmo_heartbeat",
+          "name": "GIZMO heartbeat",
+          "tag_path": "FD2VD/VST/GIZMO/001/Heartbeat",
+          "description": "Endpoint-health heartbeat from the GIZMO monitor or bridge.",
+          "data_type": "boolean",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "native/OPC-UA TBD",
+            "endpoint_key": "vst_gizmo_bridge_01",
+            "native_path": "gizmo.heartbeat"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "stale_data",
+            "severity": "major",
+            "owner": "PDS + Slow Controls",
+            "threshold_source": "VST variable registry",
+            "response": "Mark GIZMO monitor status stale."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_gizmo_01", "vst_gizmo_bridge_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "GIZMO owner, protocol, and endpoint identity are open decisions. Channel quantities are limited to current, impedance response, and temperature."
+          }
+        },
+        {
+          "key": "vst_gizmo_current_a",
+          "name": "GIZMO current",
+          "tag_path": "FD2VD/VST/GIZMO/001/Channel/{channel}/Current",
+          "description": "Current readback from a GIZMO monitored channel.",
+          "units": "A",
+          "data_type": "number",
+          "index_set": "channel=TBD",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "native/OPC-UA TBD",
+            "endpoint_key": "vst_gizmo_bridge_01",
+            "native_path": "gizmo.channel[{channel}].current_a"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "current-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "PDS",
+            "threshold_source": "GIZMO reviewed operating limits",
+            "response": "Alarm and include GIZMO state in PDS region summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_gizmo_impedance_channels_01", "vst_detector_region_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Final current channel count, limits, and physical mapping are pending."
+          }
+        },
+        {
+          "key": "vst_gizmo_impedance_response",
+          "name": "GIZMO impedance response",
+          "tag_path": "FD2VD/VST/GIZMO/001/Channel/{channel}/ImpedanceResponse",
+          "description": "Impedance-response readback from a GIZMO monitored channel. HWDB review should decide whether this is a scalar impedance value or a structured response such as magnitude, phase, and frequency.",
+          "data_type": "object",
+          "index_set": "channel=TBD",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "native/OPC-UA TBD",
+            "endpoint_key": "vst_gizmo_bridge_01",
+            "native_path": "gizmo.channel[{channel}].impedance_response"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "impedance-response-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "PDS",
+            "threshold_source": "GIZMO reviewed operating limits",
+            "response": "Alarm and include GIZMO state in PDS region summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_gizmo_impedance_channels_01", "vst_detector_region_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Final impedance-response representation, channel count, limits, and physical mapping are pending."
+          }
+        },
+        {
+          "key": "vst_gizmo_temperature_c",
+          "name": "GIZMO temperature",
+          "tag_path": "FD2VD/VST/GIZMO/001/Temperature/{sensor}",
+          "description": "Temperature readback from a GIZMO board, enclosure, or channel-adjacent sensor.",
+          "units": "C",
+          "data_type": "number",
+          "index_set": "sensor=TBD",
+          "tag_class": "readback",
+          "source": {
+            "protocol": "native/OPC-UA TBD",
+            "endpoint_key": "vst_gizmo_bridge_01",
+            "native_path": "gizmo.temperature[{sensor}].temperature_c"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "temperature-threshold"
+          },
+          "alarm": {
+            "class": "warning",
+            "severity": "warning",
+            "owner": "PDS",
+            "threshold_source": "GIZMO reviewed operating limits",
+            "response": "Alarm and include GIZMO thermal state in PDS region summary."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_gizmo_01", "vst_detector_region_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Final temperature sensor count, location labels, limits, and physical mapping are pending."
+          }
+        }
+      ]
+    },
+    {
+      "key": "vst_readiness_and_permit_variables",
+      "system_key": "vst_daq_dps_context",
+      "name": "VST Readiness, Permit, And Detector-Status Variables",
+      "description": "Reduced status values exchanged with DAQ/DQM and protection context.",
+      "variables": [
+        {
+          "key": "vst_daq_state",
+          "name": "DAQ state",
+          "tag_path": "FD2VD/VST/DAQ/State",
+          "description": "DAQ state used by command authority gates.",
+          "data_type": "enum",
+          "tag_class": "monitor",
+          "source": {
+            "protocol": "DAQ status emulator or official DAQ status path",
+            "endpoint_key": "vst_daq_status_emulator_01",
+            "native_path": "daq.state"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DAQ",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "status",
+            "severity": "info",
+            "owner": "DAQ + Slow Controls",
+            "threshold_source": "DAQ/SC interface rules",
+            "response": "Gate DAPHNE writes based on DAQ state."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_daq_status_emulator_01", "vst_daphne_opcua_bridge_01"],
+            "notes": "Official DAQ status source must replace emulator for production."
+          }
+        },
+        {
+          "key": "vst_region_permit",
+          "name": "VST detector-region permit",
+          "tag_path": "FD2VD/VST/Region/001/Permit",
+          "description": "Permit state for the VST detector region.",
+          "data_type": "boolean",
+          "tag_class": "permit",
+          "source": {
+            "protocol": "DPS emulator or official permit source",
+            "endpoint_key": "vst_dps_permit_emulator_01",
+            "native_path": "region[001].permit"
+          },
+          "authority": {
+            "normal_authority": "dps",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DPS/Safety",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "fast",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "interlock",
+            "severity": "critical",
+            "owner": "DPS/Safety",
+            "threshold_source": "DPS permit logic",
+            "response": "Block unsafe DAPHNE and PDU commands, and mark GIZMO monitor availability unsafe for the affected region."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_detector_region_01", "vst_dps_permit_emulator_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Permit source, reset authority, and affected loads must be official records."
+          }
+        },
+        {
+          "key": "vst_hard_inhibit_active",
+          "name": "VST hard inhibit active",
+          "tag_path": "FD2VD/VST/Protection/HardInhibitActive",
+          "description": "Hard-action inhibit state from DPS or supply-side emulator.",
+          "data_type": "boolean",
+          "tag_class": "interlock_input",
+          "source": {
+            "protocol": "DPS/supply-side emulator",
+            "endpoint_key": "vst_supply_inhibit_emulator_01",
+            "native_path": "hard_inhibit.active"
+          },
+          "authority": {
+            "normal_authority": "dps",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "DPS/Safety",
+            "audit_required": true
+          },
+          "polling": {
+            "class": "fast",
+            "period_s": 1,
+            "stale_after_s": 5,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "state_changes",
+            "deadband": "none"
+          },
+          "alarm": {
+            "class": "interlock",
+            "severity": "critical",
+            "owner": "DPS/Safety",
+            "threshold_source": "DPS hard-action boundary",
+            "response": "Verify action works without Ignition as actor."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_supply_inhibit_emulator_01", "vst_pdu_outlets_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Hard-action paths must stay separate from Ignition-only alarms."
+          }
+        },
+        {
+          "key": "vst_pds_readiness_summary",
+          "name": "VST PDS readiness summary",
+          "tag_path": "FD2VD/VST/Summary/PDSReadiness",
+          "description": "Reduced PDS readiness value exported to DAQ/DQM/offline context.",
+          "data_type": "enum",
+          "tag_class": "summary",
+          "source": {
+            "protocol": "generated detector-status summary",
+            "endpoint_key": "vst_historian_status_stub_01",
+            "native_path": "summary.pds_readiness"
+          },
+          "authority": {
+            "normal_authority": "read_only",
+            "allowed_states": ["COMMISSIONING", "MAINTENANCE", "RUN_READY", "RUNNING"],
+            "reset_authority": "none",
+            "audit_required": false
+          },
+          "polling": {
+            "class": "normal",
+            "period_s": 5,
+            "stale_after_s": 30,
+            "quality_required": true
+          },
+          "history": {
+            "policy": "periodic",
+            "deadband": "state-change"
+          },
+          "alarm": {
+            "class": "status",
+            "severity": "info",
+            "owner": "PDS + Slow Controls + DAQ",
+            "threshold_source": "Detector-status export contract",
+            "response": "Expose reduced status; do not mirror every tag."
+          },
+          "hwdb_links": {
+            "required": true,
+            "candidate_record_keys": ["vst_detector_region_01", "vst_daphne_01", "vst_gizmo_01", "vst_pdu_px4_01"],
+            "detector_region_key": "vst_detector_region_01",
+            "notes": "Summary must resolve back to installed identities and affected detector region."
+          }
+        }
+      ]
+    }
+  ]
+}

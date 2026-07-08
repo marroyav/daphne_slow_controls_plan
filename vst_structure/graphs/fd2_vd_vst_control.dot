@@ -1,0 +1,120 @@
+digraph VSTStructure {
+  graph [
+    rankdir=LR,
+    splines=true,
+    overlap=false,
+    bgcolor="white",
+    pad="0.25",
+    nodesep="0.45",
+    ranksep="0.75",
+    label="FD2-VD Slow Controls VST - Control And Publishing",
+    labelloc="t",
+    labeljust="l",
+    fontname="Arial",
+    fontsize=22,
+    fontcolor="#111827"
+  ];
+  node [fontname="Arial", fontsize=10, margin="0.12,0.08", style="filled", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, arrowsize=0.75, penwidth=1.2, color="#4b5563", fontcolor="#374151"];
+
+  subgraph cluster_VST_Context {
+    label="VST Context";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_hwdb_staging_export" [label="VST HWDB Staging Export", tooltip="Controlled VST package expected to become an official HWDB import/export once reviewed.", shape="box", fillcolor="#e8f1ff", color="#3b6ea8", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Control_Network {
+    label="VST Control Network";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_control_switch_01" [label="VST Control Switch 01", tooltip="Control-network switch for VST endpoints.", shape="folder", fillcolor="#ede7f6", color="#6d5a8d", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_DAPHNE_Endpoint {
+    label="VST DAPHNE Endpoint";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_daphne_01" [label="VST DAPHNE 01", tooltip="DAPHNE board used for the VST.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+    "vst_kria_k26_01" [label="VST DAPHNE Kria/K26 01", tooltip="Kria/K26 target running the DAPHNE board service and firmware image.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+    "vst_daphne_zmq_endpoint_01" [label="VST DAPHNE ZMQ Endpoint 01", tooltip="Production protocol endpoint used by DAQ and the VST OPC-UA bridge.", shape="component", fillcolor="#d9edf7", color="#4c8fb0", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_DAQ_And_DPS_Context {
+    label="VST DAQ And DPS Context";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_daq_status_emulator_01" [label="VST DAQ Status Emulator 01", tooltip="Emulated DAQ state and readiness source for VST authority tests.", shape="box", fillcolor="#e9edf2", color="#5b6675", fontcolor="#111827"];
+    "vst_dps_permit_emulator_01" [label="VST DPS Permit Emulator 01", tooltip="Emulated DPS permit source for VST interlock and command-blocking tests.", shape="box", fillcolor="#e9edf2", color="#5b6675", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_GIZMO_Impedance_Monitor {
+    label="VST GIZMO Impedance Monitor";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_gizmo_01" [label="VST GIZMO 01", tooltip="GIZMO endpoint for VST current, impedance-response, and temperature monitoring.", shape="ellipse", fillcolor="#fff5cc", color="#c99700", fontcolor="#111827"];
+    "vst_gizmo_kria_kv260_01" [label="VST GIZMO Kria 260 01", tooltip="Kria 260 target used by the GIZMO impedance monitor.", shape="ellipse", fillcolor="#fff5cc", color="#c99700", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Rack_Power_And_Protection {
+    label="VST Rack Power And Protection";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f3f4f6";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_pdu_px4_01" [label="VST PDU PX4 01", tooltip="Prototype 1U metered/switched PDU for VST rack power and sensor inputs. Official HWDB fields must be checked against the approved datasheet.", shape="box", fillcolor="#ffe0d2", color="#cf6747", fontcolor="#111827"];
+  }
+
+  subgraph cluster_VST_Server_And_DCS_Services {
+    label="VST Server And DCS Services";
+    style="rounded,filled";
+    color="#d1d5db";
+    fillcolor="#f9fafb";
+    fontname="Arial";
+    fontsize=13;
+    fontcolor="#111827";
+    "vst_daphne_opcua_bridge_01" [label="VST DAPHNE OPC-UA Bridge", tooltip="ZMQ/protobuf to OPC-UA bridge for the DAPHNE endpoint.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+    "vst_gizmo_bridge_01" [label="VST GIZMO Bridge", tooltip="Bridge or native OPC-UA service for the GIZMO impedance monitor.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+    "vst_historian_status_stub_01" [label="VST Historian And Status Stub", tooltip="Local or test database target for tag history and reduced detector-status export.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+    "vst_ignition_gateway_stub_01" [label="VST Ignition Gateway Stub", tooltip="Ignition gateway or emulator used to validate tag import, alarms, trends, and operator workflow.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+    "vst_pdu_snmp_bridge_01" [label="VST PDU SNMP Bridge", tooltip="SNMP to OPC-UA bridge for PDU telemetry, outlet state, sensor state, and local protection status.", shape="box", fillcolor="#e6f4ea", color="#3d8b5f", fontcolor="#111827"];
+  }
+
+  "vst_daphne_01" -> "vst_control_switch_01" [label="connects to\\nEthernet", tooltip="The DAPHNE target connects to the control switch.", color="#7b61ff", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_gizmo_01" -> "vst_control_switch_01" [label="connects to\\nEthernet", tooltip="The GIZMO target connects to the control switch.", color="#7b61ff", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_daphne_01" -> "vst_kria_k26_01" [label="contains", tooltip="The DAPHNE endpoint includes the Kria/K26 target.", color="#555555", fontcolor="#374151", xlabel="1..1"];
+  "vst_daphne_01" -> "vst_daphne_zmq_endpoint_01" [label="uses protocol\\nZMQ/protobuf", tooltip="The DAPHNE endpoint exposes a ZMQ/protobuf service used by the bridge and DAQ clients.", color="#11875d", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_daphne_zmq_endpoint_01" -> "vst_daphne_opcua_bridge_01" [label="bridges to\\nZMQ/protobuf to OPC-UA", tooltip="The DAPHNE bridge projects allowlisted DAPHNE status and commands to OPC-UA.", color="#11875d", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_gizmo_01" -> "vst_gizmo_kria_kv260_01" [label="contains", tooltip="The GIZMO endpoint includes a Kria 260 target.", color="#555555", fontcolor="#374151", xlabel="1..1"];
+  "vst_gizmo_01" -> "vst_gizmo_bridge_01" [label="bridges to\\nnative to OPC-UA", tooltip="The GIZMO bridge projects current, impedance-response, and temperature monitor status to OPC-UA.", color="#11875d", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_pdu_px4_01" -> "vst_pdu_snmp_bridge_01" [label="bridges to\\nSNMP to OPC-UA", tooltip="The PDU bridge projects PDU telemetry, outlet state, and sensor status to OPC-UA.", color="#11875d", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_daphne_opcua_bridge_01" -> "vst_ignition_gateway_stub_01" [label="publishes to\\nOPC-UA", tooltip="The DAPHNE bridge publishes OPC-UA nodes consumed by Ignition.", color="#11875d", fontcolor="#374151", xlabel="n..1", style="dashed"];
+  "vst_pdu_snmp_bridge_01" -> "vst_ignition_gateway_stub_01" [label="publishes to\\nOPC-UA", tooltip="The PDU bridge publishes OPC-UA nodes consumed by Ignition.", color="#11875d", fontcolor="#374151", xlabel="n..1", style="dashed"];
+  "vst_gizmo_bridge_01" -> "vst_ignition_gateway_stub_01" [label="publishes to\\nOPC-UA", tooltip="The GIZMO bridge publishes OPC-UA nodes consumed by Ignition.", color="#11875d", fontcolor="#374151", xlabel="n..1", style="dashed"];
+  "vst_ignition_gateway_stub_01" -> "vst_historian_status_stub_01" [label="publishes to\\nhistorian/status-export", tooltip="Ignition or a test exporter writes history and reduced status summaries.", color="#11875d", fontcolor="#374151", xlabel="1..1", style="dashed"];
+  "vst_hwdb_staging_export" -> "vst_daphne_opcua_bridge_01" [label="configures\\njson", tooltip="The HWDB staging export configures bridge endpoint membership, namespace roots, and tag metadata.", color="#6b7280", fontcolor="#374151", xlabel="1..n"];
+  "vst_dps_permit_emulator_01" -> "vst_daphne_01" [label="permits", tooltip="The permit source controls whether DAPHNE power/configuration commands are allowed.", color="#b34b60", fontcolor="#374151", xlabel="1..n"];
+  "vst_daq_status_emulator_01" -> "vst_daphne_opcua_bridge_01" [label="permits\\nstate-authority", tooltip="DAQ state is an input to DAPHNE command authority and write rejection behavior.", color="#b34b60", fontcolor="#374151", xlabel="1..n"];
+}
